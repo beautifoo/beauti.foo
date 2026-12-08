@@ -2,171 +2,205 @@
 
 ## Context
 
-I own beauti.foo and want a website for the beautifoo GitHub org. Cloudflare runs the domain's DNS. The domain has no A, AAAA or MX records, and it serves nothing today. Research on 2026-12-08 covered the six public org repos, Cloudflare's current docs, two reference sites, SSG options and public-domain art.
+I own beauti.foo and want a website for the beautifoo GitHub org. Cloudflare runs the domain's DNS. The domain serves nothing yet. It sends and receives no mail: it has SPF `-all`, DMARC `p=reject`, an empty wildcard DKIM key and a null MX. Research on 2026-12-08 covered the six public org repos, Cloudflare's current docs, two reference sites, five site generators and public-domain art.
 
 The site has a real dependency: angerona's `Cargo.toml` sets `homepage = "https://beauti.foo/projects/angerona"`. Its Homebrew formula will use that link, and its release waits until the link loads.
 
 ## Decisions
 
-- **Goal:** a visitor finds and installs a project. One page of project cards, plus `/projects/<name>`. No about section, no blog.
-- **Repo:** `beautifoo/beauti.foo`, a plain name with no codename.
-- **Build:** a static site generator (SSG).
-- **Look:** in the spirit of nousresearch.com and hermesagent.com, with a nod to Roman gods. Each project gets a god, plus carved-style type. angerona gets Angerona herself, and skills gets Genius.
-  - The gods are decoration. The copy doesn't say that the projects are named after them.
-- **Wordmark:** "beauti" in italics and "foo" in monospace.
-- **Mockups:** two or three look directions, served locally and compared in a browser.
+**Pages**
+- **Landing page (`/`):** a hero with the wordmark and one line, a woodcut as a partial background, a short about note, profile links, a sponsor link and a link to the projects page. It does not list the projects again.
+- **Projects page (`/projects/`):** every project with its plate, a short description and its install lines. It uses mockup C, "Plate".
+- **`/projects/<name>`** redirects (302) to that project's card on the projects page.
+- **404 page.**
+- **Footer on every page:** the copyright line, a legal notice with my name and the GitHub org, and the woodcut credit.
+
+**Look**
+- **Projects page:** mockup C. Framed woodcuts with the original Italian captions, IM Fell types, paper and iron-gall ink, one accent colour used sparingly.
+- **Landing page:** "slightly more modern", in the spirit of nousresearch.com and hermesagent.com: one signal colour with a few shades, and the woodcuts as large partial backgrounds. Their blue was only a description; the accent colour is still open.
+- **One accent colour for the whole site.** A mockup round picks it.
+- **Each project gets a god,** shown with a woodcut from Cartari's 1615 book. The gods are decoration. No copy says or implies that a project is named after its god.
+- **Wordmark:** "beauti" in IM Fell English italic and "foo" in Courier Prime at about 0.86em. The same on every page.
+
+**Content**
+- **About note:** two or three sentences in my voice. Draft: "I build these for my own work and share them. Two are themes for writing (résumés and slides), two help when you work with coding agents, and one keeps your name out of what you push with git. Bug reports and ideas are welcome on GitHub."
+- **Contact:** GitHub only (the org and each repo's issues). There is no email, because the domain takes no mail.
+- **Profiles:** X, Mastodon (with `rel="me"`), Bluesky and GitHub. The Bluesky link goes to a new org account whose handle is `@beauti.foo`.
+- **Sponsor link:** Liberapay, once the account exists.
+- **News and its feed are not in v1.** When they come: hand-written news items in the repo, the newest five on the landing page, all of them in an Atom feed.
+
+**Fixed files**
+- `robots.txt` allows all crawlers, search and AI alike.
+- `/.well-known/security.txt` points to the org's SECURITY.md. The build sets `Expires` about 11 months ahead, so each deploy renews it.
+- No `mta-sts.txt`: the domain has no mail servers to protect.
+
+**Security reports**
+- A new public `beautifoo/.github` repo with one SECURITY.md. GitHub shows it on every repo in the org.
+- GitHub private vulnerability reporting on for all six repos.
 
 ## Defaults (open to change)
 
-- **SSG: Astro 7** (7.4.x), built with plain `astro build` and no Cloudflare adapter. Cloudflare's Astro guide says a static site doesn't need one.
-  - Eleventy was the lighter runner-up, but it needs hand-wired TypeScript, an image plugin and manual font setup.
-  - Bun is the package manager, as in pomodoro and skills. Node 26.5 and Bun 1.3.14 meet Astro's `node >=22.23.4`.
-- **Hosting:** an assets-only Cloudflare Worker named `beauti-foo` (no script), deployed by Workers Builds on each push to `main`, on the Free plan.
-  - The apex is a Custom Domain.
-  - `www` gets a proxied AAAA `100::` record and a Redirect Rule `http*://www.*` → `https://${2}` (301).
-- **`/projects/<name>`:** one `_redirects` rule, `/projects/:name https://github.com/beautifoo/:name 302`.
-- **Card ids:** the repo name is the id, so one value gives the URL, the redirect and the art file. The ids: `angerona`, `jsonresume-theme-quill`, `marp-theme-aurora`, `pomodoro`, `skills`.
-- **Cards don't over-claim.** No versions, no badges. A card with no `install` shows "Not released yet" (angerona). homebrew-tap gets no card.
-- **Footer:** the LICENSE copyright line plus the woodcut credit. No analytics in v1.
-- **License:** MIT for the code only. The README says so.
-- **No tests.** There's no logic beyond a sort and one condition. The schema is checked at build, and one redirect rule can't drift.
+- **Card ids** are the repo names: `angerona`, `jsonresume-theme-quill`, `marp-theme-aurora`, `pomodoro`, `skills`. One value gives the anchor, the redirect and the art file.
+- **Cards don't over-claim.** No versions, no badges. A project with no install line shows "Not released yet" (angerona). homebrew-tap gets no card.
+- **quill's god** is Mercury & Minerva (p. 318).
+- **No analytics, no tests.** The data is checked at build, and tsc checks the code.
 
 ## Cost
 
 $0 on Cloudflare's Free plan. The yearly domain renewal is the only bill.
 
-- Requests to static assets are free and unlimited, and asset storage is free. The 100,000 requests/day Free limit applies only to Worker script runs, and this Worker has no script.
-- Free limits, all far above what this site needs: 20,000 files per version, 25 MiB per file, 2,000 static and 100 dynamic `_redirects`, 100 `_headers` rules, 10 Redirect Rules per zone.
+- Requests to static assets are free and unlimited, and asset storage is free. The Free plan's 100,000 requests/day limit applies only to Worker script runs, and this Worker has no script.
+- Free limits, all far above what this site needs: 20,000 files per version, 25 MiB per file, 2,000 static and 100 dynamic `_redirects`, 100 `_headers` rules, 10 Redirect Rules and 1 rate-limiting rule per zone.
 - Workers Builds on Free: 3,000 build minutes per month, 1 build at a time, 20-minute timeout.
 - Cloudflare's terms let it limit sites that serve video or "a disproportionate percentage" of large files, or put "an undue burden" on its network. A few small PNGs are not that.
 
-## Design
+## Build
+
+**Generator:** Eleventy 4, published as `@awesome.me/buildawesome`, pinned to `4.0.0-alpha.12`. It runs on Bun (`--bun`), and Bun is also the package manager.
+- Eleventy doesn't officially support Bun. Test builds with Bun 1.3.14 worked. Workers Builds has Bun 1.4.4, which is untested; the first deploy is the test. There is no fallback to Node for now.
+- v4 finds `buildawesome.config.ts` and ships its own types.
+
+**Templates:** `.11ty.tsx`, rendered to static HTML with React's `renderToStaticMarkup`, as in Eleventy's TypeScript docs (https://www.11ty.dev/docs/languages/typescript/). No JavaScript reaches the browser.
+- React's renderer emits no doctype, so a transform adds `<!doctype html>` to each HTML page.
+- The docs' compile hook uses `function` for `this`. Write it as an arrow function that imports the template module itself.
+- Check at scaffold whether the `tsx` loader is needed: under Bun, the test build loaded `.tsx` without it.
+
+**Project data:** `src/_data/projects.ts`, checked with Valibot at build. A bad entry stops the build. The schema's `InferOutput` type is the type the templates use.
+- Eleventy needs `addDataExtension("ts", …)` to read `.ts` data. With Eleventy 3, the dev server kept showing old data after an edit when it ran on Bun. Check this on v4.
 
 **Repo layout**
 ```
-.gitignore LICENSE README.md PLAN.md biome.json bun.lock package.json tsconfig.json wrangler.jsonc
+.gitignore LICENSE README.md PLAN.md GLOSSARY.md
+biome.json bun.lock package.json tsconfig.json wrangler.jsonc buildawesome.config.ts
 scripts/art.sh
-public/_redirects
-public/gods/<id>.png            # 5 files, 1-bit ink on transparent
-src/content.config.ts           # file() loader + Zod schema: { god, line, install?: string[] }
-src/content/projects.json
-src/layouts/Layout.astro        # head, font imports, styles.css, footer
-src/pages/index.astro           # wordmark + <ol> of cards, sorted by id, numerals via counter(list-item, upper-roman)
-src/pages/404.astro
-src/styles.css                  # light-dark() tokens, color-scheme: light dark, no JS
+public/_redirects public/robots.txt
+public/art/<id>.png public/art/<id>-plate.png public/art/bg-<god>.png
+src/lib/project.ts              # Valibot schema and its InferOutput type
+src/_data/projects.ts           # the five projects, parsed with the schema
+src/_components/*.tsx           # Layout, Wordmark, Plate, Footer
+src/index.11ty.tsx              # landing page
+src/projects.11ty.tsx           # projects page, /projects/
+src/404.11ty.tsx                # /404.html
+src/security-txt.11ty.ts        # /.well-known/security.txt
+src/styles/*.css                # light-dark() tokens, color-scheme: light dark
 ```
 
-**Packages and config**
-- Dependencies: `astro`, plus `@fontsource-variable/*` for the fonts the spike picks. The fonts are bundled and self-hosted, and the OFL licence ships inside each package.
-- Dev dependencies: `@astrojs/check`, `typescript@6` (`@astrojs/check` needs ^5 or ^6), `@biomejs/biome`, `@lrnz09/biome-config` (as in pomodoro), `wrangler`.
-- Pin exact versions, and set `packageManager: bun@1.3.14`.
-- Scripts: `check` runs `biome check && astro check`; `build` runs `astro build`.
-- tsconfig extends `astro/tsconfigs/strictest`.
+**Packages:** pin exact versions, and set `packageManager: bun@1.3.14`.
+- `@awesome.me/buildawesome`, `react`, `react-dom`, `valibot`.
+- Fonts from Fontsource: `@fontsource/im-fell-english`, `@fontsource/im-fell-english-sc`, `@fontsource/courier-prime`, plus the landing face. None of them is variable. IM Fell English ships Latin 400 only, normal and italic. Copy the woff2 files with `addPassthroughCopy` and write our own `@font-face` rules.
+- Dev: `typescript`, `@types/react`, `@types/react-dom`, `@biomejs/biome`, `@lrnz09/biome-config` (as in pomodoro), `wrangler`.
+- Scripts: `check` runs `biome check` and `tsc --noEmit`. `build` and `dev` run Build Awesome on Bun. Biome covers all TS, TSX and JSON files.
 
-**Card data** (`projects.json`)
+**Card data** (the five projects)
 
 | id | install |
 |---|---|
+| angerona | none: "Not released yet" |
 | jsonresume-theme-quill | `npm install jsonresume-theme-quill` |
-| pomodoro | `claude plugin install pomodoro --marketplace beautifoo/pomodoro` and `pi install npm:@beautifoo/pi-pomodoro` |
+| marp-theme-aurora | a line saying where it goes, then the raw `main` theme URL |
+| pomodoro | Claude Code: `claude plugin install pomodoro --marketplace beautifoo/pomodoro`. Pi: `pi install npm:@beautifoo/pi-pomodoro` |
 | skills | `claude plugin marketplace add beautifoo/skills` then `claude plugin install genius-skills@genius-skills` |
-| marp-theme-aurora | the raw `main` theme URL, with a line saying where it goes |
-| angerona | none |
 
 - Write the card copy from the published READMEs, not from local checkouts that are ahead of them.
-- No `#` comment lines inside snippets: zsh errors when they're pasted.
-
-**Card markup**
-- The project id is the `<h2>` and links to `/projects/<id>`.
-- The art and the god's name sit in one `aria-hidden` element, so they read as decoration.
+- No `#` comment lines inside install blocks: zsh errors when they're pasted.
+- On narrow screens, install lines scroll sideways inside their box instead of wrapping mid-word.
 
 **Art**
-- **Source:** woodcuts from Vincenzo Cartari, *Le vere e nove imagini de gli dei delli antichi* (Padua, Tozzi, 1615). Use the Biblioteca Nazionale Centrale di Roma copy, scanned by Google, on Internet Archive as `bub_gb_Hoi_2urekcAC`, under Public Domain Mark 1.0.
-- **Plates:**
+- **Source:** Vincenzo Cartari, *Le vere e nove imagini de gli dei delli antichi* (Padua, Tozzi, 1615). The Biblioteca Nazionale Centrale di Roma copy, scanned by Google, on Internet Archive as `bub_gb_Hoi_2urekcAC`, under Public Domain Mark 1.0.
+- **`scripts/art.sh`** downloads each full leaf from the Internet Archive image server (`https://iiif.archive.org/image/iiif/3/bub_gb_Hoi_2urekcAC%2fbub_gb_Hoi_2urekcAC_jp2.zip%2fbub_gb_Hoi_2urekcAC_jp2%2fbub_gb_Hoi_2urekcAC_<leaf>.jp2/full/max/0/default.jpg`), then crops locally. Run it once and commit the PNGs. Nothing runs at build time.
+  - Card masks, 1-bit: `magick <leaf> -rotate <r> -crop <geo> +repage [white-out boxes] -channel R -separate +channel -threshold 55% -trim +repage -transparent white PNG8:<out>`.
+  - Background masks, smooth 8-bit alpha: `… -channel R -separate +channel -level 35%,82% -negate -alpha copy -fill black -colorize 100`.
+- **Plates and crops** (full-size leaf pixels, after rotation; checked by eye):
 
-  | God | Page | Scan leaf |
-  |---|---|---|
-  | Saturn | 22 | 61 |
-  | Aurora | 89 | 132 |
-  | Mercury & Minerva | 318 | 367 |
-  | Minerva spinning | 327 | 376 |
-  | Angerona | 335 | 384 |
-  | Genius | 398 | ~449 |
+  | God | Project | Page | Leaf | Rotate | Card crop | Whole plate |
+  |---|---|---|---|---|---|---|
+  | Angerona | angerona | 335 | 0384 | 90 | 375x911+1181+389, white out 0,216-48,911 and 295,0-375,346 | 1300x945+790+392 |
+  | Mercury & Minerva | jsonresume-theme-quill | 318 | 0367 | 0 | 900x1260+450+440 | same |
+  | Aurora | marp-theme-aurora | 89 | 0132 | 0 | 956x1355+392+396 | same |
+  | Saturn | pomodoro | 28 | 0067 | 0 | 883x1221+409+499 | 980x1353+412+372 |
+  | Genius | skills | 398 | 0449 | 90 | 508x833+1145+556, white out 0,0-60,60 and 380,0-508,45 and 430,560-508,833 | 1300x940+748+440 |
 
-  - The leaf numbers need checking by eye.
-  - Use the Getty copy (`levereenoveimagi00cart`, "not in copyright") only for a damaged plate, and credit it separately.
-- **`scripts/art.sh`:** one row per god (`id leaf x,y,w,h rotation`). The scan's image server crops and rotates via the URL. Then: `magick - -channel R -separate +channel -threshold 55% -trim +repage -transparent white PNG8:public/gods/<id>.png`.
-  - Run it once and commit the outputs. Nothing runs at build time.
-  - The Angerona figure is small (about 300 px wide), so show each image at no more than half its pixel width.
-- **CSS:** the art is used as a mask, so it takes the text colour and dark mode works for free:
-  `@supports (mask-image: none) { .art { background: currentColor; mask: var(--art) center / contain no-repeat } }`
+  - Saturn is on p. 28 (Saturn of Time and of the Year, walking under the stars with the snake ring). p. 22 is text, and p. 24 shows him eating his children.
+  - Aurora looks upside down, but that's how the book prints it: Pegasus dives head first.
+- **CSS:** the art is a mask, so it takes the text colour and dark mode works by itself: `.art { display: none } @supports (mask-image: none) { .art { display: block; background: currentColor; mask: var(--art) center / contain no-repeat } }`. Show a 1-bit mask at no more than half its pixel width. Background masks may go up to about 1.5x.
+- **The art is decoration:** the image and the god's name sit together in one `aria-hidden="true"` element.
 - **Credit** in the footer and the README: "Woodcuts from Vincenzo Cartari, *Le vere e nove imagini de gli dei delli antichi*, Padua: P. P. Tozzi, 1615. Biblioteca Nazionale Centrale di Roma copy, digitized by Google, via Internet Archive (bub_gb_Hoi_2urekcAC), Public Domain Mark 1.0."
 
-**Wordmark**
-- Markup: `<h1 class="wordmark"><span>beauti</span><span>foo</span></h1>`. Screen readers still hear "beautifoo".
-- "beauti" is set in EB Garamond italic, or whatever serif italic the spike picks. "foo" is set in mono at about 0.86em.
+**Projects page tokens** (from mockup C; the accent changes with the colour pick)
 
-**Reference traits to borrow:** paper and ink with one signal colour, a light display face, a quiet body face, hairline rules, an editorial column, Roman numerals as small labels, and a real dark mode.
+| Token | Light | Dark |
+|---|---|---|
+| paper | `#efeee8` | `#1d1b21` |
+| ink | `#25212b` | `#e9e6de` |
+| faded (page refs, footer) | `#5c4f45` | `#b4a99d` |
+| accent (god names, "Not released yet", hover, focus) | oxblood `#7b1f28` until the pick | `#e0999c` |
+| slip (install block) | `#e3e1d9` | `#2a272f` |
 
-**Do not copy:** their wing mark, their artwork or brand names, their `#0000f2`-on-`#f2f2f2` signature, or their exact font pairing. Never use their "Aeonik Fono Pro TRIAL" font.
+**Do not copy** from the reference sites: their wing mark, artwork or brand names, their `#0000f2` on `#f2f2f2`, their `#1 Verb` numbering or `// comment` captions, or the "Aeonik Fono" font.
+
+## Hosting
+
+- An assets-only Cloudflare Worker named `beauti-foo`, deployed by Workers Builds on each push to `main`.
+- `wrangler.jsonc`: `name: beauti-foo`, `assets.directory: ./_site`, `assets.not_found_handling: "404-page"`, `routes: [{ pattern: "beauti.foo", custom_domain: true }]`, `workers_dev: false`, `preview_urls: false`. Committing it means Workers Builds never runs its automatic configuration.
+- Build command: `bun run check && bun run build`. Deploy command: `bunx wrangler deploy`.
+- `public/_redirects`: `/projects/:name /projects/#:name 302`.
+- `www` gets a proxied AAAA `100::` record and a Redirect Rule `http*://www.*` to `https://${2}` (301).
+- One rate-limiting rule: block an IP that sends more than about 50 requests in 10 seconds.
+- Bluesky: a TXT record `_atproto` with the org account's `did=…` value.
 
 ## Steps
 
-1. **Mockup spike** (throwaway, outside the repo).
-   - Run `art.sh` into a throwaway `mock/art/` folder, then write `a.html`, `b.html`, `c.html` and an index page that links them. Each shows the five real cards in light and dark side by side, and must also work at 390 px wide.
-   - Serve it over HTTP with `python3 -m http.server 4321 --bind 127.0.0.1` (masks don't load from `file://`), and open it in a browser.
-   - The three directions:
-
-     | | A "Lapis" | B "Signal band" | C "Plate" |
-     |---|---|---|---|
-     | Palette | paper and ink, Pompeian red signal | `#fdfdfd`/`#1a1a1a`, one non-blue signal | warm paper, sepia ink, oxblood |
-     | Display font | Cinzel | Forum or Marcellus, light and tightly tracked | Cormorant SC |
-     | Art | small, beside the text | in paper colour on a signal band | large, framed, with an italic plate caption |
-     | Layout | ~720px column, hairline rules | 2-column grid at 1080px, mono numerals, faint dither | grid of plates |
-
-   - Pick a direction, or mix parts of them. Also pick the Minerva plate (318 or 327) by which one crops cleanly.
-2. **Update this plan** with the picks: hex values, fonts and art size.
-3. **Build in signed commits.** Each one must pass `bun run check && bun run build`.
-   1. `build:` the scaffold: package.json, bun.lock, tsconfig, biome.json, .gitignore, Layout, tokens, fonts, and the wordmark.
-   2. `feat:` the project cards: collection, data, markup, CSS, and the footer copyright line.
-   3. `feat:` the woodcut art: `scripts/art.sh`, `public/gods/*.png`, the art CSS, and the credits.
-   4. `feat:` serving from a Cloudflare Worker: `public/_redirects` and `wrangler.jsonc` (`name: beauti-foo`, `assets.directory: ./dist`, `routes: [{ pattern: "beauti.foo", custom_domain: true }]`, `workers_dev: false`, `preview_urls: false`).
-   5. `feat:` the 404 page: `404.astro` and `assets.not_found_handling: "404-page"`.
-4. **Publish:** create the public `beautifoo/beauti.foo` repo and push.
-5. **Cloudflare and GitHub setup,** in the dashboards:
-   - Install the Cloudflare GitHub app on the beautifoo org, limited to this one repo.
-   - Create the Worker from the repo with the name exactly `beauti-foo`. Build command: `bun run check && bun run build`. Deploy command: `bunx wrangler deploy`. Turn off builds for other branches.
+1. **Mockup round for the landing page.** Throwaway, outside the repo. The landing page without a project list, in two or three accent colours, plus the projects page in the same colours, and a favicon and share image idea. I pick the colour and the layout.
+2. **Update this plan** with the picks: colours, the landing font, the layout, the favicon and the share image.
+3. **Build in signed commits.** Each one passes `bun run check && bun run build`.
+   1. `build:` the scaffold: package.json, bun.lock, tsconfig, biome.json, .gitignore, the Build Awesome config with TSX rendering, Layout, Wordmark, tokens and fonts.
+   2. `feat:` the projects page: schema, data, Plate, CSS, footer.
+   3. `feat:` the woodcuts: `scripts/art.sh`, `public/art/*.png`, the art CSS and the credit.
+   4. `feat:` the landing page.
+   5. `feat:` the 404 page, robots.txt, security.txt and `_redirects`.
+   6. `feat:` serving from a Cloudflare Worker: `wrangler.jsonc`.
+4. **Outside this repo,** each with my go first: the `beautifoo/.github` repo with SECURITY.md, and private vulnerability reporting on for the six repos.
+5. **Publish,** with my go: create the public `beautifoo/beauti.foo` repo and push.
+6. **My steps in Cloudflare and elsewhere:**
+   - Install the Cloudflare GitHub app on the beautifoo org, limited to this repo.
+   - Create the Worker from the repo with the name exactly `beauti-foo`, with the build and deploy commands above. Turn off builds for other branches.
    - If the deploy can't create the Custom Domain from `routes`, add it in the dashboard.
-   - Add the `www` record and the redirect rule.
+   - Add the `www` record and Redirect Rule, and the rate-limiting rule.
    - Wait until the edge certificate shows Active.
+   - Create the Liberapay account and the Bluesky org account, add the `_atproto` record, and send the X, Mastodon and GitHub handles.
 
 ## Verification
 
-- **Locally**, after a build, run `bunx wrangler dev` (`astro dev` ignores `_redirects` and 404 handling):
-  - `/` returns 200.
-  - `/projects/angerona` returns 302 to GitHub.
+- **Build:** `bun run check && bun run build` passes. One broken entry in `projects.ts` stops the build with an error that names it.
+- **Locally,** after a build, run `bunx wrangler dev` (the Eleventy dev server ignores `_redirects`):
+  - `/` and `/projects/` return 200.
+  - `/projects/angerona` returns 302 to `/projects/#angerona`.
   - `/nope` returns 404 with the 404 page.
+  - `/.well-known/security.txt` returns 200 as `text/plain`, with an `Expires` about 11 months ahead.
+  - `/robots.txt` returns 200.
+  - `_site` has no `<script>` tags, and every page starts with `<!doctype html>`.
 - **Live:**
   - `curl -sI https://beauti.foo/` returns 200.
   - `curl -sI https://beauti.foo/projects/angerona` returns 302.
   - `curl -sI https://www.beauti.foo/` returns 301 to the apex.
 - **Content:** check every install line against its repo's published README.
 - **Accessibility:**
-  - Contrast is at least 4.5:1 for every text style in both schemes, including "Not released yet".
+  - Contrast is at least 4.5:1 for every text style in both schemes, including "Not released yet" and the footer.
   - Links are underlined, with a visible focus outline.
   - No motion, or only inside `prefers-reduced-motion: no-preference`.
+  - It works at 390 px wide with no sideways page scroll.
   - One axe run in both schemes.
 
 ## Risks
 
-- `.foo` is HTTPS-only for every domain. Don't turn on Cloudflare's HSTS setting, which isn't needed, and launch only once the certificate is Active.
-- `/projects/<anything>` redirects to GitHub, so unknown names land on GitHub's 404. When a project gets its own page, replace the single rule with one line per project.
-- The scan is a Google Books scan. Google asks for non-commercial use and for the attribution to stay. This site is non-commercial, and the credit keeps "digitized by Google".
-- Biome only partly supports `.astro` files. If it flags imports that are only used in templates, add Biome's documented `*.astro` override.
-- Not confirmed: the Fontsource variable family names, and whether the `file()` loader keeps JSON order. Sorting by id covers the order either way.
-- Not confirmed: whether a `_redirects` match counts as a Worker request. If it does, it comes out of the 100,000/day allowance.
-- angerona's card needs a `brew install` line once its formula ships.
+- **Alpha generator.** v4 may still break before it's stable. Pin the exact version and read the release notes before each bump. Its riskiest change so far (an async Nunjucks engine) doesn't touch TSX templates.
+- **Bun is not officially supported by Eleventy,** and Workers Builds' Bun 1.4.4 is untested. If the first deploy fails there, dropping `--bun` runs the same build on Node.
+- **`.ts` data reload in the dev server** may need a cache-busting import, or a restart.
+- **`.foo` is HTTPS-only** for every domain. Don't turn on Cloudflare's HSTS setting, which isn't needed, and launch only once the certificate is Active.
+- **Unknown `/projects/<name>` values** land at the top of the projects page.
+- **The scan is a Google Books scan.** Google asks for non-commercial use and for the attribution to stay. This site is non-commercial, and the credit keeps "digitized by Google".
+- **angerona's card needs a `brew install` line** once its formula ships.
 
 ## Not in v1
 
-A favicon, an Open Graph image, `_headers` caching, analytics, GitHub Actions, a copy button.
+News and its Atom feed, analytics, GitHub Actions, a copy button, `_headers` caching, a page per project, a sitemap.
