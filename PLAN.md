@@ -31,7 +31,7 @@ The site has a real dependency: angerona's `Cargo.toml` sets `homepage = "https:
 
 **Fixed files**
 - `robots.txt` allows all crawlers, search and AI alike.
-- `/.well-known/security.txt` points to the org's SECURITY.md. The build sets `Expires` about 11 months ahead, so each deploy renews it.
+- `/.well-known/security.txt` points to the org's SECURITY.md. The site's Worker writes it on each request, with `Expires` about 11 months ahead, so it stays valid even when nobody pushes for a year.
 - No `mta-sts.txt`: the domain has no mail servers to protect.
 
 **Security reports**
@@ -49,7 +49,7 @@ The site has a real dependency: angerona's `Cargo.toml` sets `homepage = "https:
 
 $0 on Cloudflare's Free plan. The yearly domain renewal is the only bill.
 
-- Requests to static assets are free and unlimited, and asset storage is free. The Free plan's 100,000 requests/day limit applies only to Worker script runs, and this Worker has no script.
+- Requests to static assets are free and unlimited, and asset storage is free. The Free plan's 100,000 requests/day limit applies only to Worker script runs. This Worker's script runs only for security.txt and for paths with no file (404s).
 - Free limits, all far above what this site needs: 20,000 files per version, 25 MiB per file, 2,000 static and 100 dynamic `_redirects`, 100 `_headers` rules, 10 Redirect Rules and 1 rate-limiting rule per zone.
 - Workers Builds on Free: 3,000 build minutes per month, 1 build at a time, 20-minute timeout.
 - Cloudflare's terms let it limit sites that serve video or "a disproportionate percentage" of large files, or put "an undue burden" on its network. A few small PNGs are not that.
@@ -81,14 +81,14 @@ src/_components/*.tsx           # Layout, Wordmark, Plate, Footer
 src/index.11ty.tsx              # landing page
 src/projects.11ty.tsx           # projects page, /projects/
 src/404.11ty.tsx                # /404.html
-src/security-txt.11ty.ts        # /.well-known/security.txt
+src/worker.ts                   # writes /.well-known/security.txt, hands everything else to the assets
 src/styles/*.css                # light-dark() tokens, color-scheme: light dark
 ```
 
 **Packages:** pin exact versions, and set `packageManager: bun@1.3.14`.
 - `@awesome.me/buildawesome`, `react`, `react-dom`, `valibot`.
 - Fonts from Fontsource: `@fontsource/im-fell-english`, `@fontsource/im-fell-english-sc`, `@fontsource/courier-prime`, plus the landing face. None of them is variable. IM Fell English ships Latin 400 only, normal and italic. Copy the woff2 files with `addPassthroughCopy` and write our own `@font-face` rules.
-- Dev: `typescript`, `@types/react`, `@types/react-dom`, `@biomejs/biome`, `@lrnz09/biome-config` (as in pomodoro), `wrangler`.
+- Dev: `typescript`, `@types/react`, `@types/react-dom`, `@biomejs/biome`, `@lrnz09/biome-config` (as in pomodoro), `wrangler`. The Worker's types come from `wrangler types`.
 - Scripts: `check` runs `biome check` and `tsc --noEmit`. `build` and `dev` run Build Awesome on Bun. Biome covers all TS, TSX and JSON files.
 
 **Card data** (the five projects)
@@ -140,8 +140,9 @@ src/styles/*.css                # light-dark() tokens, color-scheme: light dark
 
 ## Hosting
 
-- An assets-only Cloudflare Worker named `beauti-foo`, deployed by Workers Builds on each push to `main`.
-- `wrangler.jsonc`: `name: beauti-foo`, `assets.directory: ./_site`, `assets.not_found_handling: "404-page"`, `routes: [{ pattern: "beauti.foo", custom_domain: true }]`, `workers_dev: false`, `preview_urls: false`. Committing it means Workers Builds never runs its automatic configuration.
+- A Cloudflare Worker named `beauti-foo` that serves the built files, deployed by Workers Builds on each push to `main`.
+- Its only code is `src/worker.ts`. Requests that match a file never reach it. It answers `/.well-known/security.txt` (Contact: the org's SECURITY.md, `Expires` about 11 months from now) and passes every other request to `env.ASSETS.fetch()`, which serves the 404 page.
+- `wrangler.jsonc`: `name: beauti-foo`, `main: src/worker.ts`, `assets.directory: ./_site`, `assets.binding: "ASSETS"`, `assets.not_found_handling: "404-page"`, `routes: [{ pattern: "beauti.foo", custom_domain: true }]`, `workers_dev: false`, `preview_urls: false`. Committing it means Workers Builds never runs its automatic configuration.
 - Build command: `bun run check && bun run build`. Deploy command: `bunx wrangler deploy`.
 - `public/_redirects`: `/projects/:name /projects/#:name 302`.
 - `www` gets a proxied AAAA `100::` record and a Redirect Rule `http*://www.*` to `https://${2}` (301).
@@ -157,8 +158,8 @@ src/styles/*.css                # light-dark() tokens, color-scheme: light dark
    2. `feat:` the projects page: schema, data, Plate, CSS, footer.
    3. `feat:` the woodcuts: `scripts/art.sh`, `public/art/*.png`, the art CSS and the credit.
    4. `feat:` the landing page.
-   5. `feat:` the 404 page, robots.txt, security.txt and `_redirects`.
-   6. `feat:` serving from a Cloudflare Worker: `wrangler.jsonc`.
+   5. `feat:` the 404 page, robots.txt and `_redirects`.
+   6. `feat:` serving from a Cloudflare Worker: `wrangler.jsonc`, and `src/worker.ts` for security.txt.
 4. **Outside this repo,** each with my go first: the `beautifoo/.github` repo with SECURITY.md, and private vulnerability reporting on for the six repos.
 5. **Publish,** with my go: create the public `beautifoo/beauti.foo` repo and push.
 6. **My steps in Cloudflare and elsewhere:**
@@ -198,6 +199,7 @@ src/styles/*.css                # light-dark() tokens, color-scheme: light dark
 - **`.ts` data reload in the dev server** may need a cache-busting import, or a restart.
 - **`.foo` is HTTPS-only** for every domain. Don't turn on Cloudflare's HSTS setting, which isn't needed, and launch only once the certificate is Active.
 - **Unknown `/projects/<name>` values** land at the top of the projects page.
+- **The Worker's code also runs for every 404.** Keep it to the one path check and the pass-through, so it can't break the rest of the site.
 - **The scan is a Google Books scan.** Google asks for non-commercial use and for the attribution to stay. This site is non-commercial, and the credit keeps "digitized by Google".
 - **angerona's card needs a `brew install` line** once its formula ships.
 
