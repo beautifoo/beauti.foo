@@ -132,7 +132,7 @@ src/styles/*.css                # light-dark() tokens, color-scheme: light dark
 
 **Dithered woodcuts (landing page):** made at their display width, so each dot is one CSS pixel. Show them with `mask-size` in px at exactly that width.
 - `magick <leaf> -crop <whole plate> +repage -channel R -separate +channel -resize <display width>x -level 35%,82% -ordered-dither o8x8,4 -negate -alpha copy -fill black -colorize 100`
-- Aurora at 800 px wide (50rem), Saturn at 736 px (46rem). On narrow screens the browser scales them, which softens the dots.
+- Aurora at 800 px wide (50rem), Saturn at 736 px (46rem). On narrow screens the page scales them, so the browser blends neighbouring dots. All dither checks so far were at desktop width only.
 - Chosen by measuring each variant, lightly blurred, against the smooth woodcut: four tones and no extra softening came closest.
 
 **Accent family** (Tyrian purple; text pairs checked for WCAG 4.5:1 and APCA)
@@ -211,6 +211,7 @@ src/styles/*.css                # light-dark() tokens, color-scheme: light dark
   - Links are underlined, with a visible focus outline.
   - No motion, or only inside `prefers-reduced-motion: no-preference`.
   - It works at 390 px wide with no sideways page scroll.
+- **Dithered woodcuts on phones:** check them at 390 px and on a real phone. Look for soft dots and faint wavy stripes (moiré).
   - One axe run in both schemes.
 
 ## Risks
@@ -220,6 +221,7 @@ src/styles/*.css                # light-dark() tokens, color-scheme: light dark
 - **`.ts` data reload in the dev server** may need a cache-busting import, or a restart.
 - **`.foo` is HTTPS-only** for every domain. Don't turn on Cloudflare's HSTS setting, which isn't needed, and launch only once the certificate is Active.
 - **Unknown `/projects/<name>` values** land at the top of the projects page.
+- **The 1 px dither is dot-for-dot only on desktop.** On phones the page scales the woodcuts, so the dots can blur or show moiré. If they do, make extra dithered copies at the exact phone sizes and pick them with `image-set()` or a media query.
 - **The Worker's code also runs for every 404.** Keep it to the one path check and the pass-through, so it can't break the rest of the site.
 - **The scan is a Google Books scan.** Google asks for non-commercial use and for the attribution to stay. This site is non-commercial, and the credit keeps "digitized by Google".
 - **angerona's card needs a `brew install` line** once its formula ships.
