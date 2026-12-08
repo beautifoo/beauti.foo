@@ -16,9 +16,13 @@ The site has a real dependency: angerona's `Cargo.toml` sets `homepage = "https:
 - **Footer on every page:** the copyright line, a legal notice with my name and the GitHub org, and the woodcut credit.
 
 **Look**
-- **Projects page:** mockup C. Framed woodcuts with the original Italian captions, IM Fell types, paper and iron-gall ink, one accent colour used sparingly.
-- **Landing page:** "slightly more modern", in the spirit of nousresearch.com and hermesagent.com: one signal colour with a few shades, and the woodcuts as large partial backgrounds. Their blue was only a description; the accent colour is still open.
-- **One accent colour for the whole site.** A mockup round picks it.
+- **Projects page:** mockup C. Framed woodcuts with the original Italian captions, IM Fell types, paper and iron-gall ink, the accent used sparingly. Reference: `docs/mockups/projects.html`.
+- **Landing page:** layout L4, "Paper". A very large wordmark on paper. Aurora, as a pale print, crosses from the hero into a tinted section that holds the about note and the links. A full-width accent band with Saturn holds "See the projects", and the footer sits on it. Body face: Bricolage Grotesque. Reference: `docs/mockups/landing.html`.
+- **Accent: Tyrian purple, for the whole site.** Light `#6f2563`. Dark links `#fabfec`. Full family under Build.
+  - Picked over ultramarine (lapis) with a scorecard: both read equally well and keep their hue in dark mode, Tyrian is slightly better for colour-blind readers, and it sits more than twice as far (CIEDE2000 19 against 8) from the stock indigo and purple that many developer sites use.
+- **Woodcuts on the landing page are dithered:** a 1 px Bayer pattern, the variant closest to the original engraving. The projects page keeps the 1-bit woodcuts.
+- **Favicon:** the "bf" monogram, with "b" in IM Fell English italic and "f" in Courier Prime, in paper on a Tyrian tile. Reference: `docs/mockups/brand.html`.
+- **Share image:** 1200x630, the wordmark, the line and the dithered Saturn, on Tyrian.
 - **Each project gets a god,** shown with a woodcut from Cartari's 1615 book. The gods are decoration. No copy says or implies that a project is named after its god.
 - **Wordmark:** "beauti" in IM Fell English italic and "foo" in Courier Prime at about 0.86em. The same on every page.
 
@@ -126,14 +130,31 @@ src/styles/*.css                # light-dark() tokens, color-scheme: light dark
 - **The art is decoration:** the image and the god's name sit together in one `aria-hidden="true"` element.
 - **Credit** in the footer and the README: "Woodcuts from Vincenzo Cartari, *Le vere e nove imagini de gli dei delli antichi*, Padua: P. P. Tozzi, 1615. Biblioteca Nazionale Centrale di Roma copy, digitized by Google, via Internet Archive (bub_gb_Hoi_2urekcAC), Public Domain Mark 1.0."
 
-**Projects page tokens** (from mockup C; the accent changes with the colour pick)
+**Dithered woodcuts (landing page):** made at their display width, so each dot is one CSS pixel. Show them with `mask-size` in px at exactly that width.
+- `magick <leaf> -crop <whole plate> +repage -channel R -separate +channel -resize <display width>x -level 35%,82% -ordered-dither o8x8,4 -negate -alpha copy -fill black -colorize 100`
+- Aurora at 800 px wide (50rem), Saturn at 736 px (46rem). On narrow screens the browser scales them, which softens the dots.
+- Chosen by measuring each variant, lightly blurred, against the smooth woodcut: four tones and no extra softening came closest.
+
+**Accent family** (Tyrian purple; text pairs checked for WCAG 4.5:1 and APCA)
+
+| Token | Light | Dark |
+|---|---|---|
+| accent (links, labels on paper) | `#6f2563` | `#fabfec` |
+| field (full-width band) | `#6f2563` | `#581c4e` |
+| print-field (woodcut on the band) | `#803573` | `#672a5c` |
+| on-field-soft | `#ead3e4` | `#e3cadd` |
+| wash (about section) | `#e9e0e7` | `#2b1e28` |
+| print (woodcut on paper) | `#e2cedd` | `#392634` |
+| print-wash (woodcut on the wash) | `#d7bad0` | `#472d41` |
+
+**Projects page tokens** (from mockup C, with the Tyrian accent)
 
 | Token | Light | Dark |
 |---|---|---|
 | paper | `#efeee8` | `#1d1b21` |
 | ink | `#25212b` | `#e9e6de` |
 | faded (page refs, footer) | `#5c4f45` | `#b4a99d` |
-| accent (god names, "Not released yet", hover, focus) | oxblood `#7b1f28` until the pick | `#e0999c` |
+| accent (god names, "Not released yet", hover, focus) | `#6f2563` | `#fabfec` |
 | slip (install block) | `#e3e1d9` | `#2a272f` |
 
 **Do not copy** from the reference sites: their wing mark, artwork or brand names, their `#0000f2` on `#f2f2f2`, their `#1 Verb` numbering or `// comment` captions, or the "Aeonik Fono" font.
@@ -151,8 +172,8 @@ src/styles/*.css                # light-dark() tokens, color-scheme: light dark
 
 ## Steps
 
-1. **Mockup round for the landing page.** Throwaway, outside the repo. The landing page without a project list, in two or three accent colours, plus the projects page in the same colours, and a favicon and share image idea. I pick the colour and the layout.
-2. **Update this plan** with the picks: colours, the landing font, the layout, the favicon and the share image.
+1. **Mockup rounds (done 2026-12-09).** Layout L4, Tyrian purple, the 1 px Bayer dither, the "bf" favicon. The picked mockups are in `docs/mockups/` as a reference for the build.
+2. **This plan holds the picks (done).** Check at scaffold: the Fontsource package for Bricolage Grotesque. The favicon SVG must use outlined glyphs, because a favicon can't load web fonts.
 3. **Build in signed commits.** Each one passes `bun run check && bun run build`.
    1. `build:` the scaffold: package.json, bun.lock, tsconfig, biome.json, .gitignore, the Build Awesome config with TSX rendering, Layout, Wordmark, tokens and fonts.
    2. `feat:` the projects page: schema, data, Plate, CSS, footer.
