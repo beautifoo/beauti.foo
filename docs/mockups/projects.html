@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script>const q = new URLSearchParams(location.search); const s = q.get("scheme"); if (s) document.documentElement.style.colorScheme = s; document.documentElement.dataset.accent = q.get("accent") ?? "tyrian";</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>beautifoo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime&family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&display=swap">
+<style>
+  :root {
+    color-scheme: light dark;
+    /* rag paper, iron-gall ink, its faded brown, and a pigment rubric */
+    --paper: light-dark(#efeee8, #1d1b21);
+    --ink: light-dark(#25212b, #e9e6de);
+    --faded: light-dark(#5c4f45, #b4a99d);
+    --accent: light-dark(#7b1f28, #e0999c);
+    --slip: light-dark(#e3e1d9, #2a272f);
+    --serif: "IM Fell English", "Iowan Old Style", Georgia, serif;
+    --sc: "IM Fell English SC", "IM Fell English", Georgia, serif;
+    --mono: "Courier Prime", "Courier New", monospace;
+  }
+  /* the accent is the only token that changes with ?accent=; oxblood above is the default */
+  :root[data-accent="oxblood"] { --accent: light-dark(#7b1f28, #e0999c); }
+  :root[data-accent="verdigris"] { --accent: light-dark(#2f6f62, #7fc4b4); }
+  :root[data-accent="blue"] { --accent: light-dark(#1034a6, #9fb4f2); }
+  :root[data-accent="tyrian"] { --accent: light-dark(#6f2563, #fabfec); }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 400 1.1875rem/1.55 var(--serif);
+  }
+
+  .page {
+    max-width: 75rem;
+    margin-inline: auto;
+    padding-inline: clamp(16px, 4vw, 48px);
+  }
+
+  a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+  a:hover { color: var(--accent); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+  /* Title page */
+  header {
+    text-align: center;
+    padding-block: clamp(3.5rem, 11vw, 7rem) clamp(3rem, 8vw, 5.5rem);
+  }
+  .wordmark {
+    margin: 0;
+    font-weight: 400;
+    font-size: clamp(3.75rem, 15vw, 7rem);
+    line-height: 1;
+  }
+  .wordmark span:first-child { font-style: italic; }
+  .wordmark span:last-child { font-family: var(--mono); font-size: 0.86em; }
+  .intro {
+    margin: 1.25rem auto 0;
+    max-width: 26em;
+    font-size: clamp(1.1875rem, 2.4vw, 1.4375rem);
+    line-height: 1.4;
+  }
+
+  /* The plates */
+  .plates {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(4rem, 8vw, 6rem) clamp(2rem, 4vw, 3.5rem);
+  }
+  @media (min-width: 720px) {
+    .plates { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .wide { grid-column: span 2; }
+  }
+  @media (min-width: 1100px) {
+    .plates { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+
+  /* plate row and text row line up across each row of the grid */
+  .plate {
+    display: grid;
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+    row-gap: 1.75rem;
+  }
+
+  .leaf {
+    margin: 0;
+    display: grid;
+    align-content: end;
+    justify-items: center;
+    gap: 0.9rem;
+    text-align: center;
+  }
+
+  /* --w is half the woodcut's pixel width, so it never shows soft; the frame hugs it */
+  .frame {
+    position: relative;
+    width: 100%;
+    max-width: calc(var(--w) + 2.5rem + 2px);
+    padding: 1.6rem 1.25rem 1.25rem;
+    border: 1px solid var(--ink);
+    box-shadow: inset 0 0 0 3px var(--paper), inset 0 0 0 4px var(--ink);
+  }
+
+  .god {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    translate: -50% -52%;
+    padding-inline: 0.55em;
+    background: var(--paper);
+    color: var(--accent);
+    font: 400 1.3125rem/1 var(--sc);
+    letter-spacing: 0.03em;
+    white-space: nowrap;
+  }
+
+  .art { display: none; }
+  @supports (mask-image: none) {
+    .art { display: block; background: currentColor; mask: var(--art) center / contain no-repeat; }
+  }
+  .leaf figcaption { display: grid; gap: 0.15rem; max-width: 24em; }
+  .leaf figcaption i { font-size: 1.125rem; line-height: 1.35; }
+  .leaf figcaption small { font-size: 0.9375rem; color: var(--faded); }
+
+  .entry { max-width: 34em; }
+  .entry > :last-child { margin-bottom: 0; }
+  .entry h2 {
+    margin: 0 0 0.5rem;
+    font-weight: 400;
+    font-size: clamp(1.625rem, 3vw, 2rem);
+    line-height: 1.15;
+  }
+  .entry p { margin: 0 0 1rem; }
+  .entry .label { margin-bottom: 0.3rem; font-style: italic; }
+  .entry .status { font-style: italic; color: var(--accent); }
+
+  code { font-family: var(--mono); font-size: 0.86em; }
+  pre {
+    margin: 0 0 1rem;
+    padding: 0.7rem 0.9rem;
+    background: var(--slip);
+    font: 400 0.9375rem/1.45 var(--mono);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  pre code { font-size: inherit; }
+
+  /* Colophon */
+  footer {
+    margin-top: clamp(5rem, 12vw, 8rem);
+    padding-block: 0 3.5rem;
+    text-align: center;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    color: var(--faded);
+  }
+  footer p { max-width: 42em; margin: 0 auto 0.5rem; }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <h1 class="wordmark"><span>beauti</span><span>foo</span></h1>
+    <p class="intro">Small open-source projects, and how to install each one.</p>
+  </header>
+
+  <main class="plates">
+    <article id="angerona" class="plate wide">
+      <figure class="leaf" aria-hidden="true">
+        <div class="frame" style="--w: 664px">
+          <span class="god">Angerona</span>
+          <div class="art" style="--art: url(art/angerona-plate.png); aspect-ratio: 1328 / 967"></div>
+        </div>
+        <figcaption><i>Imagine della Dea Angerona</i><small>Cartari, 1615, p. 335</small></figcaption>
+      </figure>
+      <div class="entry">
+        <h2><a href="https://github.com/beautifoo/angerona">angerona</a></h2>
+        <p>A pre-push hook for git. It stops your emails, home path, login name and machine name from getting into what you push.</p>
+        <p class="status">Not released yet</p>
+      </div>
+    </article>
+
+    <article id="jsonresume-theme-quill" class="plate">
+      <figure class="leaf" aria-hidden="true">
+        <div class="frame" style="--w: 464px">
+          <span class="god">Mercury &amp; Minerva</span>
+          <div class="art" style="--art: url(art/jsonresume-theme-quill.png); aspect-ratio: 929 / 1268"></div>
+        </div>
+        <figcaption><i>Imagini di Mercurio, &amp; di Minerua</i><small>Cartari, 1615, p. 318</small></figcaption>
+      </figure>
+      <div class="entry">
+        <h2><a href="https://github.com/beautifoo/jsonresume-theme-quill">jsonresume-theme-quill</a></h2>
+        <p>A quiet, typographic theme for JSON Resume. It renders to the screen in light or dark, and to an A4 PDF.</p>
+        <pre><code>npm install jsonresume-theme-quill</code></pre>
+      </div>
+    </article>
+
+    <article id="marp-theme-aurora" class="plate">
+      <figure class="leaf" aria-hidden="true">
+        <div class="frame" style="--w: 492px">
+          <span class="god">Aurora</span>
+          <div class="art" style="--art: url(art/marp-theme-aurora.png); aspect-ratio: 985 / 1372"></div>
+        </div>
+        <figcaption><i>Imagine dell'Aurora</i><small>Cartari, 1615, p. 89</small></figcaption>
+      </figure>
+      <div class="entry">
+        <h2><a href="https://github.com/beautifoo/marp-theme-aurora">marp-theme-aurora</a></h2>
+        <p>A theme for Marp, the Markdown slide tool. Title slides look like a dawn sky, dark slides like the night, and the text contrast is measured, not guessed.</p>
+        <p>Add this URL to <code>markdown.marp.themes</code> in VS Code, then set <code>theme: aurora</code> in your deck:</p>
+        <pre><code>https://raw.githubusercontent.com/beautifoo/marp-theme-aurora/refs/heads/main/marp-aurora-theme.css</code></pre>
+      </div>
+    </article>
+
+    <article id="pomodoro" class="plate">
+      <figure class="leaf" aria-hidden="true">
+        <div class="frame" style="--w: 500px">
+          <span class="god">Saturn</span>
+          <div class="art" style="--art: url(art/pomodoro-plate.png); aspect-ratio: 1001 / 1369"></div>
+        </div>
+        <figcaption><i>Imagine di Saturno, del Tempo, &amp; dell'Anno</i><small>Cartari, 1615, p. 28</small></figcaption>
+      </figure>
+      <div class="entry">
+        <h2><a href="https://github.com/beautifoo/pomodoro">pomodoro</a></h2>
+        <p>A break reminder for the Claude Code and Pi coding agents. After 25 minutes without a break, you get a chime and a notification, and the agent gets a note so it can sum up the session.</p>
+        <p class="label">Claude Code</p>
+        <pre><code>claude plugin install pomodoro --marketplace beautifoo/pomodoro</code></pre>
+        <p class="label">Pi</p>
+        <pre><code>pi install npm:@beautifoo/pi-pomodoro</code></pre>
+      </div>
+    </article>
+
+    <article id="skills" class="plate">
+      <figure class="leaf" aria-hidden="true">
+        <div class="frame" style="--w: 662px">
+          <span class="god">Genius</span>
+          <div class="art" style="--art: url(art/skills-plate.png); aspect-ratio: 1325 / 964"></div>
+        </div>
+        <figcaption><i>Imagini del Genio buono &amp; cattiuo</i><small>Cartari, 1615, p. 398</small></figcaption>
+      </figure>
+      <div class="entry">
+        <h2><a href="https://github.com/beautifoo/skills">skills</a></h2>
+        <p>A small set of agent skills for Claude Code and other coding agents.</p>
+        <pre><code>claude plugin marketplace add beautifoo/skills</code></pre>
+        <pre><code>claude plugin install genius-skills@genius-skills</code></pre>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <p>Copyright (c) 2026 Lorenzo Pieri. The code is under the MIT License.</p>
+    <p>Woodcuts from Vincenzo Cartari, <i>Le vere e nove imagini de gli dei delli antichi</i>, Padua: P. P. Tozzi, 1615. Biblioteca Nazionale Centrale di Roma copy, digitized by Google, via Internet Archive, Public Domain Mark 1.0.</p>
+  </footer>
+</div>
+</body>
+</html>

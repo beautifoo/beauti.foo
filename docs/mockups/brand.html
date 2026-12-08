@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script>const q = new URLSearchParams(location.search); const s = q.get("scheme"); if (s) document.documentElement.style.colorScheme = s; document.documentElement.dataset.accent = q.get("accent") ?? "oxblood";</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Favicon and share image</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime&family=IM+Fell+English:ital@0;1&display=swap">
+<style>
+  :root {
+    color-scheme: light dark;
+    --paper: light-dark(#efeee8, #1d1b21);
+    --ink: light-dark(#25212b, #e9e6de);
+    --faded: light-dark(#5c4f45, #b4a99d);
+    --serif: "IM Fell English", "Iowan Old Style", Georgia, serif;
+    --mono: "Courier Prime", "Courier New", monospace;
+  }
+  /* [data-accent] works on any element, so the board can show all three accents side by side.
+     --accent is text on paper; --field and --on-field are fixed, because icons and share images are fixed files. */
+  :root, [data-accent="oxblood"] { --accent: light-dark(#7b1f28, #e0999c); --field: #7b1f28; }
+  [data-accent="verdigris"] { --accent: light-dark(#2f6f62, #7fc4b4); --field: #2f6f62; }
+  [data-accent="blue"] { --accent: light-dark(#1034a6, #9fb4f2); --field: #1034a6; }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 400 1.125rem/1.55 var(--serif);
+  }
+  .page {
+    max-width: 75rem;
+    margin-inline: auto;
+    padding: clamp(2.5rem, 6vw, 4.5rem) clamp(16px, 4vw, 48px) 3.5rem;
+  }
+
+  a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+  a:hover { color: var(--accent); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+  h1, h2, h3 { margin: 0; font-weight: 400; line-height: 1.15; }
+  h1 { font-size: clamp(2.25rem, 5vw, 3.25rem); }
+  h2 { font-size: clamp(1.75rem, 3.5vw, 2.25rem); margin-top: clamp(3.5rem, 8vw, 5.5rem); }
+  h3 { font-size: 1.5rem; font-style: italic; }
+  p { margin: 0.5rem 0 0; max-width: 40em; }
+  .note { color: var(--faded); }
+
+  /* one idea: a heading, a note, then a column per accent */
+  .idea { margin-top: 2.75rem; padding-top: 1.5rem; border-top: 1px solid var(--ink); }
+  .accents {
+    display: grid;
+    gap: 2rem clamp(1.5rem, 3vw, 2.5rem);
+    margin-top: 1.5rem;
+  }
+  @media (min-width: 760px) {
+    .accents { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  .accent-name { margin: 0 0 0.75rem; font-style: italic; color: var(--accent); }
+
+  /* the icon tile; its size comes from the s* class */
+  .ico {
+    position: relative;
+    display: block;
+    flex: none;
+    width: var(--s);
+    height: var(--s);
+    border-radius: 18.75%;
+    background: var(--field);
+    color: #efeee8;
+  }
+  .s180 { --s: 180px; }
+  .s32 { --s: 32px; }
+  .s16 { --s: 16px; }
+  .ico svg { display: block; width: 100%; height: 100%; }
+  .ring::after {
+    content: "";
+    position: absolute;
+    inset: 9%;
+    background: currentColor;
+    mask: url(art/brand/ring-small.png) center / contain no-repeat;
+  }
+  .ring.s180::after { inset: 7%; mask-image: url(art/brand/ring.png); }
+
+  /* browser chrome, fixed light and dark, as the icon will meet it */
+  .strip {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 0.75rem;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font: 400 13px/1 system-ui, sans-serif;
+  }
+  .strip.light { background: #dfe1e5; color: #1f1f1f; }
+  /* on a dark page the dark chrome needs an edge to read as a bar */
+  .strip.dark { background: #202124; color: #e8eaed; box-shadow: 0 0 0 1px light-dark(transparent, #4a4750); }
+  .tab {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    padding: 8px 28px 8px 10px;
+    border-radius: 8px;
+  }
+  .light .tab { background: #fff; }
+  .dark .tab { background: #35363a; }
+  .s180 + .strip { margin-top: 1.25rem; }
+
+  /* share images at about the size chat apps show them; each opens full size */
+  .shares {
+    display: grid;
+    gap: 2rem clamp(1.5rem, 3vw, 2.5rem);
+    margin: 1.5rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  @media (min-width: 760px) {
+    .shares { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  .shares img { display: block; width: 100%; height: auto; }
+  .shares a { display: block; }
+
+  /* hidden glyph library for the letter icons */
+  .defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true">
+  <symbol id="g-b" viewBox="0 0 32 32">
+    <text x="15.5" y="26" text-anchor="middle" fill="currentColor" font-family="IM Fell English" font-style="italic" font-size="26">b</text>
+  </symbol>
+  <symbol id="g-bf" viewBox="0 0 32 32">
+    <text x="16" y="24.5" text-anchor="middle" fill="currentColor"><tspan font-family="IM Fell English" font-style="italic" font-size="24">b</tspan><tspan font-family="Courier Prime" font-size="21">f</tspan></text>
+  </symbol>
+</svg>
+
+<div class="page">
+  <header>
+    <h1>Favicon and share image</h1>
+    <p class="note">Three favicon ideas and one share image, each in the three accents. Each favicon shows at 180 px (a phone home screen), then at 32 px and at 16 px in a browser tab, on light and on dark browser chrome.</p>
+  </header>
+
+  <main>
+    <h2>Favicon</h2>
+
+    <section class="idea" aria-labelledby="idea-b">
+      <h3 id="idea-b">The b</h3>
+      <p>The first letter of the wordmark, in Fell italic, in paper on the accent.</p>
+      <div class="accents">
+        <div data-accent="oxblood">
+          <p class="accent-name">Oxblood</p>
+          <span class="ico s180" aria-hidden="true"><svg><use href="#g-b"/></svg></span>
+          <div class="strip light"><span class="ico s32" aria-hidden="true"><svg><use href="#g-b"/></svg></span><span class="tab"><span class="ico s16" aria-hidden="true"><svg><use href="#g-b"/></svg></span>beautifoo</span></div>
+          <div class="strip dark"><span class="ico s32" aria-hidden="true"><svg><use href="#g-b"/></svg></span><span class="tab"><span class="ico s16" aria-hidden="true"><svg><use href="#g-b"/></svg></span>beautifoo</span></div>
+        </div>
+        <div data-accent="verdigris">
+          <p class="accent-name">Verdigris</p>
+          <span class="ico s180" aria-hidden="true"><svg><use href="#g-b"/></svg></span>
+          <div class="strip light"><span class="ico s32" aria-hidden="true"><svg><use href="#g-b"/></svg></span><span class="tab"><span class="ico s16" aria-hidden="true"><svg><use href="#g-b"/></svg></span>beautifoo</span></div>
+          <div class="strip dark"><span class="ico s32" aria-hidden="true"><svg><use href="#g-b"/></svg></span><span class="tab"><span class="ico s16" aria-hidden="true"><svg><use href="#g-b"/></svg></span>beautifoo</span></div>
+        </div>
+        <div data-accent="blue">
+          <p class="accent-name">Egyptian blue</p>
+          <span class="ico s180" aria-hidden="true"><svg><use href="#g-b"/></svg></span>
+          <div class="strip light"><span class="ico s32" aria-hidden="true"><svg><use href="#g-b"/></svg></span><span class="tab"><span class="ico s16" aria-hidden="true"><svg><use href="#g-b"/></svg></span>beautifoo</span></div>
+          <div class="strip dark"><span class="ico s32" aria-hidden="true"><svg><use href="#g-b"/></svg></span><span class="tab"><span class="ico s16" aria-hidden="true"><svg><use href="#g-b"/></svg></span>beautifoo</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="idea" aria-labelledby="idea-bf">
+      <h3 id="idea-bf">The bf monogram</h3>
+      <p>Both faces of the wordmark in one tile: the b in Fell italic, the f in Courier.</p>
+      <div class="accents">
+        <div data-accent="oxblood">
+          <p class="accent-name">Oxblood</p>
+          <span class="ico s180" aria-hidden="true"><svg><use href="#g-bf"/></svg></span>
+          <div class="strip light"><span class="ico s32" aria-hidden="true"><svg><use href="#g-bf"/></svg></span><span class="tab"><span class="ico s16" aria-hidden="true"><svg><use href="#g-bf"/></svg></span>beautifoo</span></div>
+          <div class="strip dark"><span class="ico s32" aria-hidden="true"><svg><use href="#g-bf"/></svg></span><span class="tab"><span class="ico s16" aria-hidden="true"><svg><use href="#g-bf"/></svg></span>beautifoo</span></div>
+        </div>
+        <div data-accent="verdigris">
+          <p class="accent-name">Verdigris</p>
+          <span class="ico s180" aria-hidden="true"><svg><use href="#g-bf"/></svg></span>
+          <div class="strip light"><span class="ico s32" aria-hidden="true"><svg><use href="#g-bf"/></svg></span><span class="tab"><span class="ico s16" aria-hidden="true"><svg><use href="#g-bf"/></svg></span>beautifoo</span></div>
+          <div class="strip dark"><span class="ico s32" aria-hidden="true"><svg><use href="#g-bf"/></svg></span><span class="tab"><span class="ico s16" aria-hidden="true"><svg><use href="#g-bf"/></svg></span>beautifoo</span></div>
+        </div>
+        <div data-accent="blue">
+          <p class="accent-name">Egyptian blue</p>
+          <span class="ico s180" aria-hidden="true"><svg><use href="#g-bf"/></svg></span>
+          <div class="strip light"><span class="ico s32" aria-hidden="true"><svg><use href="#g-bf"/></svg></span><span class="tab"><span class="ico s16" aria-hidden="true"><svg><use href="#g-bf"/></svg></span>beautifoo</span></div>
+          <div class="strip dark"><span class="ico s32" aria-hidden="true"><svg><use href="#g-bf"/></svg></span><span class="tab"><span class="ico s16" aria-hidden="true"><svg><use href="#g-bf"/></svg></span>beautifoo</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="idea" aria-labelledby="idea-ring">
+      <h3 id="idea-ring">The snake ring</h3>
+      <p>The ring Saturn holds in his woodcut. At 180 px it keeps the stars inside; at 32 and 16 px it is a thicker ring without them.</p>
+      <div class="accents">
+        <div data-accent="oxblood">
+          <p class="accent-name">Oxblood</p>
+          <span class="ico ring s180" aria-hidden="true"></span>
+          <div class="strip light"><span class="ico ring s32" aria-hidden="true"></span><span class="tab"><span class="ico ring s16" aria-hidden="true"></span>beautifoo</span></div>
+          <div class="strip dark"><span class="ico ring s32" aria-hidden="true"></span><span class="tab"><span class="ico ring s16" aria-hidden="true"></span>beautifoo</span></div>
+        </div>
+        <div data-accent="verdigris">
+          <p class="accent-name">Verdigris</p>
+          <span class="ico ring s180" aria-hidden="true"></span>
+          <div class="strip light"><span class="ico ring s32" aria-hidden="true"></span><span class="tab"><span class="ico ring s16" aria-hidden="true"></span>beautifoo</span></div>
+          <div class="strip dark"><span class="ico ring s32" aria-hidden="true"></span><span class="tab"><span class="ico ring s16" aria-hidden="true"></span>beautifoo</span></div>
+        </div>
+        <div data-accent="blue">
+          <p class="accent-name">Egyptian blue</p>
+          <span class="ico ring s180" aria-hidden="true"></span>
+          <div class="strip light"><span class="ico ring s32" aria-hidden="true"></span><span class="tab"><span class="ico ring s16" aria-hidden="true"></span>beautifoo</span></div>
+          <div class="strip dark"><span class="ico ring s32" aria-hidden="true"></span><span class="tab"><span class="ico ring s16" aria-hidden="true"></span>beautifoo</span></div>
+        </div>
+      </div>
+    </section>
+
+    <h2>Share image</h2>
+    <p>The picture chat apps and social sites show with a link, 1200 by 630 px. Shown here at about the size a chat app uses; open one to see it full size.</p>
+    <ul class="shares">
+      <li data-accent="oxblood">
+        <p class="accent-name">Oxblood</p>
+        <a href="art/brand/share-oxblood.png"><img src="art/brand/share-oxblood.png" width="1200" height="630" alt="Share image in oxblood: the wordmark and the line in paper colour on an oxblood field, with Saturn's woodcut cut off at the right edge."></a>
+      </li>
+      <li data-accent="verdigris">
+        <p class="accent-name">Verdigris</p>
+        <a href="art/brand/share-verdigris.png"><img src="art/brand/share-verdigris.png" width="1200" height="630" alt="Share image in verdigris: the wordmark and the line in paper colour on a verdigris field, with Saturn's woodcut cut off at the right edge."></a>
+      </li>
+      <li data-accent="blue">
+        <p class="accent-name">Egyptian blue</p>
+        <a href="art/brand/share-blue.png"><img src="art/brand/share-blue.png" width="1200" height="630" alt="Share image in Egyptian blue: the wordmark and the line in paper colour on an Egyptian blue field, with Saturn's woodcut cut off at the right edge."></a>
+      </li>
+    </ul>
+  </main>
+</div>
+</body>
+</html>
