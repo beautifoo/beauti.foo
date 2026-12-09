@@ -9,26 +9,36 @@ The site has a real dependency: angerona's `Cargo.toml` sets `homepage = "https:
 ## Decisions
 
 **Pages**
-- **Landing page (`/`):** a hero with the wordmark and one line, a woodcut as a partial background, a short about note, profile links, a sponsor link and a link to the projects page. It does not list the projects again.
-- **Projects page (`/projects/`):** every project with its plate, a short description and its install lines. It uses mockup C, "Plate".
+- **Landing page (`/`):** the wordmark, then man page sections. Name holds the one line. Synopsis holds the link to the projects page. Description holds the about note. Projects lists each project's name and one-line summary, and each name links to its card. See also holds the profile links, Support the sponsor link, and Bugs the contact line. A dithered woodcut prints faintly under the text.
+- **Projects page (`/projects/`):** a Name line, a Synopsis line that links to each card, then one card per project with its description, its install lines and its plate.
 - **`/projects/<name>`** redirects (302) to that project's card on the projects page.
-- **404 page.**
-- **Footer on every page:** the copyright line, a legal notice with my name and the GitHub org, and the woodcut credit.
+- **404 page:** a man page that says "No manual entry for this page", with links to the projects page and to `/`.
+- **Footer on every page:** Copyright, Legal notice (my name and the GitHub org) and Colophon (the woodcut credit and the woodcut note) sections, then `(END)` and the man page footer line.
 - **Page titles:** each page has its own `<title>`: `beautifoo` on the landing page, `Projects – beautifoo` and `Page not found – beautifoo`.
 
 **Look**
-- **Projects page:** mockup C. Framed woodcuts with the original Italian captions, IM Fell types, paper and iron-gall ink, the accent used sparingly. Reference: `docs/mockups/projects.html`.
-- **Landing page:** layout L4, "Paper". A very large wordmark on paper. Aurora, as a pale print, crosses from the hero into a tinted section that holds the about note and the links. A full-width accent band with Saturn holds "See the projects", and the footer sits on it. Body face: Bricolage Grotesque. Reference: `docs/mockups/landing.html`.
-- **Accent: Tyrian purple, for the whole site.** Light `#6f2563`. Dark links `#fabfec`. Full family under Build.
+- **"Manual", on every page.** Each page is set as a man page on fanfold listing paper. Reference: `docs/mockups/landing.html`, `projects.html`, `404.html` and `manual.css`.
+  - A running head (`BEAUTIFOO(7)`, `PROJECTS(7)` on the projects page) and a footer line frame each page. Section names hang in their own column.
+  - The paper has bands three lines tall in a Tyrian tint, and tractor-feed holes and a perforation at both edges. A dashed fold separates the cards.
+  - Dark is the pager, on Tyrian ink. Light is the printout, on paper.
+  - Picked over "Blueprint" (`docs/mockups/blueprint-*.html`), which drops Tyrian and comes close to the common blue look of developer sites. It replaces the earlier "Paper" landing page and "Plate" projects page. Those read as a template, didn't look like developer tools, leaned light, and looked like two different sites.
+  - It answers the design review in NOTES.md. The build review waits for its own round.
+- **Type:** Courier Prime for the text, with bold for project names. IM Fell English SC for section names. IM Fell English italic for "See the projects" and the Italian captions. No other faces.
+- **Accent: Tyrian purple, for the whole site.** Light `#6f2563`. Dark `#fabfec`. Full family under Build.
   - Picked over ultramarine (lapis) with a scorecard: both read equally well and keep their hue in dark mode, Tyrian is slightly better for colour-blind readers, and it sits more than twice as far (CIEDE2000 19 against 8) from the stock indigo and purple that many developer sites use.
-- **Woodcuts on the landing page are dithered:** a 1 px Bayer pattern, the variant closest to the original engraving. The projects page keeps the 1-bit woodcuts.
+- **Woodcuts on the landing page are dithered:** a 1 px Bayer pattern, the variant closest to the original engraving. The page crops the woodcut and never scales it, so each dot stays one CSS pixel on every screen. The projects page keeps the 1-bit woodcuts, unframed.
+- **Install lines** start with a `$` prompt. It comes from `::before` with empty alt text, so it is never copied or read out. Each command has `user-select: all`, so one click selects exactly one command.
+- **Arriving at a card:** the `:target` card shows its project name in reverse video, like a search hit in `less`.
+- **Motion:** CSS only, and only inside `prefers-reduced-motion: no-preference`. On load, the wordmark types itself (`steps(9)`) and a block cursor blinks twice. The sections print line by line (`clip-path` with `steps()`). All text is in place within 1 s. The landing woodcut prints like a line printer. The `:target` card prints once on arrival. Nothing else moves.
 - **Favicon:** the "bf" monogram, with "b" in IM Fell English italic and "f" in Courier Prime, in paper on a Tyrian tile. Reference: `docs/mockups/brand.html`.
 - **Share image:** 1200x630, the wordmark, the line and the dithered Saturn, on Tyrian.
 - **Each project gets a god,** shown with a woodcut from Cartari's 1615 book. The gods are decoration. No copy says or implies that a project is named after its god.
 - **Wordmark:** "beauti" in IM Fell English italic and "foo" in Courier Prime at about 0.86em. The same on every page. On the projects page and the 404 page, it links to `/`. Visitors from a project link (angerona's Homebrew homepage) land on the projects page and need a way to the rest of the site.
 
 **Content**
-- **About note:** two or three sentences in my voice. Draft: "I build these for my own work and share them. Two are themes for writing (résumés and slides), two help when you work with coding agents, and one keeps your name out of what you push with git. Bug reports and ideas are welcome on GitHub."
+- **About note:** two or three sentences in my voice. Draft: "I build these for my own work and share them. Two are themes for writing (résumés and slides), two help when you work with coding agents, and one keeps your name out of what you push with git." The Bugs section says: "Bug reports and ideas are welcome on GitHub."
+- **Project summaries** on the landing page: one line each, from the published READMEs. angerona's line ends with "Not released yet".
+- **Woodcut note** in the Colophon: "Each project gets a woodcut of a god from this book. They're decoration: the projects aren't named after them."
 - **Contact:** GitHub only (the org and each repo's issues). There is no email, because the domain takes no mail.
 - **Profiles:** X, Mastodon (with `rel="me"`), Bluesky and GitHub. The Bluesky link goes to a new org account whose handle is `@beauti.foo`.
 - **Sponsor link:** Liberapay, once the account exists.
@@ -92,7 +102,7 @@ src/styles/*.css                # light-dark() tokens, color-scheme: light dark
 
 **Packages:** pin exact versions, and set `packageManager: bun@1.3.14`.
 - `@awesome.me/buildawesome`, `react`, `react-dom`, `valibot`.
-- Fonts from Fontsource: `@fontsource/im-fell-english`, `@fontsource/im-fell-english-sc`, `@fontsource/courier-prime`, plus the landing face. None of them is variable. IM Fell English ships Latin 400 only, normal and italic. Copy the woff2 files with `addPassthroughCopy` and write our own `@font-face` rules.
+- Fonts from Fontsource: `@fontsource/im-fell-english`, `@fontsource/im-fell-english-sc`, `@fontsource/courier-prime`. None of them is variable. IM Fell English ships Latin 400 only, normal and italic. Courier Prime needs 400, 700 and 400 italic. Copy the woff2 files with `addPassthroughCopy` and write our own `@font-face` rules with `font-display: swap`. Preload Courier Prime 400 and IM Fell English italic, which the first screen needs.
 - Dev: `typescript`, `@types/react`, `@types/react-dom`, `@biomejs/biome`, `@lrnz09/biome-config` (as in pomodoro), `wrangler`. The Worker's types come from `wrangler types`.
 - Scripts: `check` runs `biome check` and `tsc --noEmit`. `build` and `dev` run Build Awesome on Bun. Biome covers all TS, TSX and JSON files.
 
@@ -138,30 +148,24 @@ src/styles/*.css                # light-dark() tokens, color-scheme: light dark
 
 **Dithered woodcuts (landing page):** made at their display width, so each dot is one CSS pixel. Show them with `mask-size` in px at exactly that width.
 - `magick <leaf> -crop <whole plate> +repage -channel R -separate +channel -resize <display width>x -level 35%,82% -ordered-dither o8x8,4 -negate -alpha copy -fill black -colorize 100`
-- Aurora at 800 px wide (50rem), Saturn at 736 px (46rem). On narrow screens the page scales them, so the browser blends neighbouring dots. All dither checks so far were at desktop width only.
+- Aurora at 800 px wide, for the landing page. Saturn at 736 px, for the share image. The page crops Aurora to the screen and never scales it, so the browser never blends neighbouring dots.
 - Chosen by measuring each variant, lightly blurred, against the smooth woodcut: four tones and no extra softening came closest.
 
-**Accent family** (Tyrian purple; text pairs checked for WCAG 4.5:1 and APCA)
+**Tokens** (from `docs/mockups/manual.css`). Audited on 2026-12-09 with culori and apca-w3. Every text pair passes WCAG 4.5:1, and every reading pair reaches APCA Lc 75 for text or Lc 60 for headings, including text on the bands, the woodcut and the install box. The dark grounds share the accent's hue (OKLCH h 332).
 
 | Token | Light | Dark |
 |---|---|---|
-| accent (links, labels on paper) | `#6f2563` | `#fabfec` |
-| field (full-width band) | `#6f2563` | `#581c4e` |
-| print-field (woodcut on the band) | `#803573` | `#672a5c` |
-| on-field-soft | `#ead3e4` | `#e3cadd` |
-| wash (about section) | `#e9e0e7` | `#2b1e28` |
-| print (woodcut on paper) | `#e2cedd` | `#392634` |
-| print-wash (woodcut on the wash) | `#d7bad0` | `#472d41` |
-
-**Projects page tokens** (from mockup C, with the Tyrian accent)
-
-| Token | Light | Dark |
-|---|---|---|
-| paper | `#efeee8` | `#1d1b21` |
-| ink | `#25212b` | `#e9e6de` |
-| faded (page refs, footer) | `#5c4f45` | `#b4a99d` |
-| accent (god names, "Not released yet", hover, focus) | `#6f2563` | `#fabfec` |
-| slip (install block) | `#e3e1d9` | `#2a272f` |
+| ground (the paper) | `#efeee8` | `#291526` |
+| bar (the bands) | `#e8e1e6` | `#30192d` |
+| ink (all text) | `#25212b` | `#eee7dc` |
+| accent (section names, god names, "See the projects", "Not released yet", hover, focus) | `#6f2563` | `#fabfec` |
+| dim (decoration only: the `$` prompt, synopsis brackets; too faint for text by APCA) | `#5c4f45` | `#c8bbaf` |
+| print (dithered woodcut under the text) | `#dccbd7` | `#42273e` |
+| plate (1-bit woodcuts) | `#2e2733` | `#ddd2cc` |
+| slip (install block) | `#e2dce0` | `#3b2037` |
+| hole (tractor-feed holes) | `#cdc8c0` | `#160914` |
+| edge (perforation, folds) | `#cfc6cc` | `#4c2f48` |
+| tile (favicon and share image, fixed files) | `#6f2563` | `#6f2563` |
 
 **Do not copy** from the reference sites: their wing mark, artwork or brand names, their `#0000f2` on `#f2f2f2`, their `#1 Verb` numbering or `// comment` captions, or the "Aeonik Fono" font.
 
@@ -178,8 +182,8 @@ src/styles/*.css                # light-dark() tokens, color-scheme: light dark
 
 ## Steps
 
-1. **Mockup rounds (done 2026-12-09).** Layout L4, Tyrian purple, the 1 px Bayer dither, the "bf" favicon. The picked mockups are in `docs/mockups/` as a reference for the build.
-2. **This plan holds the picks (done).** Check at scaffold: the Fontsource package for Bricolage Grotesque. The favicon SVG must use outlined glyphs, because a favicon can't load web fonts.
+1. **Mockup rounds (done 2026-12-09).** The "Manual" look, Tyrian purple, the 1 px Bayer dither, the "bf" favicon. The picked mockups are in `docs/mockups/` as a reference for the build.
+2. **This plan holds the picks (done).** The favicon SVG must use outlined glyphs, because a favicon can't load web fonts.
 3. **Build in signed commits.** Each one passes `bun run check && bun run build`.
    1. `build:` the scaffold: package.json, bun.lock, tsconfig, biome.json, .gitignore, the Build Awesome config with TSX rendering, Layout, Wordmark, tokens and fonts.
    2. `feat:` the projects page: schema, data, Plate, CSS, footer.
@@ -217,7 +221,8 @@ src/styles/*.css                # light-dark() tokens, color-scheme: light dark
   - Links are underlined, with a visible focus outline.
   - No motion, or only inside `prefers-reduced-motion: no-preference`.
   - It works at 390 px wide with no sideways page scroll.
-- **Dithered woodcuts on phones:** check them at 390 px and on a real phone. Look for soft dots and faint wavy stripes (moiré).
+- **Dithered woodcuts on phones:** check them at 390 px and on a real phone. The woodcut must be cropped, not scaled. Look for faint wavy stripes (moiré) on phones whose pixel ratio isn't a whole number.
+- **Install lines:** one click on a command selects exactly that command, without the `$`.
   - One axe run in both schemes.
 
 ## Risks
@@ -227,7 +232,7 @@ src/styles/*.css                # light-dark() tokens, color-scheme: light dark
 - **`.ts` data reload in the dev server** may need a cache-busting import, or a restart.
 - **`.foo` is HTTPS-only** for every domain. Don't turn on Cloudflare's HSTS setting, which isn't needed, and launch only once the certificate is Active.
 - **Unknown `/projects/<name>` values** land at the top of the projects page.
-- **The 1 px dither is dot-for-dot only on desktop.** On phones the page scales the woodcuts, so the dots can blur or show moiré. If they do, make extra dithered copies at the exact phone sizes and pick them with `image-set()` or a media query.
+- **The 1 px dither may show moiré on some phones.** The page never scales the woodcut, but a pixel ratio such as 2.625 can still show faint stripes. If it does, make extra dithered copies for those ratios and pick them with `image-set()`.
 - **The Worker's code also runs for every 404.** Keep it to the one path check and the pass-through, so it can't break the rest of the site.
 - **The scan is a Google Books scan.** Google asks for non-commercial use and for the attribution to stay. This site is non-commercial, and the credit keeps "digitized by Google".
 - **angerona's card needs a `brew install` line** once its formula ships.
