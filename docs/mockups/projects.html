@@ -4,7 +4,7 @@
 <script>const q = new URLSearchParams(location.search); const s = q.get("scheme"); if (s) document.documentElement.style.colorScheme = s; document.documentElement.dataset.accent = q.get("accent") ?? "tyrian";</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>beautifoo</title>
+<title>Projects – beautifoo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime&family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&display=swap">
@@ -58,6 +58,7 @@
     font-size: clamp(3.75rem, 15vw, 7rem);
     line-height: 1;
   }
+  .wordmark a { text-decoration: none; } /* a wordmark, not a link in running text */
   .wordmark span:first-child { font-style: italic; }
   .wordmark span:last-child { font-family: var(--mono); font-size: 0.86em; }
   .intro {
@@ -129,7 +130,7 @@
   .leaf figcaption i { font-size: 1.125rem; line-height: 1.35; }
   .leaf figcaption small { font-size: 0.9375rem; color: var(--faded); }
 
-  .entry { max-width: 34em; }
+  .entry { max-width: 34em; min-width: 0; } /* or a long install line widens the grid */
   .entry > :last-child { margin-bottom: 0; }
   .entry h2 {
     margin: 0 0 0.5rem;
@@ -148,9 +149,11 @@
     background: var(--slip);
     font: 400 0.9375rem/1.45 var(--mono);
     white-space: pre-wrap;
-    overflow-wrap: anywhere;
+    overflow-x: auto; /* only if one word is wider than the box */
   }
-  pre code { font-size: inherit; }
+  /* one code per command: it wraps at spaces and after "/", and goes on with a 2ch indent */
+  pre code { display: block; padding-inline-start: 2ch; text-indent: -2ch; font-size: inherit; }
+  pre code span { white-space: nowrap; } /* each word stays whole, also at "-" */
 
   /* Colophon */
   footer {
@@ -167,7 +170,7 @@
 <body>
 <div class="page">
   <header>
-    <h1 class="wordmark"><span>beauti</span><span>foo</span></h1>
+    <h1 class="wordmark"><a href="landing.html"><span>beauti</span><span>foo</span></a></h1>
     <p class="intro">Small open-source projects, and how to install each one.</p>
   </header>
 
@@ -198,7 +201,7 @@
       <div class="entry">
         <h2><a href="https://github.com/beautifoo/jsonresume-theme-quill">jsonresume-theme-quill</a></h2>
         <p>A quiet, typographic theme for JSON Resume. It renders to the screen in light or dark, and to an A4 PDF.</p>
-        <pre><code>npm install jsonresume-theme-quill</code></pre>
+        <pre tabindex="0"><code><span>npm</span> <span>install</span> <span>jsonresume-theme-quill</span></code></pre>
       </div>
     </article>
 
@@ -214,7 +217,7 @@
         <h2><a href="https://github.com/beautifoo/marp-theme-aurora">marp-theme-aurora</a></h2>
         <p>A theme for Marp, the Markdown slide tool. Title slides look like a dawn sky, dark slides like the night, and the text contrast is measured, not guessed.</p>
         <p>Add this URL to <code>markdown.marp.themes</code> in VS Code, then set <code>theme: aurora</code> in your deck:</p>
-        <pre><code>https://raw.githubusercontent.com/beautifoo/marp-theme-aurora/refs/heads/main/marp-aurora-theme.css</code></pre>
+        <pre tabindex="0"><code><span>https://</span><wbr><span>raw.githubusercontent.com/</span><wbr><span>beautifoo/</span><wbr><span>marp-theme-aurora/</span><wbr><span>refs/</span><wbr><span>heads/</span><wbr><span>main/</span><wbr><span>marp-aurora-theme.css</span></code></pre>
       </div>
     </article>
 
@@ -230,9 +233,9 @@
         <h2><a href="https://github.com/beautifoo/pomodoro">pomodoro</a></h2>
         <p>A break reminder for the Claude Code and Pi coding agents. After 25 minutes without a break, you get a chime and a notification, and the agent gets a note so it can sum up the session.</p>
         <p class="label">Claude Code</p>
-        <pre><code>claude plugin install pomodoro --marketplace beautifoo/pomodoro</code></pre>
+        <pre tabindex="0"><code><span>claude</span> <span>plugin</span> <span>install</span> <span>pomodoro</span> <span>--marketplace</span> <span>beautifoo/</span><wbr><span>pomodoro</span></code></pre>
         <p class="label">Pi</p>
-        <pre><code>pi install npm:@beautifoo/pi-pomodoro</code></pre>
+        <pre tabindex="0"><code><span>pi</span> <span>install</span> <span>npm:@beautifoo/</span><wbr><span>pi-pomodoro</span></code></pre>
       </div>
     </article>
 
@@ -247,15 +250,15 @@
       <div class="entry">
         <h2><a href="https://github.com/beautifoo/skills">skills</a></h2>
         <p>A small set of agent skills for Claude Code and other coding agents.</p>
-        <pre><code>claude plugin marketplace add beautifoo/skills</code></pre>
-        <pre><code>claude plugin install genius-skills@genius-skills</code></pre>
+        <pre tabindex="0"><code><span>claude</span> <span>plugin</span> <span>marketplace</span> <span>add</span> <span>beautifoo/</span><wbr><span>skills</span></code><code><span>claude</span> <span>plugin</span> <span>install</span> <span>genius-skills@genius-skills</span></code></pre>
       </div>
     </article>
   </main>
 
   <footer>
     <p>Copyright (c) 2026 Lorenzo Pieri. The code is under the MIT License.</p>
-    <p>Woodcuts from Vincenzo Cartari, <i>Le vere e nove imagini de gli dei delli antichi</i>, Padua: P. P. Tozzi, 1615. Biblioteca Nazionale Centrale di Roma copy, digitized by Google, via Internet Archive, Public Domain Mark 1.0.</p>
+    <p>Legal notice: Lorenzo Pieri, github.com/beautifoo.</p>
+    <p>Woodcuts from Vincenzo Cartari, <i>Le vere e nove imagini de gli dei delli antichi</i>, Padua: P. P. Tozzi, 1615. Biblioteca Nazionale Centrale di Roma copy, digitized by Google, via Internet Archive (bub_gb_Hoi_2urekcAC), Public Domain Mark 1.0.</p>
   </footer>
 </div>
 </body>
