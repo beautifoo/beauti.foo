@@ -108,7 +108,11 @@ src/styles/*.css                # light-dark() tokens, color-scheme: light dark
 
 - Write the card copy from the published READMEs, not from local checkouts that are ahead of them.
 - No `#` comment lines inside install blocks: zsh errors when they're pasted.
-- On narrow screens, install lines scroll sideways inside their box instead of wrapping mid-word. Each install block gets `tabindex="0"`, so keyboard users can scroll it.
+- Install lines wrap only at spaces and after a `/` (not inside `//`). No word breaks. Reference: `docs/mockups/projects.html`.
+  - Each command is one `<code>` with `display: block` and a 2ch hanging indent.
+  - Each word is a `white-space: nowrap` span, because browsers also break after `-`. A `<wbr>` follows each `/`. The copied text stays the exact command.
+  - The box scrolls sideways only when one word is wider than the box. For that case, the box gets `tabindex="0"` so keyboard users can scroll it. The card's text column gets `min-width: 0`, or the long word widens the grid and the page.
+  - Sideways scrolling alone was rejected: at 1280 px, the three-column grid cut four of the five lines mid-word, with no scroll cue on a Mac.
 - Commands that run in sequence go in one install block, one per line (skills). Alternatives get one block each, with a label (pomodoro). Two separate blocks look like a choice.
 
 **Art**
