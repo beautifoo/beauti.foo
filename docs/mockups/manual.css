@@ -1,0 +1,217 @@
+/* Direction A, "Manual": a Unix manual page, typeset like Cartari's book,
+   printed on fanfold listing paper. Dark is the pager, light is the printout. */
+:root {
+  color-scheme: light dark;
+  /* dark grounds share the accent's Tyrian hue (OKLCH h 332) */
+  --ground: light-dark(#efeee8, #291526);
+  --bar: light-dark(#e8e1e6, #30192d);       /* the listing paper's bands, three lines each */
+  --ink: light-dark(#25212b, #eee7dc);
+  --dim: light-dark(#5c4f45, #c8bbaf);       /* decoration only ($ prompt, synopsis brackets): too faint to read by APCA */
+  --accent: light-dark(#6f2563, #fabfec);
+  --print: light-dark(#dccbd7, #42273e);     /* the dithered woodcut, faint, under the text */
+  --plate: light-dark(#2e2733, #ddd2cc);     /* 1-bit plates on the projects page */
+  --slip: light-dark(#e2dce0, #3b2037);
+  --hole: light-dark(#cdc8c0, #160914);
+  --edge: light-dark(#cfc6cc, #4c2f48);
+
+  --fell: "IM Fell English", Georgia, serif;
+  --sc: "IM Fell English SC", "IM Fell English", Georgia, serif;
+  --mono: "Courier Prime", "Courier New", monospace;
+
+  --lh: 1.75rem;                        /* one printed line */
+  --feed: clamp(20px, 2.6vw, 34px);     /* the tractor-feed strip on each side */
+  --pad: clamp(14px, 4vw, 56px);
+  --head: 9.5rem;                       /* the column for section names */
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  position: relative;
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  background: repeating-linear-gradient(transparent 0 calc(3 * var(--lh)), var(--bar) 0 calc(6 * var(--lh))), var(--ground);
+  font: 400 1.0625rem/var(--lh) var(--mono);
+}
+
+/* tractor-feed holes and the perforation next to them */
+body::before, body::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  width: var(--feed);
+  background: radial-gradient(circle, var(--hole) 0 5px, var(--edge) 5.5px 6px, transparent 6.5px) center 14px / 100% 0.5in repeat-y;
+}
+body::before { left: 0; border-right: 1px dashed var(--edge); }
+body::after { right: 0; border-left: 1px dashed var(--edge); }
+
+.page {
+  position: relative;
+  isolation: isolate;
+  max-width: 76rem;
+  margin-inline: auto;
+  padding: 0 calc(var(--feed) + var(--pad)) calc(2 * var(--lh));
+}
+
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+a:hover { color: var(--accent); text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+::selection { background: var(--accent); color: var(--ground); }
+
+.runhead, .footline {
+  display: flex;
+  justify-content: space-between;
+  gap: 2ch;
+  margin: 0;
+  padding-block: var(--lh);
+  font-size: 0.9375rem;
+}
+.runhead span:nth-child(2), .footline span:nth-child(2) { display: none; }
+@media (min-width: 640px) {
+  .runhead span:nth-child(2), .footline span:nth-child(2) { display: inline; }
+}
+
+.wordmark {
+  margin: var(--lh) 0 calc(1.5 * var(--lh)) -0.04em;
+  font-weight: 400;
+  font-size: clamp(4.25rem, 16vw, 11rem);
+  line-height: 1;
+}
+.wordmark a { text-decoration: none; }
+.wordmark span:first-child { font-family: var(--fell); font-style: italic; }
+.wordmark span:last-child { font-family: var(--mono); font-size: 0.86em; }
+
+/* man(7) layout: section names hang in their own column */
+.man section { margin: 0 0 var(--lh); }
+.man h2, .man h3 {
+  margin: 0;
+  font: 400 1.1875rem/var(--lh) var(--sc);
+  letter-spacing: 0.02em;
+  color: var(--accent);
+}
+.man section > div { padding-inline-start: 4ch; max-width: 42rem; }
+.man p { margin: 0 0 var(--lh); }
+.man section > div > :last-child { margin-bottom: 0; }
+.man i { font-family: var(--fell); font-size: 1.08em; }
+@media (min-width: 760px) {
+  .man section { display: grid; grid-template-columns: var(--head) minmax(0, 42rem); }
+  .man section > div { padding-inline-start: 0; }
+}
+
+.cta { font: italic 400 clamp(2.25rem, 1.3rem + 3.6vw, 3.75rem)/1.05 var(--fell); }
+.cta a { color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 0.12em; }
+.cta a:hover { text-decoration-thickness: 4px; }
+
+.missing { margin: 0 0 calc(2 * var(--lh)); font: 700 clamp(1.375rem, 1rem + 1.6vw, 2rem)/1.3 var(--mono); }
+
+/* the landing page's project list, set like the command list in git(1) */
+.list { margin: 0; }
+.list dt { font-weight: 700; }
+.list dd { margin: 0 0 calc(0.5 * var(--lh)) 4ch; }
+.list dd:last-child { margin-bottom: 0; }
+
+.end { margin: calc(2 * var(--lh)) 0 0; }
+.end span { padding: 0 0.5ch; background: var(--ink); color: var(--ground); }
+
+/* the woodcut, printed faintly under the text; cropped, never scaled, so each dither dot stays one pixel */
+.print { display: none; }
+@supports (mask-image: none) {
+  .print {
+    display: block;
+    position: absolute;
+    z-index: -1;
+    top: calc(11 * var(--lh));
+    right: var(--feed);
+    width: min(800px, 100% - 2 * var(--feed));
+    height: 1134px;
+    background: var(--print);
+    mask: url(art/dither/aurora-final.png) left top / 800px auto no-repeat;
+  }
+}
+@media (min-width: 1024px) {
+  .print { top: calc(3 * var(--lh)); width: min(800px, 50%); }
+}
+
+/* ---------- projects page ---------- */
+.synopsis [aria-hidden] { color: var(--dim); }
+
+article {
+  margin-top: calc(2 * var(--lh));
+  padding-top: calc(1.5 * var(--lh));
+  border-top: 2px dashed var(--edge); /* a fold of the listing */
+  scroll-margin-top: var(--lh);
+}
+article .name {
+  margin: 0 0 var(--lh);
+  font: 700 clamp(1.5rem, 1.1rem + 1.6vw, 2.125rem)/1.2 var(--mono);
+  overflow-wrap: anywhere;
+}
+article .name a { text-decoration-thickness: 2px; }
+/* arriving from a project link: the name shows like a search hit in less */
+article:target .name a { padding-inline: 0.25ch; background: var(--ink); color: var(--ground); text-decoration: none; }
+.row { margin: 0 0 var(--lh); }
+.row > div { padding-inline-start: 4ch; min-width: 0; } /* or a long install line widens the grid */
+.row p { margin: 0 0 var(--lh); }
+.row > div > :last-child { margin-bottom: 0; }
+.label { font-style: italic; margin-bottom: 0.25rem !important; }
+.status { color: var(--accent); font-style: italic; }
+
+.plate { margin: 0 0 calc(1.5 * var(--lh)); display: grid; gap: 0.6rem; justify-items: start; }
+.plate .god { font: 400 1.3125rem/1 var(--sc); color: var(--accent); letter-spacing: 0.03em; }
+.plate .art { display: none; }
+@supports (mask-image: none) {
+  .plate .art { display: block; width: min(100%, var(--w)); background: var(--plate); mask: var(--art) center / contain no-repeat; }
+}
+.plate figcaption { display: grid; gap: 0.1rem; font-size: 0.9375rem; line-height: 1.4; }
+.plate figcaption i { font-family: var(--fell); font-size: 1.125rem; }
+
+@media (min-width: 760px) {
+  .row { display: grid; grid-template-columns: var(--head) minmax(0, 1fr); }
+  .row > div { padding-inline-start: 0; }
+}
+@media (min-width: 1024px) {
+  article { display: grid; grid-template-columns: var(--head) minmax(0, 32rem) minmax(0, 1fr); column-gap: 3rem; align-content: start; }
+  article .name, article .row { grid-column: 1 / 3; }
+  article .row { grid-template-columns: var(--head) minmax(0, 32rem); column-gap: 0; }
+  article .plate { grid-column: 3; grid-row: 1 / span 4; margin: 0; }
+}
+
+code { font-family: var(--mono); }
+pre {
+  margin: 0 0 var(--lh);
+  padding: 0.75rem 1ch;
+  background: var(--slip);
+  font: 400 1rem/1.5 var(--mono);
+  white-space: pre-wrap;
+  overflow-x: auto; /* only if one word is wider than the box */
+}
+/* one code per command; it wraps at spaces and after "/", hanging under the prompt */
+pre code { display: block; padding-inline-start: 2ch; text-indent: -2ch; -webkit-user-select: all; user-select: all; } /* one click selects one whole command */
+pre code::before { content: "$ " / ""; color: var(--dim); } /* the prompt is never copied or read out */
+pre.url code::before { content: none; }
+pre code span { white-space: nowrap; }
+
+/* ---------- the one motion: the page prints, line by line, in under a second ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .type { animation: type 0.45s steps(9) 0.05s backwards; }
+  .wordmark::after {
+    content: "";
+    display: inline-block;
+    width: 0.42em;
+    height: 0.7em;
+    margin-left: 0.08em;
+    background: var(--accent);
+    opacity: 0;
+    animation: blink 0.8s steps(1) 0.5s 2;
+  }
+  .draw { animation: draw 0.2s steps(var(--n, 2)) backwards; animation-delay: calc(0.4s + var(--i, 0) * 0.035s); }
+  .runhead.draw { animation-delay: 0s; }
+  .print { animation: draw 0.9s steps(36) 0.3s backwards; }
+  /* the one answer to an action: the fold you came for prints again */
+  article:target { animation: draw 0.4s steps(8) 0.2s backwards; }
+}
+@keyframes type { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+@keyframes draw { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+@keyframes blink { 0% { opacity: 1; } 50% { opacity: 0; } }

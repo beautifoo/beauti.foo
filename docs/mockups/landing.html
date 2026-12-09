@@ -1,361 +1,93 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script>const q = new URLSearchParams(location.search); const s = q.get("scheme"); if (s) document.documentElement.style.colorScheme = s; document.documentElement.dataset.accent = q.get("accent") ?? "tyrian";</script>
+<script>const s = new URLSearchParams(location.search).get("scheme"); if (s) document.documentElement.style.colorScheme = s;</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>beautifoo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Courier+Prime&family=IM+Fell+English:ital@1&display=swap">
-<style>
-  :root {
-    color-scheme: light dark;
-    /* paper and ink from the projects page */
-    --paper: light-dark(#efeee8, #1d1b21);
-    --ink: light-dark(#25212b, #e9e6de);
-    --on-field: light-dark(#efeee8, #f1efe8);
-
-    --sans: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
-    --fell: "IM Fell English", "Iowan Old Style", Georgia, serif;
-    --mono: "Courier Prime", "Courier New", monospace;
-
-    --pad: clamp(16px, 4vw, 48px);
-    --side: min(28rem, 35vw); /* the woodcut column on wide screens */
-    --gap: clamp(2rem, 4vw, 3.5rem);
-    /* used as a width: right edge of the section to the woodcut column (100% is the section) */
-    --to-side: calc(max(0px, (100% - 75rem) / 2) + var(--pad) + var(--side));
-    --cross: 6rem; /* how far the woodcut runs into the wash on small screens */
-  }
-
-  /* One family per accent: text-safe colour, deep field, mid tint on the field,
-     pale wash, and the woodcut tints on paper and on the wash.
-     oxblood sits on :root too, so the page has colour without the script. */
-  :root, :root[data-accent="oxblood"] {
-    --accent: light-dark(#7b1f28, #e0999c);
-    --field: light-dark(#7b1f28, #5e1820);
-    --print-field: light-dark(#8e2f38, #6f232c);
-    --on-field-soft: light-dark(#ecd0d1, #e3c6c7);
-    --wash: light-dark(#e9dfdb, #291e24);
-    --print: light-dark(#e4cfcc, #38262d);
-    --print-wash: light-dark(#d9bcb9, #3f2a30);
-  }
-  :root[data-accent="verdigris"] {
-    --accent: light-dark(#2a675a, #7fc4b4);
-    --field: light-dark(#255e53, #1b4a41);
-    --print-field: light-dark(#357566, #24594f);
-    --on-field-soft: light-dark(#d2e6e0, #cfe3dd);
-    --wash: light-dark(#dfe7e2, #1b2627);
-    --print: light-dark(#c9dcd4, #22302f);
-    --print-wash: light-dark(#b9d1c8, #2a3d3a);
-  }
-  :root[data-accent="blue"] {
-    --accent: light-dark(#1034a6, #9fb4f2);
-    --field: light-dark(#1034a6, #0f2d91);
-    --print-field: light-dark(#2347b9, #1a3aa5);
-    --on-field-soft: light-dark(#d3dbf5, #cbd4f3);
-    --wash: light-dark(#e2e5ef, #1e2133);
-    --print: light-dark(#cdd5ec, #262b45);
-    --print-wash: light-dark(#b8c3e6, #2e3760);
-  }
-  :root[data-accent="cinnabar"] {
-    --accent: light-dark(#b82002, #f4928a);
-    --field: light-dark(#b82002, #a5220b);
-    --print-field: light-dark(#cc361e, #b6341f);
-    --on-field-soft: light-dark(#f6e1dc, #eed4cf);
-    --wash: light-dark(#eddfdd, #2f1d1a);
-    --print: light-dark(#eacec8, #3f251f);
-    --print-wash: light-dark(#e2b9b0, #4f2b24);
-  }
-  :root[data-accent="magenta"] {
-    --accent: light-dark(#b80466, #fa93b7);
-    --field: light-dark(#b80466, #9e0d58);
-    --print-field: light-dark(#cd2375, #b02666);
-    --on-field-soft: light-dark(#f4dee4, #e9d0d7);
-    --wash: light-dark(#ecdfe3, #2e1d22);
-    --print: light-dark(#e8ccd5, #3e242d);
-    --print-wash: light-dark(#e0b7c4, #4d2a36);
-  }
-  :root[data-accent="tyrian"] {
-    --accent: light-dark(#6f2563, #fabfec);
-    --field: light-dark(#6f2563, #581c4e);
-    --print-field: light-dark(#803573, #672a5c);
-    --on-field-soft: light-dark(#ead3e4, #e3cadd);
-    --wash: light-dark(#e9e0e7, #2b1e28);
-    --print: light-dark(#e2cedd, #392634);
-    --print-wash: light-dark(#d7bad0, #472d41);
-  }
-  :root[data-accent="lapis"] {
-    --accent: light-dark(#492c9b, #b4afee);
-    --field: light-dark(#492c9b, #3e2685);
-    --print-field: light-dark(#563dad, #4a3595);
-    --on-field-soft: light-dark(#d9d7f4, #d1cfed);
-    --wash: light-dark(#e2e2ed, #222030);
-    --print: light-dark(#d3d2ea, #2c2941);
-    --print-wash: light-dark(#c2c0e3, #353251);
-  }
-  :root[data-accent="indigo"] {
-    --accent: light-dark(#2e3d6a, #a7b7df);
-    --field: light-dark(#2e3d6a, #233056);
-    --print-field: light-dark(#3c4c7a, #303e65);
-    --on-field-soft: light-dark(#d3dbee, #cad2e7);
-    --wash: light-dark(#e0e3eb, #1e222d);
-    --print: light-dark(#ced5e5, #262c3c);
-    --print-wash: light-dark(#bac4dc, #2e364c);
-  }
-  :root[data-accent="cyanotype"] {
-    --accent: light-dark(#025884, #85c4e5);
-    --field: light-dark(#025884, #014467);
-    --print-field: light-dark(#0a6899, #0d5279);
-    --on-field-soft: light-dark(#c7def0, #bdd7ea);
-    --wash: light-dark(#dbe4eb, #17242e);
-    --print: light-dark(#c4d8e7, #1a2f3e);
-    --print-wash: light-dark(#abc9df, #1c3a4e);
-  }
-  :root[data-accent="malachite"] {
-    --accent: light-dark(#176938, #7fd497);
-    --field: light-dark(#176938, #14522c);
-    --print-field: light-dark(#2b7947, #256039);
-    --on-field-soft: light-dark(#d7e8db, #c1dac7);
-    --wash: light-dark(#dce6de, #19261c);
-    --print: light-dark(#c7dbcb, #1e3223);
-    --print-wash: light-dark(#afcdb6, #223e2a);
-  }
-  :root[data-accent="orpiment"] {
-    /* a bright field: text on it is ink (light) or dark paper (dark), not paper */
-    --on-field: light-dark(#25212b, #1d1b21);
-    --accent: light-dark(#7e5403, #eebc4a);
-    --field: light-dark(#edb333, #e7ac2a);
-    --print-field: light-dark(#dc9e12, #d49807);
-    --on-field-soft: light-dark(#553d1a, #4f3815);
-    --wash: light-dark(#e8e2d6, #292111);
-    --print: light-dark(#e1d3b8, #372b10);
-    --print-wash: light-dark(#d6c298, #45340b);
-  }
-  :root[data-accent="graphite"] {
-    /* the field is ink: text on it is the paper colour of the same scheme */
-    --on-field: light-dark(#efeee8, #1d1b21);
-    --accent: light-dark(#25212b, #e9e6de);
-    --field: light-dark(#25212b, #e9e6de);
-    --print-field: light-dark(#38343f, #d4d1c8);
-    --on-field-soft: light-dark(#c2bfb8, #4a4652);
-    --wash: light-dark(#e2e1da, #28262d);
-    --print: light-dark(#d6d5ce, #322f37);
-    --print-wash: light-dark(#c8c7c0, #3b3841);
-  }
-
-  *, *::before, *::after { box-sizing: border-box; }
-
-  html { -webkit-text-size-adjust: 100%; }
-  body {
-    margin: 0;
-    background: var(--paper);
-    color: var(--ink);
-    font: 400 1.0625rem/1.5 var(--sans);
-  }
-
-  .col {
-    position: relative;
-    z-index: 2;
-    max-width: 75rem;
-    margin-inline: auto;
-    padding-inline: var(--pad);
-  }
-
-  a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.16em; }
-  a:hover { color: var(--accent); }
-  :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
-
-  .vh {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-  }
-
-  /* Decorative woodcuts: an accent tint seen through the plate's alpha */
-  .print { display: none; }
-  @supports (mask-image: none) {
-    .print { display: block; position: absolute; z-index: 1; pointer-events: none; }
-  }
-
-  /* Hero and wash share one sheet, which crops the woodcut at the band */
-  .sheet { overflow: clip; }
-
-  .hero {
-    position: relative;
-    padding-block: clamp(3rem, 7vw, 4.5rem) clamp(15rem, 60vw, 18rem);
-  }
-  .hero .col { container-type: inline-size; }
-  .wordmark {
-    margin: 0 0 0 -0.04em;
-    font-weight: 400;
-    font-size: 26.4cqi; /* the word fills the column */
-    line-height: 0.9;
-  }
-  .wordmark span:first-child { font-family: var(--fell); font-style: italic; }
-  .wordmark span:last-child { font-family: var(--mono); font-size: 0.86em; }
-  .intro {
-    margin: clamp(1.5rem, 3vw, 2.5rem) 0 0;
-    max-width: 15em;
-    font-weight: 300;
-    font-size: clamp(1.5rem, 1rem + 1.9vw, 2.375rem);
-    line-height: 1.2;
-    letter-spacing: -0.015em;
-  }
-  .go {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 1rem 2rem;
-    margin: clamp(1.75rem, 3vw, 2.5rem) 0 0;
-    font-size: 1.25rem;
-  }
-  .go .main {
-    padding: 0.6em 1em 0.65em;
-    background: var(--field);
-    color: var(--on-field);
-    font-weight: 500;
-  }
-  .go .main:hover { color: var(--on-field); text-decoration-thickness: 2px; }
-
-  /* Aurora runs from the paper into the wash, and its tint changes with the ground */
-  .hero .print {
-    right: 0;
-    bottom: calc(-1 * var(--cross));
-    width: 100%;
-    height: calc(13rem + var(--cross));
-    background: linear-gradient(var(--print) calc(100% - var(--cross)), var(--print-wash) 0);
-    mask: url(art/dither/aurora-final.png) right -6rem top 0 / calc(100% + 6rem) auto no-repeat;
-  }
-
-  .wash {
-    position: relative;
-    background: var(--wash);
-    padding-block: calc(var(--cross) + 1.5rem) clamp(3.5rem, 7vw, 4.5rem);
-  }
-  .note {
-    margin: 0;
-    max-width: 30em;
-    font-weight: 300;
-    font-size: clamp(1.25rem, 0.95rem + 1.1vw, 1.75rem);
-    line-height: 1.38;
-    letter-spacing: -0.01em;
-  }
-  .links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem 1.75rem;
-    margin: clamp(2rem, 4vw, 3rem) 0 0;
-    padding: 0;
-    list-style: none;
-    font-size: 1.1875rem;
-  }
-  .links a, .sponsor a { color: var(--accent); }
-  .links a:hover, .sponsor a:hover { color: var(--ink); }
-  .sponsor { margin: 1rem 0 0; font-size: 1.1875rem; }
-
-  @media (min-width: 960px) {
-    :root { --cross: 40rem; }
-    .hero { padding-bottom: clamp(4rem, 7vw, 6rem); }
-    .hero .print {
-      top: 0;
-      bottom: auto;
-      width: var(--to-side);
-      height: calc(100% + var(--cross));
-      mask-position: left -2rem top -3rem;
-      mask-size: 50rem auto;
-    }
-    .wash { padding-top: clamp(3.5rem, 6vw, 4.5rem); }
-    .hero .col > :not(.wordmark), .wash .col > * { max-width: calc(100% - var(--side) - var(--gap)); }
-  }
-
-  /* Band */
-  .band {
-    position: relative;
-    overflow: hidden;
-    background: var(--field);
-    color: var(--on-field);
-    padding-block: 12rem 3rem;
-  }
-  .band a:hover { color: inherit; text-decoration-thickness: 2px; }
-  .band :focus-visible { outline-color: var(--on-field); }
-  .band .print {
-    inset: 0 0 auto;
-    height: 10.5rem;
-    background: var(--print-field);
-    mask: url(art/dither/saturn-final.png) right -4rem top -2rem / 30rem auto no-repeat;
-  }
-  @media (min-width: 960px) {
-    .band { padding-block: clamp(4.5rem, 7vw, 5.5rem) 3rem; }
-    .band .print {
-      inset: 0 0 0 auto;
-      width: var(--to-side);
-      height: auto;
-      mask-position: left top -4rem;
-      mask-size: 46rem auto;
-    }
-    .band .col > * { max-width: calc(100% - var(--side) - var(--gap)); }
-  }
-  .more {
-    margin: 0;
-    font-weight: 200;
-    font-size: clamp(2.5rem, 1rem + 5.4vw, 5.5rem);
-    line-height: 1.05;
-    letter-spacing: -0.035em;
-  }
-  .more a { text-underline-offset: 0.12em; }
-
-  footer {
-    margin-top: clamp(3rem, 6vw, 4rem);
-    padding-top: 1.25rem;
-    border-top: 1px solid var(--on-field-soft);
-    font-size: 0.9375rem;
-    line-height: 1.5;
-    color: var(--on-field-soft);
-  }
-  footer p { margin: 0 0 0.5rem; max-width: 46em; }
-  footer i { font-family: var(--fell); font-size: 1.06em; }
-</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&display=swap">
+<link rel="stylesheet" href="manual.css">
 </head>
 <body>
-<div class="sheet">
-  <header class="hero">
-    <div class="print" aria-hidden="true"></div>
-    <div class="col">
-      <h1 class="wordmark"><span>beauti</span><span>foo</span></h1>
-      <p class="intro">Small open-source projects, and how to install each one.</p>
-      <p class="go">
-        <a class="main" href="projects.html">See the projects</a>
-        <a href="https://github.com/beautifoo">GitHub</a>
-      </p>
-    </div>
-  </header>
-
-  <main class="wash">
-    <div class="col">
-      <p class="note">I build these for my own work and share them. Two are themes for writing (résumés and slides), two help when you work with coding agents, and one keeps your name out of what you push with git. Bug reports and ideas are welcome on GitHub.</p>
-      <ul class="links">
-        <li><a href="#">X</a></li>
-        <li><a href="#" rel="me">Mastodon</a></li>
-        <li><a href="#"><span class="vh">Bluesky: </span>@beauti.foo</a></li>
-        <li><a href="#">GitHub</a></li>
-      </ul>
-      <p class="sponsor"><a href="#">Support on Liberapay</a></p>
-    </div>
-  </main>
-</div>
-
-<div class="band">
+<div class="page">
   <div class="print" aria-hidden="true"></div>
-  <div class="col">
-    <p class="more"><a href="projects.html">See the projects</a></p>
+
+  <p class="runhead draw" style="--i: 0"><span>BEAUTIFOO(7)</span><span>beautifoo Manual</span><span aria-hidden="true">BEAUTIFOO(7)</span></p>
+
+  <h1 class="wordmark type"><span>beauti</span><span>foo</span></h1>
+
+  <div class="man">
+    <section class="draw" style="--i: 1">
+      <h2>Name</h2>
+      <div><p>beautifoo - small open-source projects, and how to install each one.</p></div>
+    </section>
+
+    <section class="draw" style="--i: 2; --n: 4">
+      <h2>Synopsis</h2>
+      <div>
+        <p class="cta"><a href="projects.html">See the projects</a></p>
+        <p>or read the code on <a href="https://github.com/beautifoo">GitHub</a>.</p>
+      </div>
+    </section>
+
+    <section class="draw" style="--i: 3; --n: 4">
+      <h2>Description</h2>
+      <div><p>I build these for my own work and share them. Two are themes for writing (résumés and slides), two help when you work with coding agents, and one keeps your name out of what you push with git.</p></div>
+    </section>
+
+    <section class="draw" style="--i: 4; --n: 10">
+      <h2>Projects</h2>
+      <div>
+        <dl class="list">
+          <dt><a href="projects.html#angerona">angerona</a></dt>
+          <dd>A pre-push hook for git that keeps your name out of what you push. Not released yet.</dd>
+          <dt><a href="projects.html#jsonresume-theme-quill">jsonresume-theme-quill</a></dt>
+          <dd>A quiet, typographic theme for JSON Resume.</dd>
+          <dt><a href="projects.html#marp-theme-aurora">marp-theme-aurora</a></dt>
+          <dd>A theme for Marp, the Markdown slide tool.</dd>
+          <dt><a href="projects.html#pomodoro">pomodoro</a></dt>
+          <dd>A break reminder for the Claude Code and Pi coding agents.</dd>
+          <dt><a href="projects.html#skills">skills</a></dt>
+          <dd>A small set of agent skills for Claude Code and other coding agents.</dd>
+        </dl>
+      </div>
+    </section>
+
+    <section class="draw" style="--i: 5; --n: 2">
+      <h2>See also</h2>
+      <div><p><a href="https://github.com/beautifoo">GitHub</a>, <a href="#" rel="me">Mastodon</a>, <a href="#">Bluesky (@beauti.foo)</a>, <a href="#">X</a></p></div>
+    </section>
+
+    <section class="draw" style="--i: 6; --n: 1">
+      <h2>Support</h2>
+      <div><p><a href="#">Support on Liberapay</a></p></div>
+    </section>
+
+    <section class="draw" style="--i: 7; --n: 1">
+      <h2>Bugs</h2>
+      <div><p>Bug reports and ideas are welcome on GitHub.</p></div>
+    </section>
+
     <footer>
-      <p>Copyright (c) 2026 Lorenzo Pieri. The code is under the MIT License.</p>
-      <p>Legal notice: Lorenzo Pieri, github.com/beautifoo.</p>
-      <p>Woodcuts from Vincenzo Cartari, <i>Le vere e nove imagini de gli dei delli antichi</i>, Padua: P. P. Tozzi, 1615. Biblioteca Nazionale Centrale di Roma copy, digitized by Google, via Internet Archive (bub_gb_Hoi_2urekcAC), Public Domain Mark 1.0.</p>
+      <section class="draw" style="--i: 8; --n: 2">
+        <h2>Copyright</h2>
+        <div><p>Copyright (c) 2026 Lorenzo Pieri. The code is under the MIT License.</p></div>
+      </section>
+      <section class="draw" style="--i: 9; --n: 1">
+        <h2>Legal notice</h2>
+        <div><p>Lorenzo Pieri, github.com/beautifoo.</p></div>
+      </section>
+      <section class="draw" style="--i: 10; --n: 5">
+        <h2>Colophon</h2>
+        <div>
+          <p>Woodcuts from Vincenzo Cartari, <i>Le vere e nove imagini de gli dei delli antichi</i>, Padua: P. P. Tozzi, 1615. Biblioteca Nazionale Centrale di Roma copy, digitized by Google, via Internet Archive (bub_gb_Hoi_2urekcAC), Public Domain Mark 1.0.</p>
+          <p>Each project gets a woodcut of a god from this book. They're decoration: the projects aren't named after them.</p>
+        </div>
+      </section>
+      <p class="end draw" style="--i: 11; --n: 1" aria-hidden="true"><span>(END)</span></p>
+      <p class="footline draw" style="--i: 11; --n: 1"><span>beauti.foo</span><span>December 2026</span><span aria-hidden="true">BEAUTIFOO(7)</span></p>
     </footer>
   </div>
 </div>
