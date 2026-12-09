@@ -14,6 +14,7 @@ The site has a real dependency: angerona's `Cargo.toml` sets `homepage = "https:
 - **`/projects/<name>`** redirects (302) to that project's card on the projects page.
 - **404 page.**
 - **Footer on every page:** the copyright line, a legal notice with my name and the GitHub org, and the woodcut credit.
+- **Page titles:** each page has its own `<title>`: `beautifoo` on the landing page, `Projects – beautifoo` and `Page not found – beautifoo`.
 
 **Look**
 - **Projects page:** mockup C. Framed woodcuts with the original Italian captions, IM Fell types, paper and iron-gall ink, the accent used sparingly. Reference: `docs/mockups/projects.html`.
@@ -24,7 +25,7 @@ The site has a real dependency: angerona's `Cargo.toml` sets `homepage = "https:
 - **Favicon:** the "bf" monogram, with "b" in IM Fell English italic and "f" in Courier Prime, in paper on a Tyrian tile. Reference: `docs/mockups/brand.html`.
 - **Share image:** 1200x630, the wordmark, the line and the dithered Saturn, on Tyrian.
 - **Each project gets a god,** shown with a woodcut from Cartari's 1615 book. The gods are decoration. No copy says or implies that a project is named after its god.
-- **Wordmark:** "beauti" in IM Fell English italic and "foo" in Courier Prime at about 0.86em. The same on every page.
+- **Wordmark:** "beauti" in IM Fell English italic and "foo" in Courier Prime at about 0.86em. The same on every page. On the projects page and the 404 page, it links to `/`. Visitors from a project link (angerona's Homebrew homepage) land on the projects page and need a way to the rest of the site.
 
 **Content**
 - **About note:** two or three sentences in my voice. Draft: "I build these for my own work and share them. Two are themes for writing (résumés and slides), two help when you work with coding agents, and one keeps your name out of what you push with git. Bug reports and ideas are welcome on GitHub."
@@ -107,7 +108,8 @@ src/styles/*.css                # light-dark() tokens, color-scheme: light dark
 
 - Write the card copy from the published READMEs, not from local checkouts that are ahead of them.
 - No `#` comment lines inside install blocks: zsh errors when they're pasted.
-- On narrow screens, install lines scroll sideways inside their box instead of wrapping mid-word.
+- On narrow screens, install lines scroll sideways inside their box instead of wrapping mid-word. Each install block gets `tabindex="0"`, so keyboard users can scroll it.
+- Commands that run in sequence go in one install block, one per line (skills). Alternatives get one block each, with a label (pomodoro). Two separate blocks look like a choice.
 
 **Art**
 - **Source:** Vincenzo Cartari, *Le vere e nove imagini de gli dei delli antichi* (Padua, Tozzi, 1615). The Biblioteca Nazionale Centrale di Roma copy, scanned by Google, on Internet Archive as `bub_gb_Hoi_2urekcAC`, under Public Domain Mark 1.0.
