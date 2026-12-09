@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script>const s = new URLSearchParams(location.search).get("scheme"); if (s) document.documentElement.style.colorScheme = s;</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projects – beautifoo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=B612:ital,wght@0,400;0,700;1,400&family=Courier+Prime&family=IM+Fell+English:ital@0;1&display=swap">
+<link rel="stylesheet" href="blueprint.css">
+</head>
+<body>
+<div class="expose" style="--at: 50% 0%" aria-hidden="true"></div>
+<div class="sheet">
+  <header class="col">
+    <div class="top dev" style="--i: 0">
+      <p class="wordmark"><a href="blueprint-landing.html"><span>beauti</span><span>foo</span></a></p>
+      <h1>Every project, and how to install it.</h1>
+    </div>
+    <ul class="index dev" style="--i: 1">
+      <li><a href="#angerona">angerona</a></li>
+      <li><a href="#jsonresume-theme-quill">jsonresume-theme-quill</a></li>
+      <li><a href="#marp-theme-aurora">marp-theme-aurora</a></li>
+      <li><a href="#pomodoro">pomodoro</a></li>
+      <li><a href="#skills">skills</a></li>
+    </ul>
+  </header>
+
+  <main class="col details">
+    <article id="angerona" class="detail wide">
+      <figure class="view" aria-hidden="true">
+        <div class="art" style="--i: 1; --w: 664px; --art: url(art/angerona-plate.png); aspect-ratio: 1328 / 967"></div>
+        <figcaption><span class="god">Angerona</span><i>Imagine della Dea Angerona</i><small>Cartari, 1615, p. 335</small></figcaption>
+      </figure>
+      <div class="entry dev" style="--i: 2">
+        <h2><a href="https://github.com/beautifoo/angerona">angerona</a></h2>
+        <p>A pre-push hook for git. It stops your emails, home path, login name and machine name from getting into what you push.</p>
+        <p class="status">Not released yet</p>
+      </div>
+    </article>
+
+    <article id="jsonresume-theme-quill" class="detail">
+      <figure class="view" aria-hidden="true">
+        <div class="art" style="--i: 3; --w: 450px; --art: url(art/jsonresume-theme-quill.png); aspect-ratio: 900 / 1260"></div>
+        <figcaption><span class="god">Mercury &amp; Minerva</span><i>Imagini di Mercurio, &amp; di Minerua</i><small>Cartari, 1615, p. 318</small></figcaption>
+      </figure>
+      <div class="entry">
+        <h2><a href="https://github.com/beautifoo/jsonresume-theme-quill">jsonresume-theme-quill</a></h2>
+        <p>A quiet, typographic theme for JSON Resume. It renders to the screen in light or dark, and to an A4 PDF.</p>
+        <pre tabindex="0"><code><span>npm</span> <span>install</span> <span>jsonresume-theme-quill</span></code></pre>
+      </div>
+    </article>
+
+    <article id="marp-theme-aurora" class="detail">
+      <figure class="view" aria-hidden="true">
+        <div class="art" style="--i: 4; --w: 478px; --art: url(art/marp-theme-aurora.png); aspect-ratio: 956 / 1355"></div>
+        <figcaption><span class="god">Aurora</span><i>Imagine dell'Aurora</i><small>Cartari, 1615, p. 89</small></figcaption>
+      </figure>
+      <div class="entry">
+        <h2><a href="https://github.com/beautifoo/marp-theme-aurora">marp-theme-aurora</a></h2>
+        <p>A theme for Marp, the Markdown slide tool. Title slides look like a dawn sky, dark slides like the night, and the text contrast is measured, not guessed.</p>
+        <p>Add this URL to <code>markdown.marp.themes</code> in VS Code, then set <code>theme: aurora</code> in your deck:</p>
+        <pre tabindex="0"><code><span>https://</span><wbr><span>raw.githubusercontent.com/</span><wbr><span>beautifoo/</span><wbr><span>marp-theme-aurora/</span><wbr><span>refs/</span><wbr><span>heads/</span><wbr><span>main/</span><wbr><span>marp-aurora-theme.css</span></code></pre>
+      </div>
+    </article>
+
+    <article id="pomodoro" class="detail">
+      <figure class="view" aria-hidden="true">
+        <div class="art" style="--i: 5; --w: 500px; --art: url(art/pomodoro-plate.png); aspect-ratio: 1001 / 1369"></div>
+        <figcaption><span class="god">Saturn</span><i>Imagine di Saturno, del Tempo, &amp; dell'Anno</i><small>Cartari, 1615, p. 28</small></figcaption>
+      </figure>
+      <div class="entry">
+        <h2><a href="https://github.com/beautifoo/pomodoro">pomodoro</a></h2>
+        <p>A break reminder for the Claude Code and Pi coding agents. After 25 minutes without a break, you get a chime and a notification, and the agent gets a note so it can sum up the session.</p>
+        <p class="label">Claude Code</p>
+        <pre tabindex="0"><code><span>claude</span> <span>plugin</span> <span>install</span> <span>pomodoro</span> <span>--marketplace</span> <span>beautifoo/</span><wbr><span>pomodoro</span></code></pre>
+        <p class="label">Pi</p>
+        <pre tabindex="0"><code><span>pi</span> <span>install</span> <span>npm:@beautifoo/</span><wbr><span>pi-pomodoro</span></code></pre>
+      </div>
+    </article>
+
+    <article id="skills" class="detail">
+      <figure class="view" aria-hidden="true">
+        <div class="art" style="--i: 6; --w: 662px; --art: url(art/skills-plate.png); aspect-ratio: 1325 / 964"></div>
+        <figcaption><span class="god">Genius</span><i>Imagini del Genio buono &amp; cattiuo</i><small>Cartari, 1615, p. 398</small></figcaption>
+      </figure>
+      <div class="entry">
+        <h2><a href="https://github.com/beautifoo/skills">skills</a></h2>
+        <p>A small set of agent skills for Claude Code and other coding agents.</p>
+        <pre tabindex="0"><code><span>claude</span> <span>plugin</span> <span>marketplace</span> <span>add</span> <span>beautifoo/</span><wbr><span>skills</span></code><code><span>claude</span> <span>plugin</span> <span>install</span> <span>genius-skills@genius-skills</span></code></pre>
+      </div>
+    </article>
+  </main>
+
+  <footer class="titleblock">
+    <div><small>Legal notice</small>Lorenzo Pieri, github.com/beautifoo</div>
+    <div><small>Licence</small>Copyright (c) 2026 Lorenzo Pieri. The code is under the MIT License.</div>
+    <div class="sheetno"><small>Sheet</small><b>2</b> of 2</div>
+    <div class="credit"><small>Woodcuts</small>Vincenzo Cartari, <i>Le vere e nove imagini de gli dei delli antichi</i>, Padua: P. P. Tozzi, 1615. Biblioteca Nazionale Centrale di Roma copy, digitized by Google, via Internet Archive (bub_gb_Hoi_2urekcAC), Public Domain Mark 1.0.</div>
+  </footer>
+</div>
+</body>
+</html>

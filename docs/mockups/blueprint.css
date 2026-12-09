@@ -1,0 +1,233 @@
+/* Direction B, "Blueprint": each page is one sheet of a drawing set.
+   Dark is the cyanotype (white on Prussian blue), light is the diazo whiteprint (blue on white). */
+@property --r { syntax: "<percentage>"; inherits: false; initial-value: 0%; }
+
+:root {
+  color-scheme: light dark;
+  --ground: light-dark(#eff0f4, #14386a);
+  --deep: light-dark(#e1e3ed, #0d2a53);
+  --pale: light-dark(#f9f9fb, #22508a);
+  --ink: light-dark(#1d2766, #eef3f8);
+  --dim: light-dark(#4b5486, #b9cce1);
+  --accent: light-dark(#a3261b, #ebe7a0);          /* red pencil on the whiteprint, sensitizer yellow on the blueprint */
+  --rule: light-dark(rgb(29 39 102 / 0.4), rgb(238 243 248 / 0.42));
+  --grid: light-dark(rgb(29 39 102 / 0.07), rgb(238 243 248 / 0.06));
+  --exposed: light-dark(#1d2766, #f1f5f9);         /* the woodcut */
+  --slip: light-dark(rgb(29 39 102 / 0.06), rgb(4 20 46 / 0.42));
+  --sens: light-dark(#ece9b8, #67703e);            /* unexposed paper: diazo yellow, cyanotype olive */
+  --fibre: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+
+  --sans: "B612", "Helvetica Neue", Arial, sans-serif;
+  --fell: "IM Fell English", Georgia, serif;
+  --mono: "Courier Prime", "Courier New", monospace;
+  --m: clamp(10px, 1.8vw, 22px);       /* paper margin outside the border */
+  --pad: clamp(16px, 4vw, 56px);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  color: var(--ink);
+  font: 400 1rem/1.62 var(--sans);
+  /* fibre, the drawing grid, and the uneven wash of a brushed-on sensitizer */
+  background:
+    var(--fibre),
+    linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 100% 1.5rem,
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 1.5rem 100%,
+    radial-gradient(65% 40% at 12% 6%, var(--pale), transparent 70%),
+    radial-gradient(50% 55% at 95% 55%, var(--deep), transparent 72%),
+    radial-gradient(40% 30% at 30% 98%, var(--pale), transparent 70%),
+    radial-gradient(30% 25% at 70% 15%, var(--deep), transparent 75%),
+    var(--ground);
+}
+
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+a:hover { color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+::selection { background: var(--accent); color: light-dark(#fff, #14386a); }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* the sheet: a heavy border with a thin one outside it, as on a drawing */
+.sheet {
+  position: relative;
+  isolation: isolate;
+  min-height: calc(100vh - 2 * var(--m));
+  margin: var(--m);
+  border: 2px solid var(--rule);
+  outline: 1px solid var(--rule);
+  outline-offset: 5px;
+  overflow: clip;
+}
+.col { max-width: 76rem; margin-inline: auto; padding-inline: var(--pad); }
+
+.wordmark { margin: 0 0 0 -0.04em; font-weight: 400; line-height: 0.95; }
+.wordmark a { text-decoration: none; }
+.wordmark span:first-child { font-family: var(--fell); font-style: italic; }
+.wordmark span:last-child { font-family: var(--mono); font-size: 0.86em; }
+
+/* ---------- landing ---------- */
+.hero {
+  --top: clamp(3rem, 8vw, 6rem);
+  position: relative;
+  container-type: inline-size;
+  padding-block: var(--top) clamp(20rem, 80vw, 26rem);
+}
+.hero .wordmark { font-size: min(22cqi, 12.5rem); }
+.intro {
+  margin: clamp(1.25rem, 3vw, 2rem) 0 0;
+  max-width: 17em;
+  font-size: clamp(1.375rem, 0.9rem + 1.8vw, 2.125rem);
+  line-height: 1.25;
+}
+.go { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2rem; margin: clamp(2rem, 4vw, 3rem) 0 0; font-size: 1.125rem; }
+.go .main {
+  padding: 0.7em 1.1em;
+  border: 2px solid var(--accent);
+  color: var(--accent);
+  font-weight: 700;
+  text-decoration: none;
+}
+.go .main:hover { background: var(--accent); color: light-dark(#fff, #14386a); }
+
+.print { display: none; }
+@supports (mask-image: none) {
+  .print {
+    display: block;
+    position: absolute;
+    z-index: -1;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: calc(clamp(20rem, 80vw, 26rem) - 2rem); /* the hero's bottom padding, so it stays clear of the links */
+    background: var(--exposed);
+    /* cropped, never scaled: each dither dot stays one pixel; it fades out where the box ends */
+    mask:
+      url(art/dither/aurora-final.png) left 0 top -4rem / 800px auto no-repeat,
+      linear-gradient(#000 75%, transparent);
+    mask-composite: intersect;
+  }
+}
+.notes .col > * { max-width: 38rem; }
+@media (min-width: 960px) {
+  .hero { padding-bottom: clamp(4rem, 8vw, 6rem); }
+  /* the text keeps clear of the woodcut, which starts under the wordmark and runs on down the sheet */
+  .hero .col > :not(.wordmark), .notes .col > * { max-width: calc(50% - 3rem); }
+  .print {
+    top: calc(var(--top) + min(22cqi, 12.5rem) + 1.5rem);
+    bottom: auto;
+    width: min(800px, 50%);
+    height: 1134px;
+    mask: url(art/dither/aurora-final.png) left -3rem top / 800px auto no-repeat; /* drops the scan's speckled left edge */
+  }
+}
+
+.notes { padding-block: 0 clamp(3rem, 6vw, 4.5rem); }
+.note { margin: 0; font-size: clamp(1.125rem, 0.95rem + 0.6vw, 1.3125rem); line-height: 1.6; }
+.links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.75rem; margin: 2rem 0 0; padding: 0; list-style: none; font-size: 1.0625rem; }
+.links a, .sponsor a { color: var(--accent); }
+.sponsor { margin: 1rem 0 0; }
+
+/* ---------- title block (the footer on every sheet) ---------- */
+.titleblock {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin: 0;
+  border-top: 2px solid var(--rule);
+  background: var(--ground); /* the woodcut never runs under it */
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+.titleblock > div { padding: 0.6rem 0.9rem; border-bottom: 1px solid var(--rule); }
+.titleblock > div:last-child { border-bottom: 0; }
+.titleblock small { display: block; font-size: 0.75rem; color: var(--dim); }
+.titleblock i { font-family: var(--fell); font-size: 1.08em; }
+.titleblock .set .wordmark { font-size: 2rem; }
+.titleblock .sheetno b { font-size: 1.5rem; font-weight: 400; }
+@media (min-width: 760px) {
+  .titleblock {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 9rem;
+    margin-left: auto;
+    max-width: 52rem;
+    border-left: 2px solid var(--rule);
+  }
+  .titleblock > div { border-bottom: 1px solid var(--rule); border-right: 1px solid var(--rule); }
+  .titleblock > div:nth-child(3n) { border-right: 0; }
+  .titleblock .credit { grid-column: 1 / -1; border-bottom: 0; border-right: 0; }
+  .titleblock .set { grid-row: span 1; }
+}
+
+/* ---------- projects ---------- */
+.top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 1rem 2rem; padding-block: clamp(2rem, 5vw, 3.5rem) 0; }
+.top .wordmark { font-size: clamp(2.75rem, 8vw, 4.5rem); }
+.top h1 { margin: 0; font-size: clamp(1.375rem, 0.9rem + 1.8vw, 2.125rem); font-weight: 400; line-height: 1.25; max-width: 20em; }
+.index { margin: 1.5rem 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; }
+.index a { color: var(--accent); }
+
+.details {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(4rem, 8vw, 6rem) clamp(2rem, 4vw, 3.5rem);
+  padding-block: clamp(3.5rem, 7vw, 5.5rem) clamp(4rem, 8vw, 6rem);
+}
+@media (min-width: 720px) {
+  .details { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .wide { grid-column: span 2; }
+}
+@media (min-width: 1100px) { .details { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+.detail { display: grid; grid-row: span 2; grid-template-rows: subgrid; row-gap: 1.75rem; scroll-margin-top: 1rem; }
+.view { margin: 0; display: grid; align-content: end; justify-items: center; gap: 0.9rem; text-align: center; }
+.view .art { display: none; }
+@supports (mask-image: none) {
+  .view .art { display: block; width: min(100%, var(--w)); background: var(--exposed); mask: var(--art) center / contain no-repeat; }
+}
+/* a view title: underlined with a heavy and a light rule, the source under it like a scale note */
+.view figcaption { display: grid; justify-items: center; gap: 0.2rem; }
+.view .god { padding: 0 0.3em 0.15rem; border-bottom: 3px solid var(--ink); box-shadow: 0 4px 0 -2px var(--ground), 0 5px 0 -2px var(--ink); font-weight: 700; font-size: 1.0625rem; }
+.view figcaption i { margin-top: 0.5rem; font-family: var(--fell); font-size: 1.0625rem; line-height: 1.35; }
+.view figcaption small { font-size: 0.8125rem; color: var(--dim); }
+
+.entry { max-width: 34em; min-width: 0; } /* or a long install line widens the grid */
+.entry > :last-child { margin-bottom: 0; }
+.entry h2 { margin: 0 0 0.5rem; font-size: clamp(1.375rem, 2.4vw, 1.625rem); font-weight: 700; line-height: 1.2; overflow-wrap: anywhere; }
+.entry p { margin: 0 0 1rem; }
+.entry .label { margin-bottom: 0.3rem; color: var(--dim); }
+.entry .status { color: var(--accent); font-weight: 700; }
+
+code { font-family: var(--mono); font-size: 0.95em; }
+pre {
+  margin: 0 0 1rem;
+  padding: 0.7rem 0.9rem;
+  border: 1px dashed var(--rule);
+  background: var(--slip);
+  font: 400 0.9688rem/1.5 var(--mono);
+  white-space: pre-wrap;
+  overflow-x: auto; /* only if one word is wider than the box */
+}
+pre code { display: block; padding-inline-start: 2ch; text-indent: -2ch; font-size: inherit; }
+pre code span { white-space: nowrap; }
+
+/* ---------- the one motion: the sheet is exposed, then the image washes out ---------- */
+.expose { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .expose {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    pointer-events: none;
+    background: radial-gradient(circle at var(--at, 72% 30%), transparent var(--r), var(--sens) calc(var(--r) + 14%));
+    animation: expose 1.7s cubic-bezier(0.5, 0, 0.2, 1) 0.15s both;
+  }
+  .print, .view .art { animation: wash 1.3s ease-out backwards; animation-delay: calc(0.6s + var(--i, 0) * 0.15s); }
+  .dev { animation: develop 0.8s ease-out backwards; animation-delay: calc(1s + var(--i, 0) * 0.12s); }
+}
+@keyframes expose {
+  0% { --r: 0%; opacity: 1; visibility: visible; }
+  75% { opacity: 1; }
+  100% { --r: 160%; opacity: 0; visibility: hidden; }
+}
+@keyframes wash { from { opacity: 0; filter: blur(10px); } }
+@keyframes develop { from { opacity: 0; filter: blur(4px); } }
