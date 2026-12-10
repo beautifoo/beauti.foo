@@ -35,8 +35,10 @@ The site has a real dependency: angerona's `Cargo.toml` sets `homepage = "https:
 - **Install lines** start with a `$` prompt. It comes from `::before` with empty alt text, so it is never copied or read out. Each command has `user-select: all`, so one click selects exactly one command.
 - **Hover on a project, or arriving at it (`:target`):** the plate lifts, the god turns to marble, and a sparkle shows on the frame's corner.
 - **Motion:** CSS only, and only inside `prefers-reduced-motion: no-preference`. Nothing loops, so the page needs no pause button.
+  - Hover transitions count as motion too. The mockup's plate lift, sparkle and coin flip sit outside that block, so the build moves them in. With reduced motion, hover still changes the state, at once.
   - On load, the hero rises into place in under 1 s.
   - Tied to scrolling (`animation-timeline: view()`, inside `@supports`): plates and pictures drift up and shimmer into marble, the band's Aurora slides sideways, the seal's ring and orbit turn, and the coin turns over halfway to show the Aurora medallion. Hover on the seal also turns the coin.
+  - Only the plates and pictures drift, never text. The mockup drifts each whole project row from 20% opacity, so its text starts under 4.5:1.
   - Browsers without scroll timelines show the still page. Support: Chrome and Edge 115+, Safari 26+, Firefox 159+.
 - **Favicon:** "bf" with no circle, with "b" in IM Fell DW Pica italic and "f" in Courier Prime bold, in paper on a square Tyrian tile. The top bar and the footer use the same mark. It is soft at 16 px. Reference: `docs/mockups/art/brand/favicon-512.png`.
 - **Share image:** 1200x630, the wordmark and the band line on a pastel wash, with Felicity (p. 435) in Tyrian. Saturn is nude, so he isn't on the share image. Reference: `docs/mockups/art/brand/share-felicity.png`.
@@ -125,6 +127,7 @@ $0 on Cloudflare's Free plan. The yearly domain renewal is the only bill.
 - The config only maps the extension: `addExtension("11ty.tsx", { key: "11ty.js" })` and `addTemplateFormats("11ty.tsx")`. There is no compile hook, no transform and no `tsx` loader. The 2026-12-10 test build passed this way.
 - Each page returns one string: `<!doctype html>` and then `renderToStaticMarkup(...)`. React's renderer emits no doctype.
 - The input folder is `src`, so PLAN.md, the notes and the mockups stay out of `_site`.
+- Every CSS, font, art and icon URL starts with `/`, also inside `--art` values. The 404 page shows at any missing path, so a relative `plate.css` at `/a/b` would load `/a/plate.css`, and the page would show without styles. `og:image` is a full URL: `https://beauti.foo/…`.
 
 **Project data:** `src/_data/projects.ts`, checked with Valibot at build. A bad entry stops the build. The schema's `InferOutput` type is the type the templates use.
 - v4 reads `.ts` data files by itself under Bun, with no `addDataExtension`. With Eleventy 3, the dev server kept showing old data after an edit when it ran on Bun. Check this on v4.
@@ -210,7 +213,7 @@ src/styles/*.css                # light-dark() tokens, color-scheme: light dark
 
 **Dithered woodcuts (landing page):** made at their display width, so each dot is one CSS pixel. Show them with `mask-size` in px at exactly that width.
 - `magick <leaf> -crop <whole plate> +repage -channel R -separate +channel -resize <display width>x -level 35%,82% -ordered-dither o8x8,4 -negate -alpha copy -fill black -colorize 100`
-- Saturn at 736 px, for the hero (46rem). The upright Aurora at 1134x800, for the band. The pair pictures at 480 px. Felicity at 550 px, for the share image. The page crops each one to its box and never scales it, also on phones, so the browser never blends neighbouring dots.
+- Saturn at 736 px, for the hero. Write `736px`, not `46rem` as the mockup does: a rem follows the reader's font size, so the dots would scale. The upright Aurora at 1134x800, for the band. The pair pictures at 480 px. Felicity at 550 px, for the share image. The page crops each one to its box and never scales it, also on phones, so the browser never blends neighbouring dots.
 - Chosen by measuring each variant, lightly blurred, against the smooth woodcut: four tones and no extra softening came closest.
 
 **Tokens** (from `docs/mockups/plate.css`). Checked on 2026-12-10 with the WCAG 2 formula: every text pair passes 4.5:1 in both schemes. The lowest is soft on mist, 6.7:1 in light. Text on the wash, on the god behind the hero and on the install box passes too. The APCA audit from the Manual round is not redone yet.
@@ -283,10 +286,11 @@ src/styles/*.css                # light-dark() tokens, color-scheme: light dark
 - **Locally,** after a build, run `bunx wrangler dev` (the Eleventy dev server ignores `_redirects`):
   - `/` and `/projects/` return 200.
   - `/projects/angerona` returns 302 to `/projects/#angerona`.
-  - `/nope` returns 404 with the 404 page.
+  - `/nope` returns 404 with the 404 page, and `/a/b/c` does too, with its styles.
   - `/.well-known/security.txt` returns 200 as `text/plain`, with an `Expires` about 11 months ahead. It does so also with `-H 'Sec-Fetch-Mode: navigate'`, the header a browser sends.
   - `/robots.txt` returns 200.
   - `_site` has no `<script>` tags, and every page starts with `<!doctype html>`.
+  - Every `og:image` in `_site` starts with `https://`.
 - **Live:**
   - `curl -sI https://beauti.foo/` returns 200.
   - `curl -sI https://beauti.foo/projects/angerona` returns 302.
