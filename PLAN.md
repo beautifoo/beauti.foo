@@ -225,7 +225,9 @@ src/styles/*.css                # light-dark() tokens, color-scheme: light dark
 
 **Dithered woodcuts (landing page):** made at their display width, so each dot is one CSS pixel. Show them with `mask-size` in px at exactly that width.
 - `magick <leaf> -crop <whole plate> +repage -channel R -separate +channel -resize <display width>x -level 35%,82% -ordered-dither o8x8,4 -negate -alpha copy -fill black -colorize 100`
-- Saturn at 736 px, for the hero. Write `736px`, not `46rem` as the mockup does. A rem follows the reader's font size, so the dots scale. The upright Aurora at 1134x800, for the band. The pair pictures at 480 px. Felicity at 550 px, for the share image. The page crops each one to its box and never scales it, also on phones, so the browser never blends neighbouring dots.
+- Saturn at 736 px, for the hero. Write `736px`, not `46rem` as the mockup does. A rem follows the reader's font size, so the dots scale. The upright Aurora at 1134x800, for the band. The pair pictures at 480 px. Felicity at 550 px, for the share image. The page crops each one to its box and never scales it, also on phones.
+- The three dithered masks (Saturn, the band's Aurora, the pair pictures) get `image-rendering: pixelated`. Without it, a 2x or 3x screen blends neighbouring dots when it scales the mask up. Picked on 2026-12-10 from a rendered comparison in Chromium.
+  - Saturn's dots come out uneven with `pixelated` while his left fade layer is on and his left edge sits inside the box. Move his edge outside the box, or fade him with one mask layer.
 - Chosen by measuring each variant, lightly blurred, against the smooth woodcut: four tones and no extra softening came closest.
 
 **Tokens** (from `docs/mockups/plate.css`). Checked on 2026-12-10 with the WCAG 2 formula: every text pair passes 4.5:1 in both schemes. The lowest token pair is soft on mist, 6.7:1 in light. Text on the wash, on the god behind the hero and on the install box passes too. Text over the hero god's print goes lowest: 5.0:1 for the wordmark in dark at 390 px. The print's dark tints can go up to 43% before a pair drops under 4.5:1. The APCA audit from the Manual round is not redone yet.
@@ -319,7 +321,7 @@ src/styles/*.css                # light-dark() tokens, color-scheme: light dark
   - Links are underlined, with a visible focus outline.
   - No motion, or only inside `prefers-reduced-motion: no-preference`.
   - It works at 390 px wide with no sideways page scroll.
-- **Dithered woodcuts on phones:** check them at 390 px and on a real phone. The woodcut must be cropped, not scaled. Look for faint wavy stripes (moiré) on phones whose pixel ratio isn't a whole number.
+- **Dithered woodcuts on phones:** check them at 390 px and on a real phone. The woodcut must be cropped, not scaled. Look for faint wavy stripes (moiré) on phones whose pixel ratio isn't a whole number. On a 2x and a 3x screen, in Safari, Firefox and Chrome, the dots stay square.
 - **Install lines:** one click on a command selects exactly that command, without the `$`.
   - One axe run in both schemes.
 - **Privacy, live,** in a fresh browser profile:
