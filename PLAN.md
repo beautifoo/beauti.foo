@@ -236,7 +236,7 @@ src/styles/*.css                # light-dark() tokens, color-scheme: light dark
 
 - A Cloudflare Worker named `beauti-foo` that serves the built files, deployed by Workers Builds on each push to `main`.
 - Its only code is `src/worker.ts`. Requests that match a file never reach it. It answers `/.well-known/security.txt` (Contact: the org's SECURITY.md, `Expires` about 11 months from now) and passes every other request to `env.ASSETS.fetch()`, which serves the 404 page.
-- `wrangler.jsonc`: `name: beauti-foo`, `main: src/worker.ts`, `assets.directory: ./_site`, `assets.binding: "ASSETS"`, `assets.not_found_handling: "404-page"`, `routes: [{ pattern: "beauti.foo", custom_domain: true }]`, `workers_dev: false`, `preview_urls: false`, `observability: { enabled: true }` (Worker logs, kept 7 days). Committing it means Workers Builds never runs its automatic configuration.
+- `wrangler.jsonc`: `name: beauti-foo`, `main: src/worker.ts`, `compatibility_date` (the day of the commit that adds the file; Wrangler refuses to deploy without it), `assets.directory: ./_site`, `assets.binding: "ASSETS"`, `assets.not_found_handling: "404-page"`, `routes: [{ pattern: "beauti.foo", custom_domain: true }]`, `workers_dev: false`, `preview_urls: false`, `observability: { enabled: true }` (Worker logs, kept 7 days). Committing it means Workers Builds never runs its automatic configuration.
 - Build command: `bun run check && bun run build`. Deploy command: `bunx wrangler deploy`.
 - `public/_redirects`: `/projects/:name /projects/#:name 302`.
 - `www` gets a proxied AAAA `100::` record and a Redirect Rule `http*://www.*` to `https://${2}` (301).
