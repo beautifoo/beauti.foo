@@ -9,36 +9,48 @@ The site has a real dependency: angerona's `Cargo.toml` sets `homepage = "https:
 ## Decisions
 
 **Pages**
-- **Landing page (`/`):** the wordmark, then man page sections. Name holds the one line. Synopsis holds the link to the projects page. Description holds the about note. Projects lists each project's name and one-line summary, and each name links to its card. See also holds the profile links, Support the sponsor link, and Bugs the contact line. A dithered woodcut prints faintly under the text.
-- **Projects page (`/projects/`):** a Name line, a Synopsis line that links to each card, then one card per project with its description, its install lines and its plate.
-- **`/projects/<name>`** redirects (302) to that project's card on the projects page.
-- **404 page:** a man page that says "No manual entry for this page", with links to the projects page and to `/`.
-- **Footer on every page:** Copyright, Legal notice (my name and the GitHub org) and Colophon (the woodcut credit and the woodcut note) sections, then `(END)` and the man page footer line.
+- **Top bar on every page:** Projects and GitHub on the left, the "bf" mark in the middle (it links to `/`), Support on the right.
+- **Landing page (`/`):** a hero, a band, three picture-and-text pairs, then the seal. It doesn't list the projects, because the projects page does.
+  - Hero: the wordmark, the one line, "See the projects" and a GitHub link. The dithered Saturn and his stars fill the right side.
+  - Band: "Made for my own work, shared for yours." on a pastel wash, with the dithered Aurora.
+  - Pairs: "Open source" with Concord, a pair with Vulcan whose title and text are still to come, and "Ideas welcome" with Minerva. The pictures alternate sides, starting on the left.
+  - Seal: a ring that reads "READ IT ✦ FORK IT ✦ CHANGE IT ✦", inside an orbit of thin rules, around a coin with the "bf" mark. The back of the coin is the Aurora medallion.
+- **Projects page (`/projects/`):** the wordmark and "Every project, and how to install it.", then one project per row, A to Z. Each row has the god's plate and the entry: the name (a link to the repo, except for camena), Description and Install. Plates alternate sides.
+- **`/projects/<name>`** redirects (302) to that project's row on the projects page.
+- **404 page:** the landing page's hero, with Iris in place of Saturn. It says "Page not found" and "Nothing lives at this address.", and links to the projects page and to `/` ("Go home").
+- **Footer on every page:** Profiles and Support columns, then the mark, the copyright line ("Copyright (c) 2026 Lorenzo Pieri."), the Legal notice (my name and the GitHub org) and the Colophon (the woodcut credit and the woodcut note). It makes no licence claim, because camena has no licence yet.
 - **Page titles:** each page has its own `<title>`: `beautifoo` on the landing page, `Projects – beautifoo` and `Page not found – beautifoo`.
 
 **Look**
-- **"Manual", on every page.** Each page is set as a man page on fanfold listing paper. Reference: `docs/mockups/manual-landing.html`, `manual-projects.html`, `manual-404.html` and `manual.css`.
-  - A running head (`BEAUTIFOO(7)`, `PROJECTS(7)` on the projects page) and a footer line frame each page. Section names hang in their own column.
-  - The paper has bands three lines tall in a Tyrian tint, and tractor-feed holes and a perforation at both edges. A dashed fold separates the cards.
-  - Dark is the pager, on Tyrian ink. Light is the printout, on paper.
-  - Picked over "Blueprint" (`docs/mockups/blueprint-*.html`), which drops Tyrian and comes close to the common blue look of developer sites. It replaces the earlier "Paper" landing page and "Plate" projects page. Those read as a template, didn't look like developer tools, leaned light, and looked like two different sites.
-  - It answers the design review in NOTES.md. The build review waits for its own round.
-- **Type:** Courier Prime for the text, with bold for project names. IM Fell English SC for section names. IM Fell English italic for "See the projects" and the Italian captions. No other faces.
+- **"Plate", on every page.** Pastel paper, one Tyrian accent, and gods from Cartari's book. Reference: `docs/mockups/landing.html`, `projects.html`, `404.html` and `plate.css`.
+  - A light vaporwave layer: a pink, lilac and aqua wash, gods that turn to marble, and a soft print offset on the wordmark. No sun, grid, windows or tape effects.
+  - Plates: the god on a mist fill, in a frame with a lilac double rule. The god's name sits on the top rule in small caps. The Italian caption and "Cartari, 1615, p. N" go under the plate.
+  - Picked on 2026-12-10 over a desktop look and a collage look, which read as retrowave and messy. "Manual" stays as the fallback (`docs/mockups/manual-*.html`). "Blueprint" (`docs/mockups/blueprint-*.html`) lost earlier, because it drops Tyrian and comes close to the common blue look of developer sites.
+  - The build review waits for its own round.
+- **Type:** Courier Prime for the text, with bold for project names. IM Fell English SC for section names, god names, the band line and the seal. IM Fell DW Pica italic for "beauti", the "b" of the mark, "See the projects" and the Italian captions. Of the Google Fonts faces, DW Pica italic comes closest to the book's own italic. No other faces.
 - **Accent: Tyrian purple, for the whole site.** Light `#6f2563`. Dark `#fabfec`. Full family under Build.
   - Picked over ultramarine (lapis) with a scorecard: both read equally well and keep their hue in dark mode, Tyrian is slightly better for colour-blind readers, and it sits more than twice as far (CIEDE2000 19 against 8) from the stock indigo and purple that many developer sites use.
-- **Woodcuts on the landing page are dithered:** a 1 px Bayer pattern, the variant closest to the original engraving. The page crops the woodcut and never scales it, so each dot stays one CSS pixel on every screen. The projects page keeps the 1-bit woodcuts, unframed.
+- **Woodcuts:** the plates use 1-bit woodcuts. Saturn, the band's Aurora and the pair pictures are dithered: a 1 px Bayer pattern, the variant closest to the original engraving. The page crops a dithered woodcut and never scales it, also on phones, so each dot stays one CSS pixel on every screen. Iris on the 404 page is a 1-bit woodcut.
 - **Install lines** start with a `$` prompt. It comes from `::before` with empty alt text, so it is never copied or read out. Each command has `user-select: all`, so one click selects exactly one command.
-- **Arriving at a card:** the `:target` card shows its project name in reverse video, like a search hit in `less`.
-- **Motion:** CSS only, and only inside `prefers-reduced-motion: no-preference`. On load, the wordmark types itself (`steps(9)`) and a block cursor blinks twice. The sections print line by line (`clip-path` with `steps()`). All text is in place within 1 s. The landing woodcut prints like a line printer. The `:target` card prints once on arrival. Nothing else moves.
-- **Favicon:** the "bf" monogram, with "b" in IM Fell English italic and "f" in Courier Prime, in paper on a Tyrian tile. Reference: `docs/mockups/brand.html`.
-- **Share image:** 1200x630, the wordmark, the line and the dithered Saturn, on Tyrian.
+- **Hover on a project, or arriving at it (`:target`):** the plate lifts, the god turns to marble, and a sparkle shows on the frame's corner.
+- **Motion:** CSS only, and only inside `prefers-reduced-motion: no-preference`. Nothing loops, so the page needs no pause button.
+  - On load, the hero rises into place in under 1 s.
+  - Tied to scrolling (`animation-timeline: view()`, inside `@supports`): plates and pictures drift up and shimmer into marble, the band's Aurora slides sideways, the seal's ring and orbit turn, and the coin turns over halfway to show the Aurora medallion. Hover on the seal also turns the coin.
+  - Browsers without scroll timelines show the still page. Support: Chrome and Edge 115+, Safari 26+, Firefox 159+.
+- **Favicon:** "bf" with no circle, with "b" in IM Fell DW Pica italic and "f" in Courier Prime bold, in paper on a square Tyrian tile. The top bar and the footer use the same mark. It is soft at 16 px. Reference: `docs/mockups/art/brand/favicon-512.png`.
+- **Share image:** 1200x630, the wordmark and the band line on a pastel wash, with Felicity (p. 435) in Tyrian. Saturn is nude, so he isn't on the share image. Reference: `docs/mockups/art/brand/share-felicity.png`.
 - **Each project gets a god,** shown with a woodcut from Cartari's 1615 book. The gods are decoration. No copy says or implies that a project is named after its god.
-- **Wordmark:** "beauti" in IM Fell English italic and "foo" in Courier Prime at about 0.86em. The same on every page. On the projects page and the 404 page, it links to `/`. Visitors from a project link (angerona's Homebrew homepage) land on the projects page and need a way to the rest of the site.
+- **Wordmark:** "beauti" in IM Fell DW Pica italic and "foo" in Courier Prime at about 0.86em, with a soft print offset in aqua and pink. The same on every page. On the projects page and the 404 page, it links to `/`. Visitors from a project link (angerona's Homebrew homepage) land on the projects page and need a way to the rest of the site.
 
 **Content**
-- **About note:** two or three sentences in my voice. Draft: "I build these for my own work and share them. Two are themes for writing (résumés and slides), two help when you work with coding agents, and one keeps your name out of what you push with git." The Bugs section says: "Bug reports and ideas are welcome on GitHub."
-- **Project summaries** on the landing page: one line each, from the published READMEs. angerona's line ends with "Not released yet".
-- **Woodcut note** in the Colophon: "Each project gets a woodcut of a god from this book. They're decoration: the projects aren't named after them."
+- **Landing copy,** in my voice:
+  - One line: "Small tools for coding, theming and writing."
+  - Band: "Made for my own work, shared for yours."
+  - "Open source": "Take it apart, learn from it, build on it."
+  - The Vulcan pair: my own title and text, still to come.
+  - "Ideas welcome": "Spotted a bug or want something new? Tell me on GitHub."
+- **Project descriptions** on the projects page: from the published READMEs. Reference: `docs/mockups/projects.html`.
+- **Woodcut note** in the Colophon: "Each project gets a woodcut of a god from this book."
 - **Contact:** GitHub only (the org and each repo's issues). There is no email, because the domain takes no mail.
 - **Profiles:** X, Mastodon (with `rel="me"`), Bluesky and GitHub. The Bluesky link goes to a new org account whose handle is `@beauti.foo`.
 - **Sponsor link:** Liberapay, once the account exists.
@@ -55,9 +67,9 @@ The site has a real dependency: angerona's `Cargo.toml` sets `homepage = "https:
 
 ## Defaults (open to change)
 
-- **Card ids** are the repo names: `angerona`, `jsonresume-theme-quill`, `marp-theme-aurora`, `pomodoro`, `skills`. One value gives the anchor, the redirect and the art file.
-- **Cards don't over-claim.** No versions, no badges. A project with no install line shows "Not released yet" (angerona). homebrew-tap gets no card.
-- **quill's god** is Mercury & Minerva (p. 318).
+- **Project ids** are the repo names: `angerona`, `camena`, `jsonresume-theme-quill`, `marp-theme-aurora`, `pomodoro`, `quell`, `skills`. One value gives the anchor, the redirect and the art file.
+- **Entries don't over-claim.** No versions, no badges. A project with no install line shows "Not released yet" (angerona, camena, quell). camena's repo is private, so its name has no link. homebrew-tap gets no entry.
+- **Gods in reserve** for new projects, from my favourites in the book: Aesculapius (p. 74), Salus (p. 81), Serapis (p. 70), Diana Cinthia (p. 100), Jupiter (p. 137), Juno Lucina (p. 161), the three Fates (p. 270), Peace (p. 286), Mars (p. 351), Discord (p. 357), Victory (p. 360), Typhon (p. 387), Fortune (p. 405), happy and sad Fortune (p. 407), Scythian Fortune (p. 425), two Victories (p. XX), Victory crowning (p. XXII), a haloed monk (p. XL) and a bodhisattva (p. LXII). Also the plates on pp. 55, 170, 203, 212, 264, 278, 369 and 481. Janus is kept for LRNZ09/janus.
 - **No analytics, no tests.** The data is checked at build, and tsc checks the code.
 
 ## Cost
@@ -91,7 +103,7 @@ scripts/art.sh
 public/_redirects public/robots.txt
 public/art/<id>.png public/art/<id>-plate.png public/art/bg-<god>.png
 src/lib/project.ts              # Valibot schema and its InferOutput type
-src/_data/projects.ts           # the five projects, parsed with the schema
+src/_data/projects.ts           # the seven projects, parsed with the schema
 src/_components/*.tsx           # Layout, Wordmark, Plate, Footer
 src/index.11ty.tsx              # landing page
 src/projects.11ty.tsx           # projects page, /projects/
@@ -102,26 +114,28 @@ src/styles/*.css                # light-dark() tokens, color-scheme: light dark
 
 **Packages:** pin exact versions, and set `packageManager: bun@1.3.14`.
 - `@awesome.me/buildawesome`, `react`, `react-dom`, `valibot`.
-- Fonts from Fontsource: `@fontsource/im-fell-english`, `@fontsource/im-fell-english-sc`, `@fontsource/courier-prime`. None of them is variable. IM Fell English ships Latin 400 only, normal and italic. Courier Prime needs 400, 700 and 400 italic. Copy the woff2 files with `addPassthroughCopy` and write our own `@font-face` rules with `font-display: swap`. Preload Courier Prime 400 and IM Fell English italic, which the first screen needs.
+- Fonts from Fontsource: `@fontsource/im-fell-dw-pica`, `@fontsource/im-fell-english-sc`, `@fontsource/courier-prime`. None of them is variable. The IM Fell faces ship Latin 400 only. The site needs DW Pica italic only. Courier Prime needs 400, 700 and 400 italic. Copy the woff2 files with `addPassthroughCopy` and write our own `@font-face` rules with `font-display: swap`. Preload Courier Prime 400 and IM Fell DW Pica italic, which the first screen needs.
 - Dev: `typescript`, `@types/react`, `@types/react-dom`, `@biomejs/biome`, `@lrnz09/biome-config` (as in pomodoro), `wrangler`. The Worker's types come from `wrangler types`.
 - Scripts: `check` runs `biome check` and `tsc --noEmit`. `build` and `dev` run Build Awesome on Bun. Biome covers all TS, TSX and JSON files.
 
-**Card data** (the five projects)
+**Project data** (the seven projects)
 
 | id | install |
 |---|---|
 | angerona | none: "Not released yet" |
+| camena | none: "Not released yet". No repo link: the repo is private. |
 | jsonresume-theme-quill | `npm install jsonresume-theme-quill` |
 | marp-theme-aurora | a line saying where it goes, then the raw `main` theme URL |
 | pomodoro | Claude Code: `claude plugin install pomodoro --marketplace beautifoo/pomodoro`. Pi: `pi install npm:@beautifoo/pi-pomodoro` |
+| quell | none: "Not released yet" |
 | skills | `claude plugin marketplace add beautifoo/skills` then `claude plugin install genius-skills@genius-skills` |
 
-- Write the card copy from the published READMEs, not from local checkouts that are ahead of them.
+- Write the entry copy from the published READMEs, not from local checkouts that are ahead of them.
 - No `#` comment lines inside install blocks: zsh errors when they're pasted.
-- Install lines wrap only at spaces and after a `/` (not inside `//`). No word breaks. Reference: `docs/mockups/manual-projects.html`.
+- Install lines wrap only at spaces and after a `/` (not inside `//`). No word breaks. Reference: `docs/mockups/projects.html`.
   - Each command is one `<code>` with `display: block` and a 2ch hanging indent.
   - Each word is a `white-space: nowrap` span, because browsers also break after `-`. A `<wbr>` follows each `/`. The copied text stays the exact command.
-  - The box scrolls sideways only when one word is wider than the box. For that case, the box gets `tabindex="0"` so keyboard users can scroll it. The card's text column gets `min-width: 0`, or the long word widens the grid and the page.
+  - The box scrolls sideways only when one word is wider than the box. For that case, the box gets `tabindex="0"` so keyboard users can scroll it. The entry's text column gets `min-width: 0`, or the long word widens the grid and the page.
   - Sideways scrolling alone was rejected: at 1280 px, the three-column grid cut four of the five lines mid-word, with no scroll cue on a Mac.
 - Commands that run in sequence go in one install block, one per line (skills). Alternatives get one block each, with a label (pomodoro). Two separate blocks look like a choice.
 
@@ -135,39 +149,52 @@ src/styles/*.css                # light-dark() tokens, color-scheme: light dark
   | God | Project | Page | Leaf | Rotate | Card crop | Whole plate |
   |---|---|---|---|---|---|---|
   | Angerona | angerona | 335 | 0384 | 90 | 375x911+1181+389, white out 0,216-48,911 and 295,0-375,346 | 1300x945+790+392 |
+  | the nine Muses | camena | 48 | 0089 | 90 | 1316x930+760+470 | same |
   | Mercury & Minerva | jsonresume-theme-quill | 318 | 0367 | 0 | 900x1260+450+440 | same |
-  | Aurora | marp-theme-aurora | 89 | 0132 | 0 | 956x1355+392+396 | same |
-  | Saturn | pomodoro | 28 | 0067 | 0 | 883x1221+409+499 | 980x1353+412+372 |
+  | Aurora | marp-theme-aurora, the band, the seal | 89 | 0132 | 0, then 90 at the end | 956x1355+392+396 | same |
+  | the Hours | pomodoro | 493 | 0544 | 0 | 930x1282+401+425 | same |
+  | Nemesis | quell | 409 | 0460 | 0 | 944x1376+392+412 | same |
   | Genius | skills | 398 | 0449 | 90 | 508x833+1145+556, white out 0,0-60,60 and 380,0-508,45 and 430,560-508,833 | 1300x940+748+440 |
+  | Saturn | the landing hero | 28 | 0067 | 0 | 883x1221+409+499 | 980x1353+412+372 |
+  | Iris | the 404 hero | 165 | 0210 | 0 | 945x1360+422+412 | none |
+  | Concord | the "Open source" pair | 289 | 0338 | 90 | none | 1294x938+764+404 |
+  | Vulcan and the Cyclopes | the second pair | 347 | 0396 | 90 | none | 1348x920+724+392 |
+  | Minerva | the "Ideas welcome" pair | 327 | 0376 | 90 | none | 1324x926+742+418 |
+  | Felicity | the share image | 435 | 0486 | 0 | none | 966x1107+398+606, white out the right frame line and the roundel |
 
+  - Every new row was checked by rebuilding the committed mask from the leaf: 0 pixels differ.
   - Saturn is on p. 28 (Saturn of Time and of the Year, walking under the stars with the snake ring). p. 22 is text, and p. 24 shows him eating his children.
-  - Aurora looks upside down, but that's how the book prints it: Pegasus dives head first.
-- **CSS:** the art is a mask, so it takes the text colour and dark mode works by itself: `.art { display: none } @supports (mask-image: none) { .art { display: block; background: currentColor; mask: var(--art) center / contain no-repeat } }`. Show a 1-bit mask at no more than half its pixel width. Background masks may go up to about 1.5x.
+  - Vulcan's leaf on the image server changed on 2026-12-10: today's download is darker than the one the mockup used. Keep the committed PNG, or crop again by eye.
+  - The seal's medallion is the Pegasus roundel cut from the Aurora card (320x265+0+1090 of the card, squeezed to a circle, 960x960), turned 90° like Aurora.
+  - The share image's Felicity has a traced roundel white-out, so commit its PNG and don't rebuild it in `scripts/art.sh`.
+  - The book prints Aurora on her side. Turn her 90° clockwise to stand her up, in the plate, the band and the seal's medallion.
+- **CSS:** the art is a mask, so it takes the accent colour and dark mode works by itself: `.art { display: none } @supports (mask-image: none) { .art { display: block; background: var(--accent); mask: var(--art) center / contain no-repeat } }`. Two pseudo-elements on `.art` carry the marble: `::before` for the scroll shimmer and `::after` for hover, so the two never fight. Show a 1-bit mask at no more than half its pixel width. Iris on the 404 page is the one exception, at about 0.8x, because she fills the hero. Background masks may go up to about 1.5x.
 - **The art is decoration:** the image and the god's name sit together in one `aria-hidden="true"` element.
 - **Credit** in the footer and the README: "Woodcuts from Vincenzo Cartari, *Le vere e nove imagini de gli dei delli antichi*, Padua: P. P. Tozzi, 1615. Biblioteca Nazionale Centrale di Roma copy, digitized by Google, via Internet Archive (bub_gb_Hoi_2urekcAC), Public Domain Mark 1.0."
 
 **Dithered woodcuts (landing page):** made at their display width, so each dot is one CSS pixel. Show them with `mask-size` in px at exactly that width.
 - `magick <leaf> -crop <whole plate> +repage -channel R -separate +channel -resize <display width>x -level 35%,82% -ordered-dither o8x8,4 -negate -alpha copy -fill black -colorize 100`
-- Aurora at 800 px wide, for the landing page. Saturn at 736 px, for the share image. The page crops Aurora to the screen and never scales it, so the browser never blends neighbouring dots.
+- Saturn at 736 px, for the hero (46rem). The upright Aurora at 1134x800, for the band. The pair pictures at 480 px. Felicity at 550 px, for the share image. The page crops each one to its box and never scales it, also on phones, so the browser never blends neighbouring dots.
 - Chosen by measuring each variant, lightly blurred, against the smooth woodcut: four tones and no extra softening came closest.
 
-**Tokens** (from `docs/mockups/manual.css`). Audited on 2026-12-09 with culori and apca-w3. Every text pair passes WCAG 4.5:1, and every reading pair reaches APCA Lc 75 for text or Lc 60 for headings, including text on the bands, the woodcut and the install box. The dark grounds share the accent's hue (OKLCH h 332).
+**Tokens** (from `docs/mockups/plate.css`). Checked on 2026-12-10 with the WCAG 2 formula: every text pair passes 4.5:1 in both schemes. The lowest is soft on mist, 6.7:1 in light. Text on the wash, on the god behind the hero and on the install box passes too. The APCA audit from the Manual round is not redone yet.
 
 | Token | Light | Dark |
 |---|---|---|
-| ground (the paper) | `#efeee8` | `#291526` |
-| bar (the bands) | `#e8e1e6` | `#30192d` |
-| ink (all text) | `#25212b` | `#eee7dc` |
-| accent (section names, god names, "See the projects", "Not released yet", hover, focus) | `#6f2563` | `#fabfec` |
-| dim (decoration only: the `$` prompt, synopsis brackets; too faint for text by APCA) | `#5c4f45` | `#c8bbaf` |
-| print (dithered woodcut under the text) | `#dccbd7` | `#42273e` |
-| plate (1-bit woodcuts) | `#2e2733` | `#ddd2cc` |
-| slip (install block) | `#e2dce0` | `#3b2037` |
-| hole (tractor-feed holes) | `#cdc8c0` | `#160914` |
-| edge (perforation, folds) | `#cfc6cc` | `#4c2f48` |
-| tile (favicon and share image, fixed files) | `#6f2563` | `#6f2563` |
+| paper (the ground) | `#fbf5f9` | `#1b1527` |
+| mist (plate fill, install box, the hero's lower half) | `#f3eefc` | `#221a33` |
+| ink (all text) | `#241a33` | `#f0eaf8` |
+| soft (captions and the footer credits) | `#5b4e6e` | `#c3b8d6` |
+| rule (the footer line, the plate shadow on hover) | `#e6cfe1` | `#3e3156` |
+| accent (woodcuts, section names, god names, links, "See the projects", "Not released yet", focus) | `#6f2563` | `#fabfec` |
+| on-accent (text on the accent) | `#ffffff` | `#241a33` |
+| lilac (plate rules, the orbit) | `#c9b8f2` | `#b19de4` |
+| pink, aqua (the wordmark's print offset, the button's offset, the install box's left rule) | `#f4b6d8`, `#a6e1e8` | `#e9a3cc`, `#86cdd6` |
+| wash (the band and the pair pictures) | `#fbe3ef` → `#ece4fb` → `#dff3f5` | `#3a2340` → `#2b2548` → `#1f3340` |
+| marble (gods on hover and scroll) | `#a0468f` → `#7a68c8` → `#3f9aa6` | `#f4b6d8` → `#c9b8f2` → `#a6e1e8` |
+| tile (favicon, fixed file) | `#6f2563` | `#6f2563` |
 
-**Do not copy** from the reference sites: their wing mark, artwork or brand names, their `#0000f2` on `#f2f2f2`, their `#1 Verb` numbering or `// comment` captions, or the "Aeonik Fono" font.
+**Do not copy** from the reference sites: their wing mark, artwork or brand names, their `#0000f2` on `#f2f2f2`, their `#1 Verb` numbering or `// comment` captions, or the "Aeonik Fono" font. nousresearch.com gave the idea for the seal in an orbit, the band and the pairs. Copy none of its marks, art or words.
 
 ## Hosting
 
@@ -182,7 +209,7 @@ src/styles/*.css                # light-dark() tokens, color-scheme: light dark
 
 ## Steps
 
-1. **Mockup rounds (done 2026-12-09).** The "Manual" look, Tyrian purple, the 1 px Bayer dither, the "bf" favicon. The picked mockups are in `docs/mockups/` as a reference for the build.
+1. **Mockup rounds (done 2026-12-10).** The "Plate" look, Tyrian purple, the 1 px Bayer dither, the "bf" favicon. The picked mockups are in `docs/mockups/` as a reference for the build, with "Manual" kept there as the fallback.
 2. **This plan holds the picks (done).** The favicon SVG must use outlined glyphs, because a favicon can't load web fonts.
 3. **Build in signed commits.** Each one passes `bun run check && bun run build`.
    1. `build:` the scaffold: package.json, bun.lock, tsconfig, biome.json, .gitignore, the Build Awesome config with TSX rendering, Layout, Wordmark, tokens and fonts.
@@ -235,8 +262,9 @@ src/styles/*.css                # light-dark() tokens, color-scheme: light dark
 - **The 1 px dither may show moiré on some phones.** The page never scales the woodcut, but a pixel ratio such as 2.625 can still show faint stripes. If it does, make extra dithered copies for those ratios and pick them with `image-set()`.
 - **The Worker's code also runs for every 404.** Keep it to the one path check and the pass-through, so it can't break the rest of the site.
 - **The scan is a Google Books scan.** Google asks for non-commercial use and for the attribution to stay. This site is non-commercial, and the credit keeps "digitized by Google".
-- **angerona's card needs a `brew install` line** once its formula ships.
+- **angerona's entry needs a `brew install` line** once its formula ships.
+- **The Vulcan pair has no text yet.** The landing page can't launch with the placeholder.
 
 ## Not in v1
 
-News and its Atom feed, analytics, GitHub Actions, a copy button, `_headers` caching, a page per project, a sitemap.
+News and its Atom feed, announcements, a quick search (Cmd+K), analytics, GitHub Actions, a copy button, `_headers` caching, a page per project, a sitemap.
