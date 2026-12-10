@@ -271,30 +271,31 @@ src/styles/*.css                # light-dark() tokens, color-scheme: light dark
 
 1. **Mockup rounds (done 2026-12-10).** The "Plate" look, Tyrian purple, the 1 px Bayer dither, the "bf" favicon. The picked mockups are in `docs/mockups/` as a reference for the build, with "Manual" kept there as the fallback.
 2. **This plan holds the picks (done).** The favicon SVG must use outlined glyphs, because a favicon can't load web fonts.
-3. **Build in signed commits.** Each one passes `bun run check && bun run build`.
+3. **Build in signed commits.** Each one passes `bun run check && bun run build`. Only `/projects/angerona` holds back angerona's release, so the landing page comes last, after that release.
    1. `build:` the scaffold: package.json, bun.lock, tsconfig, biome.json, .gitignore, the Build Awesome config with TSX rendering, Layout, Wordmark, tokens and fonts.
    2. `feat:` the projects page: schema, data, Plate, CSS, footer.
    3. `feat:` the woodcuts: `public/art/*.png` copied from `docs/mockups/art/`, the art CSS and the credit.
-   4. `feat:` the landing page.
-   5. `feat:` the 404 page, the privacy page, robots.txt and `_redirects`.
-   6. `feat:` serving from a Cloudflare Worker: `wrangler.jsonc`, and `src/worker.ts` for security.txt.
+   4. `feat:` the 404 page, the privacy page, robots.txt and `_redirects`. Until the landing page exists, `_redirects` also sends `/` to `/projects/` with a 302.
+   5. `feat:` serving from a Cloudflare Worker: `wrangler.jsonc`, and `src/worker.ts` for security.txt.
+   6. `feat:` the landing page, after angerona's release. It drops the temporary `/` line from `_redirects`.
 4. **Outside this repo,** each with my go first: the `beautifoo/.github` repo with SECURITY.md, and private vulnerability reporting on for every public repo.
 5. **Publish,** with my go: create the public `beautifoo/beauti.foo` repo and push.
-6. **My steps in Cloudflare and elsewhere:**
+6. **My steps in Cloudflare and elsewhere,** in this order:
+   - Turn off the Cloudflare features listed under Privacy, and set the crawler settings listed under Fixed files. The zone already exists, so this comes before the first deploy.
    - Install the Cloudflare GitHub app on the beautifoo org, limited to this repo.
    - Create the Worker from the repo with the name exactly `beauti-foo`, with the build and deploy commands above. Turn off builds for other branches.
    - If the deploy can't create the Custom Domain from `routes`, add it in the dashboard.
    - Add the `www` record and Redirect Rule.
-   - Turn off the Cloudflare features listed under Privacy, and set the crawler settings listed under Fixed files.
    - Set up `privacy@beauti.foo` in iCloud+ Custom Email Domain, as under Hosting.
    - Wait until the edge certificate shows Active.
+   - Run the live checks under Verification, then release angerona. The landing page (step 3.6) follows.
    - Create the Liberapay account and the Bluesky org account, add the `_atproto` record, and send the X, Mastodon and GitHub handles.
 
 ## Verification
 
 - **Build:** `bun run check && bun run build` passes. One broken entry in `projects.ts` stops the build with an error that names it.
 - **Locally,** after a build, run `bunx wrangler dev` (the Eleventy dev server ignores `_redirects`):
-  - `/` and `/projects/` return 200.
+  - `/projects/` returns 200. `/` returns 302 to `/projects/` until the landing page exists, then 200.
   - `/projects/angerona` returns 302 to `/projects/#angerona`.
   - `/nope` returns 404 with the 404 page, and `/a/b/c` does too, with its styles.
   - `/.well-known/security.txt` returns 200 as `text/plain`, with an `Expires` about 11 months ahead. It does so also with `-H 'Sec-Fetch-Mode: navigate'`, the header a browser sends.
@@ -303,7 +304,7 @@ src/styles/*.css                # light-dark() tokens, color-scheme: light dark
   - Every `og:image` in `_site` starts with `https://`.
   - `grep -rn 'href="#"' _site` finds nothing.
 - **Live:**
-  - `curl -sI https://beauti.foo/` returns 200.
+  - `curl -sI https://beauti.foo/` returns 302 to `/projects/` until the landing page ships, then 200.
   - `curl -sI https://beauti.foo/projects/angerona` returns 302.
   - `curl -sI -H 'Sec-Fetch-Mode: navigate' https://beauti.foo/.well-known/security.txt` returns 200.
   - `curl -sI https://www.beauti.foo/` returns 301 to the apex.
@@ -332,7 +333,7 @@ src/styles/*.css                # light-dark() tokens, color-scheme: light dark
 - **The 1 px dither may show moiré on some phones.** The page never scales the woodcut, but a pixel ratio such as 2.625 can still show faint stripes. If it does, make extra dithered copies for those ratios and pick them with `image-set()`.
 - **The scan is a Google Books scan.** Google asks for non-commercial use and for the attribution to stay. This site is non-commercial, and the credit keeps "digitized by Google".
 - **angerona's entry needs a `brew install` line** once its formula ships.
-- **The Vulcan pair has no text yet.** The landing page can't launch with the placeholder.
+- **The Vulcan pair has no text yet.** The landing page can't launch with the placeholder. It doesn't hold back angerona: the landing page comes after that release.
 - **Cloudflare turns new features on by default** (Speed Brain and Web Analytics both are). Rerun the live privacy check after Cloudflare announces a speed or security feature, and at least once a year.
 - **Some Cloudflare defaults are unclear in its docs:** Network Error Logging on a new zone, and whether Web Analytics injects into Worker responses. The live check decides.
 - **The privacy contact hangs on one consumer Apple account.** If iCloud+ lapses or the account ends, mail to `privacy@` likely bounces while the MX still points at Apple. Apple doesn't say what happens. Keep iCloud+ paid, and update the privacy page if the mail host changes.
