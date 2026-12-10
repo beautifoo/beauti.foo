@@ -31,6 +31,7 @@ The site has a real dependency: angerona's `Cargo.toml` sets `homepage = "https:
 - **Type:** Courier Prime for the text, with bold for project names. IM Fell English SC for section names, god names, the band line and the seal. IM Fell DW Pica italic for "beauti", the "b" of the mark, "See the projects" and the Italian captions. Of the Google Fonts faces, DW Pica italic comes closest to the book's own italic. No other faces.
 - **Accent: Tyrian purple, for the whole site.** Light `#6f2563`. Dark `#fabfec`. Full family under Build.
   - Picked over ultramarine (lapis) with a scorecard: both read equally well and keep their hue in dark mode, Tyrian is slightly better for colour-blind readers, and it sits more than twice as far (CIEDE2000 19 against 8) from the stock indigo and purple that many developer sites use.
+- **Dark scheme: night neon.** A deeper blue-black ground (`#090817`), with neon pink and cyan print offsets and neon tints on the hero god. Neon never colours text. The light scheme stays pastel. Picked on 2026-12-10 from a rendered comparison, over the plum dark scheme in the mockups.
 - **Woodcuts:** the plates use 1-bit woodcuts. Saturn, the band's Aurora and the pair pictures are dithered: a 1 px Bayer pattern, the variant closest to the original engraving. The page crops a dithered woodcut and never scales it, also on phones, so each dot stays one CSS pixel on every screen. Iris on the 404 page is a 1-bit woodcut.
 - **Install lines** start with a `$` prompt. It comes from `::before` with empty alt text, so it is never copied or read out. Each command has `user-select: all`, so one click selects exactly one command.
 - **Hover on a project, or arriving at it (`:target`):** the plate lifts, the god turns to marble, and a sparkle shows on the frame's corner.
@@ -227,21 +228,22 @@ src/styles/*.css                # light-dark() tokens, color-scheme: light dark
 - Saturn at 736 px, for the hero. Write `736px`, not `46rem` as the mockup does. A rem follows the reader's font size, so the dots scale. The upright Aurora at 1134x800, for the band. The pair pictures at 480 px. Felicity at 550 px, for the share image. The page crops each one to its box and never scales it, also on phones, so the browser never blends neighbouring dots.
 - Chosen by measuring each variant, lightly blurred, against the smooth woodcut: four tones and no extra softening came closest.
 
-**Tokens** (from `docs/mockups/plate.css`). Checked on 2026-12-10 with the WCAG 2 formula: every text pair passes 4.5:1 in both schemes. The lowest is soft on mist, 6.7:1 in light. Text on the wash, on the god behind the hero and on the install box passes too. The APCA audit from the Manual round is not redone yet.
+**Tokens** (from `docs/mockups/plate.css`). Checked on 2026-12-10 with the WCAG 2 formula: every text pair passes 4.5:1 in both schemes. The lowest token pair is soft on mist, 6.7:1 in light. Text on the wash, on the god behind the hero and on the install box passes too. Text over the hero god's print goes lowest: 5.0:1 for the wordmark in dark at 390 px. The print's dark tints can go up to 43% before a pair drops under 4.5:1. The APCA audit from the Manual round is not redone yet.
 
 | Token | Light | Dark |
 |---|---|---|
-| paper (the ground) | `#fbf5f9` | `#1b1527` |
-| mist (plate fill, install box, the hero's lower half) | `#f3eefc` | `#221a33` |
+| paper (the ground) | `#fbf5f9` | `#090817` |
+| mist (plate fill, install box, the hero's lower half) | `#f3eefc` | `#10091f` |
 | ink (all text) | `#241a33` | `#f0eaf8` |
 | soft (captions and the footer credits) | `#5b4e6e` | `#c3b8d6` |
 | rule (the footer line, the plate shadow on hover) | `#e6cfe1` | `#3e3156` |
 | accent (woodcuts, section names, god names, links, "See the projects", "Not released yet", focus) | `#6f2563` | `#fabfec` |
 | on-accent (text on the accent) | `#ffffff` | `#241a33` |
 | lilac (plate rules, the orbit) | `#c9b8f2` | `#b19de4` |
-| pink, aqua (the wordmark's print offset, the button's offset, the install box's left rule) | `#f4b6d8`, `#a6e1e8` | `#e9a3cc`, `#86cdd6` |
-| wash (the band and the pair pictures) | `#fbe3ef` → `#ece4fb` → `#dff3f5` | `#3a2340` → `#2b2548` → `#1f3340` |
-| marble (gods on hover and scroll) | `#a0468f` → `#7a68c8` → `#3f9aa6` | `#f4b6d8` → `#c9b8f2` → `#a6e1e8` |
+| pink, aqua (the wordmark's print offset, the button's offset, the install box's left rule) | `#f4b6d8`, `#a6e1e8` | `#ff71ce`, `#01cdfe` |
+| wash (the band and the pair pictures) | `#fbe3ef` → `#ece4fb` → `#dff3f5` | `#2a0f35` → `#1a1240` → `#0c2a38` |
+| marble (gods on hover and scroll) | `#a0468f` → `#7a68c8` → `#3f9aa6` | `#ff71ce` → `#c8b6ff` → `#01cdfe` |
+| print (the hero god on the landing and 404 pages, in place of the accent) | `#f4b6d8` → `#c9b8f2` → `#a6e1e8` at 85% | `#ff71ce` → `#c8b6ff` → `#01cdfe` at 40% |
 | tile (favicon, fixed file) | `#6f2563` | `#6f2563` |
 
 **Type and spacing scales.** The tokens above cover colour only, and the mockup uses 19 font sizes and several near-equal gaps. The build adds two scales as tokens: type (caption, body, lead, section, display, hero) and spacing (tight, block, section, page). The fluid steps keep `clamp()`. Every size in plate.css maps onto a step, and near-equal values merge. A render against the mockup checks the result.
