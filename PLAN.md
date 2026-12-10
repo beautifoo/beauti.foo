@@ -62,9 +62,9 @@ The site has a real dependency: angerona's `Cargo.toml` sets `homepage = "https:
 **Privacy** (researched on 2026-12-10 against Cloudflare's docs and contracts, the ePrivacy Directive, the GDPR, the Swiss FADP and Telecommunications Act, and the FDPIC and EDPB guidance; not legal advice)
 - **No request to another domain before a click.** Fonts, art, the favicon and the share image all come from beauti.foo. No embeds, no analytics, no CDN. Links to GitHub, Mastodon, Bluesky, X and Liberapay load nothing until a visitor clicks them. Measured on the mockups: 0 requests to other domains, on load and after a full scroll.
 - **Self-hosted fonts:** the Fontsource woff2 files, served from the same origin. Google Fonts sends each visitor's IP address to Google; a German court (LG München I, 3 O 17493/20, 2022) found that unlawful when the fonts can be self-hosted.
-- **No cookies, so no banner.** The site's code sets none and stores nothing in the browser. Cloudflare sets a cookie only when one of the features below is on. If a security challenge still runs (for example, during an attack), it sets `cf_clearance`. That is a security cookie, which needs no consent in the EU (CNIL) or in Switzerland (FDPIC cookie guidelines, 3.5.2). The privacy page names it.
+- **No cookies, so no banner.** The site's code sets none and stores nothing in the browser. Cloudflare sets a cookie only when one of the features below is on. If a security challenge runs, it sets `cf_clearance`. It can run outside attacks too: Browser Integrity Check challenges browsers with a missing or unusual user agent. The challenge page can also set `cf_chl_rc_i`, `cf_chl_rc_ni` and `cf_chl_rc_m`, which Cloudflare uses to find problems with the challenge itself. `cf_clearance` is a security cookie, which needs no consent in the EU (CNIL) or in Switzerland (FDPIC cookie guidelines, 3.5.2). The privacy page names it.
 - **Cloudflare features to turn off,** because each adds a request to another domain, a script or a cookie:
-  - Web Analytics (on by default on Free): its beacon loads from `static.cloudflareinsights.com`. Web Analytics > Manage site > Disable.
+  - Web Analytics (on by default on Free): its beacon loads from `static.cloudflareinsights.com`. Web Analytics > Manage site > Disable. On Free it skips visitors from the EEA, the UK and Switzerland, so a check from Switzerland can't see the beacon. Confirm that the dashboard says Disable.
   - Speed Brain (on by default on Free): a `Speculation-Rules` header names a rules file whose host isn't documented. Speed > Settings > Content Optimization.
   - Email Address Obfuscation (on by default): it injects a script into pages that show an email address, and the privacy page shows one. Security > Settings.
   - Network Error Logging: reports go to `a.nel.cloudflare.com`. Its default on a new zone is unclear, so turn it off and check the headers.
@@ -72,24 +72,24 @@ The site has a real dependency: angerona's `Cargo.toml` sets `homepage = "https:
   - Always Online: it sets `cf_ob_info` and `cf_use_ob` and shares URLs with the Internet Archive. Caching > Configuration.
   - Keep off: Bot Fight Mode (`__cf_bm`, `cf_clearance` and a detection script), Under Attack mode, Rocket Loader (`ajax.cloudflare.com`), Zaraz, Turnstile, AI Labyrinth, Crawler Hints.
   - Keep on: Browser Integrity Check, and DDoS protection, which can't be turned off.
-- **Logs:** Worker logs stay on (`observability` in `wrangler.jsonc`). They cover only requests for security.txt, the one path the Worker answers, and keep their IP addresses and request headers for up to 7 days. Cloudflare keeps its own security and network data under its own privacy policy. On Free, the dashboard shows sampled security events for up to 31 days.
-- **Privacy page contents.** I live in Switzerland, so the FADP applies. The page also covers EU visitors, as a safe default. In plain language:
-  1. A short summary at the top: no cookies, no tracking, no other domains, Cloudflare hosts the site.
+- **Logs:** Worker logs stay on (`observability` in `wrangler.jsonc`). They cover only requests for security.txt, the one path the Worker answers, and keep their IP addresses and request headers for up to 7 days. Cloudflare keeps its own security and network data under its own privacy policy. On Free, the dashboard keeps sampled request records and security events, with IP addresses, for 31 days.
+- **Privacy page contents.** I live in Switzerland, so the FADP applies. The GDPR likely doesn't: a site that people in the EU can reach isn't enough (GDPR Recital 23, EDPB Guidelines 3/2018). The page still covers EU visitors as a courtesy, with "if the GDPR applies to you". So the plan names no EU representative. If the GDPR did apply, Art. 27 would ask for one, because logging every request isn't "occasional". In plain language:
+  1. A short summary at the top: no cookies (except Cloudflare's during a security check), no tracking, no other domains, Cloudflare hosts the site.
   2. Who runs the site: my name, Switzerland, and `privacy@beauti.foo`.
-  3. What is processed: IP address, date and time, the requested URL, method and status, the user agent and other request headers, and the referrer. No forms, accounts, analytics or tracking.
-  4. Why: to deliver the pages, to keep the site secure and available (Cloudflare's DDoS protection and security checks), and to find and fix errors (Worker logs). For EU visitors the legal basis is legitimate interest (GDPR Art. 6(1)(f)).
+  3. What is processed: IP address, date and time, the requested URL, method and status, the user agent and other request headers, and the referrer. No forms, accounts, analytics or tracking. If someone writes to `privacy@beauti.foo`: their address, the message and its headers.
+  4. Why: to deliver the pages, to keep the site secure and available (Cloudflare's DDoS protection and security checks), to find and fix errors (Worker logs), and to answer mail to `privacy@`. If the GDPR applies, the legal basis is legitimate interest (GDPR Art. 6(1)(f)).
   5. Recipients: Cloudflare, Inc. (USA). It is my processor for hosting, delivery and security, and also a controller for its own security and network data, so link its privacy policy. Mail to `privacy@beauti.foo` is hosted by iCloud Mail. For Swiss and EU users, Apple Distribution International Ltd. (Cork, Ireland) is the controller under Apple's own privacy policy, so name it as an independent recipient, not as my processor, and link that policy. iCloud Mail is encrypted in transit and on Apple's servers, but not end to end.
   6. Transfers: the USA, the EEA and other countries in Cloudflare's network. Safeguards: the EU-US Data Privacy Framework (Decision (EU) 2023/1795), the Swiss-US Data Privacy Framework (Data Protection Ordinance, Annex 1), and the standard contractual clauses in Cloudflare's DPA as a fallback. Apple generally stores data with Apple Inc. in the USA and may use other data centers; Apple's policy covers those transfers with standard contractual clauses.
-  7. Retention, with real periods: Worker logs up to 7 days; mail deleted once the request is handled, at the latest 90 days after it arrives; Cloudflare's and Apple's own data as their policies say.
-  8. Rights: access, correction, erasure, restriction, portability, and how to use them. The right to object in its own sentence.
+  7. Retention, with real periods: Worker logs up to 7 days; the dashboard's sampled request records and security events, 31 days; mail deleted once the request is handled, at the latest 90 days after it arrives; Cloudflare's and Apple's own data as their policies say.
+  8. Rights: access, correction, erasure and restriction, and how to use them. The right to object in its own sentence. No portability: under both laws it covers only data processed with consent or for a contract, and nothing here is.
   9. Complaints: the FDPIC for Switzerland, and the visitor's own data protection authority for the EU (link the EDPB members list).
-  10. Cookies: none. Name `cf_clearance` as the one cookie Cloudflare may set during a security check. Say that blocking cookies in the browser can then block access, as the Telecommunications Act Art. 45c asks.
+  10. Cookies: none of the site's own. Name the cookies Cloudflare may set during a security check, and what each is for: `cf_clearance` proves that the browser passed the check, and the `cf_chl_rc_*` cookies help Cloudflare find problems with the check. A check can also run for an unusual browser. Say that visitors may refuse the cookies by blocking them, and that the check then can't let them through. The Telecommunications Act Art. 45c asks for the purpose and for the right to refuse.
   11. Fonts and files load from this domain only.
   12. No automated decisions. The browser sends the request data by itself, and the page can't load without it.
   13. A "last updated" date. A bigger change gets a notice on the site for a while, because a "check this page for changes" line is not enough (EDPB/WP29 transparency guidelines).
 
 **Fixed files**
-- `robots.txt` allows all crawlers, search and AI alike.
+- `robots.txt` allows all crawlers, search and AI alike. The zone must agree. In Security > Settings > Bot traffic, set Search, Agent and Training to Allow, and leave Bot Preference Sync off. Training also covers crawlers that do both, such as Googlebot. In AI Crawl Control, leave every crawler on Allow. Cloudflare's docs disagree on the defaults, so check the zone.
 - `/.well-known/security.txt` points to the org's SECURITY.md. The site's Worker writes it on each request, with `Expires` about 11 months ahead, so it stays valid even when nobody pushes for a year.
 - No `mta-sts.txt` in v1. The domain receives mail at one address only, on Apple's mail servers.
 
@@ -275,7 +275,7 @@ src/styles/*.css                # light-dark() tokens, color-scheme: light dark
    - Create the Worker from the repo with the name exactly `beauti-foo`, with the build and deploy commands above. Turn off builds for other branches.
    - If the deploy can't create the Custom Domain from `routes`, add it in the dashboard.
    - Add the `www` record and Redirect Rule.
-   - Turn off the Cloudflare features listed under Privacy.
+   - Turn off the Cloudflare features listed under Privacy, and set the crawler settings listed under Fixed files.
    - Set up `privacy@beauti.foo` in iCloud+ Custom Email Domain, as under Hosting.
    - Wait until the edge certificate shows Active.
    - Create the Liberapay account and the Bluesky org account, add the `_atproto` record, and send the X, Mastodon and GitHub handles.
@@ -308,7 +308,7 @@ src/styles/*.css                # light-dark() tokens, color-scheme: light dark
 - **Privacy, live,** in a fresh browser profile:
   - Load each page and scroll to the end: the network panel shows no domain but beauti.foo, and the cookie store stays empty.
   - `curl -sI` on each page shows no `nel`, `report-to`, `speculation-rules` or `content-security-policy-report-only` header.
-  - The served HTML has no injected `<script>`: grep it for `cdn-cgi` and `cloudflareinsights`.
+  - The served HTML has no injected `<script>`: grep it for `cdn-cgi` and `cloudflareinsights`. From Switzerland this can't catch Web Analytics, so its dashboard setting decides.
   - A test mail from an outside mailbox to `privacy@beauti.foo` arrives with push on my iPhone, and mail to any other address on the domain bounces. My reply, sent as `privacy@beauti.foo`, shows `dkim=pass` and `dmarc=pass` in the outside mailbox.
 
 ## Risks
