@@ -14,7 +14,8 @@ The site has a real dependency: angerona's `Cargo.toml` sets `homepage = "https:
   - Hero: the wordmark, the one line, "See the projects" and a GitHub link. The dithered Saturn and his stars fill the right side.
   - Band: "Made for my own work, shared for yours." on a pastel wash, with the dithered Aurora.
   - Pairs: "Open source" with Concord, a pair with Vulcan whose title and text are still to come, and "Ideas welcome" with Minerva. The pictures alternate sides, starting on the left.
-  - Seal: a ring that reads "READ IT ✦ FORK IT ✦ CHANGE IT ✦", inside an orbit of thin rules, around a coin with the "bf" mark. The back of the coin is the Aurora medallion.
+  - Seal: a ring that reads "READ IT * FORK IT * CHANGE IT *", inside an orbit of thin rules, around a coin with the "bf" mark. The back of the coin is the Aurora medallion.
+    - The stars are IM Fell DW Pica's italic asterisk, a six-arm star, at 1.5x and lowered to the middle of the letters (`baseline-shift`, Firefox 149+). The site's own font draws them, so every system shows the same star. ✦ is in none of the fonts. Picked on 2026-12-10 from a rendered comparison.
 - **Projects page (`/projects/`):** the wordmark and "Every project, and how to install it.", then one project per row, A to Z. Each row has the god's plate and the entry: the name (a link to the repo, except for camena), Description and Install. Plates alternate sides.
 - **`/projects/<name>`** redirects (302) to that project's row on the projects page.
 - **404 page:** the landing page's hero, with Iris in place of Saturn. It says "Page not found" and "Nothing lives at this address.", and links to the projects page and to `/` ("Go home").
@@ -28,7 +29,7 @@ The site has a real dependency: angerona's `Cargo.toml` sets `homepage = "https:
   - Plates: the god on a mist fill, in a frame with a lilac double rule. The god's name sits on the top rule in small caps. The Italian caption and "Cartari, 1615, p. N" go under the plate.
   - Picked on 2026-12-10 over a desktop look and a collage look, which read as retrowave and messy. "Manual" stays as the fallback (`docs/mockups/manual-*.html`). "Blueprint" (`docs/mockups/blueprint-*.html`) lost earlier, because it drops Tyrian and comes close to the common blue look of developer sites.
   - The build review waits for its own round.
-- **Type:** Courier Prime for the text, with bold for project names. IM Fell English SC for section names, god names, the band line and the seal. IM Fell DW Pica italic for "beauti", the "b" of the mark, "See the projects" and the Italian captions. Of the Google Fonts faces, DW Pica italic comes closest to the book's own italic. No other faces.
+- **Type:** Courier Prime for the text, with bold for project names. IM Fell English SC for section names, god names, the band line and the seal. IM Fell DW Pica italic for "beauti", the "b" of the mark, "See the projects", the Italian captions and the seal's stars. Of the Google Fonts faces, DW Pica italic comes closest to the book's own italic. No other faces.
 - **Accent: Tyrian purple, for the whole site.** Light `#6f2563`. Dark `#fabfec`. Full family under Build.
   - Picked over ultramarine (lapis) with a scorecard: both read equally well and keep their hue in dark mode, Tyrian is slightly better for colour-blind readers, and it sits more than twice as far (CIEDE2000 19 against 8) from the stock indigo and purple that many developer sites use.
 - **Dark scheme: night neon.** A deeper blue-black ground (`#090817`), with neon pink and cyan print offsets and neon tints on the hero god. Neon never colours text. The light scheme stays pastel. Picked on 2026-12-10 from a rendered comparison, over the plum dark scheme in the mockups.
