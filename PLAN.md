@@ -2,7 +2,7 @@
 
 ## Context
 
-I own beauti.foo and want a website for the beautifoo GitHub org. Cloudflare runs the domain's DNS. The domain serves nothing yet. It sends and receives no mail: it has SPF `-all`, DMARC `p=reject`, an empty wildcard DKIM key and a null MX. The plan adds one forwarded address for the privacy contact (see Contact). Research on 2026-12-08 covered the six public org repos, Cloudflare's current docs, two reference sites, five site generators and public-domain art.
+I own beauti.foo and want a website for the beautifoo GitHub org. Cloudflare runs the domain's DNS. The domain serves nothing yet. It sends and receives no mail: it has SPF `-all`, DMARC `p=reject`, an empty wildcard DKIM key and a null MX. The plan adds one receiving address for the privacy contact, whose mail stays at Cloudflare (see Contact). Research on 2026-12-08 covered the six public org repos, Cloudflare's current docs, two reference sites, five site generators and public-domain art.
 
 The site has a real dependency: angerona's `Cargo.toml` sets `homepage = "https://beauti.foo/projects/angerona"`. Its Homebrew formula will use that link, and its release waits until the link loads.
 
@@ -52,7 +52,7 @@ The site has a real dependency: angerona's `Cargo.toml` sets `homepage = "https:
   - "Ideas welcome": "Spotted a bug or want something new? Tell me on GitHub."
 - **Project descriptions** on the projects page: from the published READMEs. Reference: `docs/mockups/projects.html`.
 - **Woodcut note** in the Colophon: "Each project gets a woodcut of a god from this book."
-- **Contact:** one address on beauti.foo (name still to pick), forwarded to my own mailbox by Cloudflare Email Routing. It is the privacy page's contact, because data protection law asks for a channel that works without an account. GitHub (the org and each repo's issues) stays the place for bug reports and ideas.
+- **Contact:** `privacy@beauti.foo`. Cloudflare Email Routing hands each message to the site's Worker, which stores it in Workers KV, so the mail never leaves Cloudflare. I read it with Wrangler or the dashboard, and reply from my own address. Email Sending on the Free plan only sends to verified addresses, so it can't answer strangers. It is the privacy page's contact, because data protection law asks for a channel that works without an account. GitHub (the org and each repo's issues) stays the place for bug reports and ideas.
 - **Profiles:** X, Mastodon (with `rel="me"`), Bluesky and GitHub. The Bluesky link goes to a new org account whose handle is `@beauti.foo`.
 - **Sponsor link:** Liberapay, once the account exists.
 - **News and its feed are not in v1.** When they come: hand-written news items in the repo, the newest five on the landing page, all of them in an Atom feed.
@@ -73,12 +73,12 @@ The site has a real dependency: angerona's `Cargo.toml` sets `homepage = "https:
 - **Logs:** Worker logs stay on (`observability` in `wrangler.jsonc`) and keep visitors' IP addresses and request headers for up to 7 days. Cloudflare keeps its own security and network data under its own privacy policy. On Free, the dashboard shows sampled security events for up to 31 days.
 - **Privacy page contents.** I live in Switzerland, so the FADP applies. The page also covers EU visitors, as a safe default. In plain language:
   1. A short summary at the top: no cookies, no tracking, no other domains, Cloudflare hosts the site.
-  2. Who runs the site: my name, Switzerland, and the contact address.
+  2. Who runs the site: my name, Switzerland, and `privacy@beauti.foo`.
   3. What is processed: IP address, date and time, the requested URL, method and status, the user agent and other request headers, and the referrer. No forms, accounts, analytics or tracking.
   4. Why: to deliver the pages, to keep the site secure and available (the rate-limiting rule), and to find and fix errors (Worker logs). For EU visitors the legal basis is legitimate interest (GDPR Art. 6(1)(f)).
-  5. Recipients: Cloudflare, Inc. (USA). It is my processor for hosting, delivery and security, and also a controller for its own security and network data, so link its privacy policy. Mail to the contact address goes through Cloudflare Email Routing to my mailbox provider, so name that provider too.
+  5. Recipients: Cloudflare, Inc. (USA). It is my processor for hosting, delivery and security, and also a controller for its own security and network data, so link its privacy policy. Mail to `privacy@beauti.foo` stays at Cloudflare too: Email Routing receives it, and the site's Worker stores it in Workers KV. My reply comes from my own address.
   6. Transfers: the USA, the EEA and other countries in Cloudflare's network. Safeguards: the EU-US Data Privacy Framework (Decision (EU) 2023/1795), the Swiss-US Data Privacy Framework (Data Protection Ordinance, Annex 1), and the standard contractual clauses in Cloudflare's DPA as a fallback.
-  7. Retention, with real periods: Worker logs up to 7 days; mail as long as I need it to answer; Cloudflare's own data as its policy says.
+  7. Retention, with real periods: Worker logs up to 7 days; mail deleted once handled, and by KV expiry after 90 days at the latest; Cloudflare's own data as its policy says.
   8. Rights: access, correction, erasure, restriction, portability, and how to use them. The right to object in its own sentence.
   9. Complaints: the FDPIC for Switzerland, and the visitor's own data protection authority for the EU (link the EDPB members list).
   10. Cookies: none. Name `cf_clearance` as the one cookie Cloudflare may set during a security check. Say that blocking cookies in the browser can then block access, as the Telecommunications Act Art. 45c asks.
@@ -89,18 +89,19 @@ The site has a real dependency: angerona's `Cargo.toml` sets `homepage = "https:
 **Fixed files**
 - `robots.txt` allows all crawlers, search and AI alike.
 - `/.well-known/security.txt` points to the org's SECURITY.md. The site's Worker writes it on each request, with `Expires` about 11 months ahead, so it stays valid even when nobody pushes for a year.
-- No `mta-sts.txt` in v1. The domain receives mail at one forwarded address only, on Cloudflare's mail servers.
+- No `mta-sts.txt` in v1. The domain receives mail at one address only, on Cloudflare's mail servers.
 
 **Security reports**
 - A new public `beautifoo/.github` repo with one SECURITY.md. GitHub shows it on every repo in the org.
-- GitHub private vulnerability reporting on for all six repos.
+- GitHub private vulnerability reporting on for every public repo in the org: seven on 2026-12-10 (angerona, homebrew-tap, jsonresume-theme-quill, marp-theme-aurora, pomodoro, quell, skills), and beauti.foo once it's public.
 
 ## Defaults (open to change)
 
 - **Project ids** are the repo names: `angerona`, `camena`, `jsonresume-theme-quill`, `marp-theme-aurora`, `pomodoro`, `quell`, `skills`. One value gives the anchor, the redirect and the art file.
 - **Entries don't over-claim.** No versions, no badges. A project with no install line shows "Not released yet" (angerona, camena, quell). camena's repo is private, so its name has no link. homebrew-tap gets no entry.
 - **Gods in reserve** for new projects, from my favourites in the book: Aesculapius (p. 74), Salus (p. 81), Serapis (p. 70), Diana Cinthia (p. 100), Jupiter (p. 137), Juno Lucina (p. 161), the three Fates (p. 270), Peace (p. 286), Mars (p. 351), Discord (p. 357), Victory (p. 360), Typhon (p. 387), Fortune (p. 405), happy and sad Fortune (p. 407), Scythian Fortune (p. 425), two Victories (p. XX), Victory crowning (p. XXII), a haloed monk (p. XL) and a bodhisattva (p. LXII). Also the plates on pp. 55, 170, 203, 212, 264, 278, 369 and 481. Janus is kept for LRNZ09/janus.
-- **No analytics, no tests.** The data is checked at build, and tsc checks the code.
+- **No analytics, no tests.** The data is checked at build, and tsc checks the code. The live mail test checks the `email` handler.
+- **Mail expires after 90 days** in KV. That leaves time to answer a request (one month under the GDPR, 30 days under the FADP) and to keep a record of it.
 
 ## Cost
 
@@ -139,7 +140,7 @@ src/index.11ty.tsx              # landing page
 src/projects.11ty.tsx           # projects page, /projects/
 src/404.11ty.tsx                # /404.html
 src/privacy.11ty.tsx            # privacy page, /privacy/
-src/worker.ts                   # writes /.well-known/security.txt, hands everything else to the assets
+src/worker.ts                   # writes /.well-known/security.txt, stores privacy@ mail in KV, hands everything else to the assets
 src/styles/*.css                # light-dark() tokens, color-scheme: light dark
 ```
 
@@ -230,18 +231,29 @@ src/styles/*.css                # light-dark() tokens, color-scheme: light dark
 ## Hosting
 
 - A Cloudflare Worker named `beauti-foo` that serves the built files, deployed by Workers Builds on each push to `main`.
-- Its only code is `src/worker.ts`. Requests that match a file never reach it. It answers `/.well-known/security.txt` (Contact: the org's SECURITY.md, `Expires` about 11 months from now) and passes every other request to `env.ASSETS.fetch()`, which serves the 404 page.
-- `wrangler.jsonc`: `name: beauti-foo`, `main: src/worker.ts`, `assets.directory: ./_site`, `assets.binding: "ASSETS"`, `assets.not_found_handling: "404-page"`, `routes: [{ pattern: "beauti.foo", custom_domain: true }]`, `workers_dev: false`, `preview_urls: false`, `observability: { enabled: true }` (Worker logs, kept 7 days). Committing it means Workers Builds never runs its automatic configuration.
+- Its only code is `src/worker.ts`. Requests that match a file never reach it. It answers `/.well-known/security.txt` (Contact: the org's SECURITY.md, `Expires` about 11 months from now) and passes every other request to `env.ASSETS.fetch()`, which serves the 404 page. Its `email` handler stores mail to `privacy@beauti.foo` (see Mail below).
+- `wrangler.jsonc`: `name: beauti-foo`, `main: src/worker.ts`, `assets.directory: ./_site`, `assets.binding: "ASSETS"`, `assets.not_found_handling: "404-page"`, `routes: [{ pattern: "beauti.foo", custom_domain: true }]`, `workers_dev: false`, `preview_urls: false`, `observability: { enabled: true }` (Worker logs, kept 7 days), `kv_namespaces: [{ binding: "MAIL", id: … }]`. Committing it means Workers Builds never runs its automatic configuration.
 - Build command: `bun run check && bun run build`. Deploy command: `bunx wrangler deploy`.
 - `public/_redirects`: `/projects/:name /projects/#:name 302`.
 - `www` gets a proxied AAAA `100::` record and a Redirect Rule `http*://www.*` to `https://${2}` (301).
 - One rate-limiting rule: block an IP that sends more than about 50 requests in 10 seconds.
 - Bluesky: a TXT record `_atproto` with the org account's `did=…` value.
-- Mail: Cloudflare Email Routing (free) forwards the contact address to my mailbox. Docs: https://developers.cloudflare.com/email-service/get-started/route-emails/.
+- Mail: Cloudflare Email Routing (free on Workers Free) sends `privacy@beauti.foo` to the `beauti-foo` Worker. A rule that sends to a Worker needs no verified destination address. Docs: https://developers.cloudflare.com/email-service/get-started/route-emails/ and https://developers.cloudflare.com/email-service/api/route-emails/email-handler/.
   - Delete the null MX first. Cloudflare adds its own MX records and a DKIM key at `cf2024-1._domainkey`. That name has its own record, so the empty wildcard DKIM key doesn't apply to it.
-  - Keep one SPF record, with Cloudflare's include merged in: `v=spf1 include:_spf.mx.cloudflare.net -all`. Cloudflare's example ends in `~all`, and its docs don't say whether `-all` is fine, so test the forwarding.
+  - Keep one SPF record, with Cloudflare's include merged in: `v=spf1 include:_spf.mx.cloudflare.net -all`. Cloudflare's example ends in `~all`, and its docs don't say whether `-all` is fine, so test that mail arrives.
   - DMARC `p=reject` stays: the domain still sends no mail of its own.
-  - Verify the destination mailbox, and add the routing rule right after the MX change. Until the rule exists, senders get "Address does not exist" and no retry.
+  - Add the routing rule right after the MX change. Until the rule exists, senders get "Address does not exist" and no retry. Mail to any other address gets the same answer.
+  - The `email` handler stores the whole raw message in the `MAIL` KV namespace, with a 90-day expiry. The key is the time received plus a random id. The metadata holds the sender and the subject, cut to fit KV's 1024-byte limit. Sketch:
+    ```ts
+    email: async (message, env) => {
+      const key = `${new Date().toISOString()}-${crypto.randomUUID()}`
+      const subject = (message.headers.get("subject") ?? "").slice(0, 120)
+      await env.MAIL.put(key, message.raw, { expirationTtl: 90 * 24 * 60 * 60, metadata: { from: message.from, subject } })
+    },
+    ```
+  - Check at build that KV takes `message.raw` as a stream. If it doesn't, read it into an `ArrayBuffer` first: the largest message (25 MiB) fits in the 128 MB memory limit.
+  - KV on Free: values up to 25 MiB (the same as Email Routing's largest message), 1,000 writes a day, 1 GB in all. Plenty for one contact address.
+  - I read mail with `wrangler kv key list --binding MAIL` and `wrangler kv key get <key> --binding MAIL` against the remote namespace, or in the dashboard, and delete each message once it's handled. Check the exact Wrangler flags at build.
 
 ## Steps
 
@@ -254,7 +266,8 @@ src/styles/*.css                # light-dark() tokens, color-scheme: light dark
    4. `feat:` the landing page.
    5. `feat:` the 404 page, the privacy page, robots.txt and `_redirects`.
    6. `feat:` serving from a Cloudflare Worker: `wrangler.jsonc`, and `src/worker.ts` for security.txt.
-4. **Outside this repo,** each with my go first: the `beautifoo/.github` repo with SECURITY.md, and private vulnerability reporting on for the six repos.
+   7. `feat:` storing privacy@ mail: the `email` handler and the `MAIL` KV binding.
+4. **Outside this repo,** each with my go first: the `beautifoo/.github` repo with SECURITY.md, and private vulnerability reporting on for every public repo.
 5. **Publish,** with my go: create the public `beautifoo/beauti.foo` repo and push.
 6. **My steps in Cloudflare and elsewhere:**
    - Install the Cloudflare GitHub app on the beautifoo org, limited to this repo.
@@ -262,7 +275,7 @@ src/styles/*.css                # light-dark() tokens, color-scheme: light dark
    - If the deploy can't create the Custom Domain from `routes`, add it in the dashboard.
    - Add the `www` record and Redirect Rule, and the rate-limiting rule (action: Block).
    - Turn off the Cloudflare features listed under Privacy.
-   - Set up Email Routing for the contact address, as under Hosting.
+   - Create the `MAIL` KV namespace, and set up Email Routing for `privacy@beauti.foo`, as under Hosting.
    - Wait until the edge certificate shows Active.
    - Create the Liberapay account and the Bluesky org account, add the `_atproto` record, and send the X, Mastodon and GitHub handles.
 
@@ -293,7 +306,7 @@ src/styles/*.css                # light-dark() tokens, color-scheme: light dark
   - Load each page and scroll to the end: the network panel shows no domain but beauti.foo, and the cookie store stays empty.
   - `curl -sI` on each page shows no `nel`, `report-to`, `speculation-rules` or `content-security-policy-report-only` header.
   - The served HTML has no injected `<script>`: grep it for `cdn-cgi` and `cloudflareinsights`.
-  - A test mail to the contact address arrives in my mailbox.
+  - A test mail to `privacy@beauti.foo` shows up in the `MAIL` namespace with its sender and subject, and a 20 MiB test mail is stored whole. Mail to any other address on the domain is rejected.
 
 ## Risks
 
@@ -309,6 +322,9 @@ src/styles/*.css                # light-dark() tokens, color-scheme: light dark
 - **The Vulcan pair has no text yet.** The landing page can't launch with the placeholder.
 - **Cloudflare turns new features on by default** (Speed Brain and Web Analytics both are). Rerun the live privacy check after Cloudflare announces a speed or security feature, and at least once a year.
 - **Some Cloudflare defaults are unclear in its docs:** Network Error Logging on a new zone, and whether Web Analytics injects into Worker responses. The live check decides.
+- **One Worker with both `fetch` and `email` handlers** is the usual Workers module shape, but the email docs only show `email` alone. If it fails, mail gets a second small Worker with the same KV binding.
+- **The Free plan gives a Worker 10 ms of CPU.** Storing a stream is mostly waiting on I/O, which doesn't count, but a large message may still run out. The 20 MiB live test decides.
+- **Spam can reach `privacy@`.** Email Routing rejects mail that fails both SPF and DKIM, KV's 90-day expiry clears the rest, and 1 GB holds a lot of mail.
 
 ## Not in v1
 
