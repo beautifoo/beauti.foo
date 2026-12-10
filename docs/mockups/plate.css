@@ -10,18 +10,18 @@
 
 :root {
   color-scheme: light dark;
-  --paper: light-dark(#fbf5f9, #1b1527);
-  --mist: light-dark(#f3eefc, #221a33);
+  --paper: light-dark(#fbf5f9, #090817);
+  --mist: light-dark(#f3eefc, #10091f);
   --ink: light-dark(#241a33, #f0eaf8);
   --soft: light-dark(#5b4e6e, #c3b8d6);
   --rule: light-dark(#e6cfe1, #3e3156);
   --accent: light-dark(#6f2563, #fabfec); /* Tyrian, as in the plan */
   --on-accent: light-dark(#ffffff, #241a33);
   --lilac: light-dark(#c9b8f2, #b19de4);
-  --pink: light-dark(#f4b6d8, #e9a3cc);
-  --aqua: light-dark(#a6e1e8, #86cdd6);
-  --wash: linear-gradient(120deg, light-dark(#fbe3ef, #3a2340), light-dark(#ece4fb, #2b2548) 50%, light-dark(#dff3f5, #1f3340));
-  --marble: linear-gradient(160deg, light-dark(#a0468f, #f4b6d8), light-dark(#7a68c8, #c9b8f2) 50%, light-dark(#3f9aa6, #a6e1e8));
+  --pink: light-dark(#f4b6d8, #ff71ce);
+  --aqua: light-dark(#a6e1e8, #01cdfe);
+  --wash: linear-gradient(120deg, light-dark(#fbe3ef, #2a0f35), light-dark(#ece4fb, #1a1240) 50%, light-dark(#dff3f5, #0c2a38));
+  --marble: linear-gradient(160deg, light-dark(#a0468f, #ff71ce), light-dark(#7a68c8, #c8b6ff) 50%, light-dark(#3f9aa6, #01cdfe));
 
   --fell: "IM Fell DW Pica", Georgia, serif; /* closest to the 1615 book's italic */
   --sc: "IM Fell English SC", "IM Fell English", Georgia, serif;
@@ -96,7 +96,7 @@ a:hover { text-decoration-thickness: 2px; }
     inset: 0 0 0 auto;
     width: min(52rem, 56%);
     pointer-events: none;
-    background: linear-gradient(160deg, light-dark(rgb(244 182 216 / 0.85), rgb(233 163 204 / 0.32)), light-dark(rgb(201 184 242 / 0.85), rgb(177 157 228 / 0.32)) 50%, light-dark(rgb(166 225 232 / 0.85), rgb(134 205 214 / 0.32)));
+    background: linear-gradient(160deg, light-dark(rgb(244 182 216 / 0.85), rgb(255 113 206 / 0.4)), light-dark(rgb(201 184 242 / 0.85), rgb(200 182 255 / 0.4)) 50%, light-dark(rgb(166 225 232 / 0.85), rgb(1 205 254 / 0.4)));
     mask: var(--god, url(art/dither/saturn-final.png)) right -2rem top -1.5rem / 46rem auto no-repeat, linear-gradient(90deg, transparent, #000 8rem);
     mask-composite: intersect;
   }
@@ -122,6 +122,7 @@ a:hover { text-decoration-thickness: 2px; }
     background: var(--accent);
     mask: url(art/dither/aurora-upright.png) right -20px top -30px / 1134px auto no-repeat, linear-gradient(90deg, transparent, #000 4rem);
     mask-composite: intersect;
+    image-rendering: pixelated; /* a 2x or 3x screen keeps each dot square instead of blending it */
   }
 }
 @media (max-width: 42rem) {
@@ -133,7 +134,7 @@ a:hover { text-decoration-thickness: 2px; }
 .mission { display: grid; gap: clamp(3rem, 7vw, 5rem); margin-top: clamp(3rem, 8vw, 5.5rem); }
 .pair { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; align-items: center; }
 .pair .pic { justify-self: center; max-width: 100%; overflow: clip; padding: 1.25rem; background: var(--wash); }
-.pair .pic div { width: var(--w); height: var(--h); max-width: 100%; background: var(--accent); mask: var(--art) left top / var(--w) auto no-repeat; }
+.pair .pic div { width: var(--w); height: var(--h); max-width: 100%; background: var(--accent); mask: var(--art) left top / var(--w) auto no-repeat; image-rendering: pixelated; }
 .pair h2 { margin: 0 0 0.5rem; font: 400 1.75rem/1.2 var(--sc); color: var(--accent); }
 .pair h2 { font-size: clamp(2rem, 4vw, 3rem); }
 .pair p { margin: 0; max-width: 30ch; font-size: 1.25rem; line-height: 1.5; }
@@ -232,6 +233,8 @@ pre code span { white-space: nowrap; }
 
 /* ---------- motion ---------- */
 @media (prefers-reduced-motion: no-preference) {
+  /* a cross-fade between pages; no element is named, so no woodcut is scaled */
+  @view-transition { navigation: auto; }
   /* one load moment, under a second */
   .rise { animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) 0.1s backwards; }
 

@@ -25,6 +25,7 @@ The site has a real dependency: angerona's `Cargo.toml` sets `homepage = "https:
 
 **Look**
 - **"Plate", on every page.** Pastel paper, one Tyrian accent, and gods from Cartari's book. Reference: `docs/mockups/landing.html`, `projects.html`, `404.html` and `plate.css`.
+  - Where the plan and the mockups differ, the plan wins. The mockups still carry the bugs that the plan tells the build to avoid. Saturn's dots stay soft there until his fade edge is fixed.
   - A light vaporwave layer: a pink, lilac and aqua wash, gods that turn to marble, and a soft print offset on the wordmark. No sun, grid, windows or tape effects.
   - Plates: the god on a mist fill, in a frame with a lilac double rule. The god's name sits on the top rule in small caps. The Italian caption and "Cartari, 1615, p. N" go under the plate.
   - Picked on 2026-12-10 over a desktop look and a collage look, which read as retrowave and messy. "Manual" stays as the fallback (`docs/mockups/manual-*.html`). "Blueprint" (`docs/mockups/blueprint-*.html`) lost earlier, because it drops Tyrian and comes close to the common blue look of developer sites.
