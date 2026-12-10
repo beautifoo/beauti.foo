@@ -21,6 +21,7 @@ The site has a real dependency: angerona's `Cargo.toml` sets `homepage = "https:
 - **`/projects/<name>`** redirects (302) to that project's row on the projects page.
 - **404 page:** the landing page's hero, with Iris in place of Saturn. It says "Page not found" and "Nothing lives at this address.", and links to the projects page and to `/` ("Go home").
 - **Privacy page (`/privacy/`):** plain text in the projects page's layout, with a short summary at the top. Its contents are under Privacy below. No mockup yet.
+  - The text column is at most 34em wide, like a project entry: about 57 characters of Courier Prime. At the full page width, one line would hold about 108.
 - **Footer on every page:** Profiles and Support columns, then the mark, the copyright line ("Copyright (c) 2026 Lorenzo Pieri."), the Legal notice (my name and the GitHub org), a "Privacy" link and the Colophon (the woodcut credit and the woodcut note). It makes no licence claim, because camena has no licence yet. Each link in the columns shows once its account exists. The Support column shows once Liberapay exists.
 - **Page titles:** each page has its own `<title>`: `beautifoo` on the landing page, `Projects – beautifoo`, `Privacy – beautifoo` and `Page not found – beautifoo`.
 
