@@ -288,7 +288,7 @@ src/styles/*.css                # light-dark() tokens, color-scheme: light dark
    5. `feat:` serving from a Cloudflare Worker: `wrangler.jsonc`, and `src/worker.ts` for security.txt.
    6. `feat:` the landing page, after angerona's release. It drops the temporary `/` line from `_redirects`.
 4. **Outside this repo,** each with my go first: the `beautifoo/.github` repo with SECURITY.md, and private vulnerability reporting on for every public repo.
-5. **Publish,** with my go: create the public `beautifoo/beauti.foo` repo and push.
+5. **Publish,** with my go: create the public `beautifoo/beauti.foo` repo and push. Then turn on private vulnerability reporting for it.
 6. **My steps in Cloudflare and elsewhere,** in this order:
    - Turn off the Cloudflare features listed under Privacy, and set the crawler settings listed under Fixed files. The zone already exists, so this comes before the first deploy.
    - Set up `privacy@beauti.foo` in iCloud+ Custom Email Domain, as under Hosting. It needs only DNS records, so it also comes before the first deploy. The privacy page then never names an address that bounces.
