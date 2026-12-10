@@ -19,7 +19,7 @@ The site has a real dependency: angerona's `Cargo.toml` sets `homepage = "https:
 - **`/projects/<name>`** redirects (302) to that project's row on the projects page.
 - **404 page:** the landing page's hero, with Iris in place of Saturn. It says "Page not found" and "Nothing lives at this address.", and links to the projects page and to `/` ("Go home").
 - **Privacy page (`/privacy/`):** plain text in the projects page's layout, with a short summary at the top. Its contents are under Privacy below. No mockup yet.
-- **Footer on every page:** Profiles and Support columns, then the mark, the copyright line ("Copyright (c) 2026 Lorenzo Pieri."), the Legal notice (my name and the GitHub org), a "Privacy" link and the Colophon (the woodcut credit and the woodcut note). It makes no licence claim, because camena has no licence yet. Each link in the columns shows once its account exists, and the Support column once Liberapay does.
+- **Footer on every page:** Profiles and Support columns, then the mark, the copyright line ("Copyright (c) 2026 Lorenzo Pieri."), the Legal notice (my name and the GitHub org), a "Privacy" link and the Colophon (the woodcut credit and the woodcut note). It makes no licence claim, because camena has no licence yet. Each link in the columns shows once its account exists. The Support column shows once Liberapay exists.
 - **Page titles:** each page has its own `<title>`: `beautifoo` on the landing page, `Projects – beautifoo`, `Privacy – beautifoo` and `Page not found – beautifoo`.
 
 **Look**
@@ -63,7 +63,7 @@ The site has a real dependency: angerona's `Cargo.toml` sets `homepage = "https:
 **Privacy** (researched on 2026-12-10 against Cloudflare's docs and contracts, the ePrivacy Directive, the GDPR, the Swiss FADP and Telecommunications Act, and the FDPIC and EDPB guidance; not legal advice)
 - **No request to another domain before a click.** Fonts, art, the favicon and the share image all come from beauti.foo. No embeds, no analytics, no CDN. Links to GitHub, Mastodon, Bluesky, X and Liberapay load nothing until a visitor clicks them. Measured on the mockups: 0 requests to other domains, on load and after a full scroll.
 - **Self-hosted fonts:** the Fontsource woff2 files, served from the same origin. Google Fonts sends each visitor's IP address to Google; a German court (LG München I, 3 O 17493/20, 2022) found that unlawful when the fonts can be self-hosted.
-- **No cookies, so no banner.** The site's code sets none and stores nothing in the browser. Cloudflare sets a cookie only when one of the features below is on. If a security challenge runs, it sets `cf_clearance`. It can run outside attacks too: Browser Integrity Check challenges browsers with a missing or unusual user agent. The challenge page can also set `cf_chl_rc_i`, `cf_chl_rc_ni` and `cf_chl_rc_m`, which Cloudflare uses to find problems with the challenge itself. `cf_clearance` is a security cookie, which needs no consent in Switzerland (FDPIC cookie guidelines, 3.5.2). In the EU it's less clear: the CNIL and WP29 Opinion 04/2012 exempt security cookies that protect a login, and neither names bot checks. The privacy page names all four cookies.
+- **No cookies, so no banner.** The site's code sets none and stores nothing in the browser. Cloudflare sets a cookie only when one of the features below is on. If a security challenge runs, it sets `cf_clearance`. A challenge can also run when there is no attack: Browser Integrity Check challenges browsers with a missing or unusual user agent. The challenge page can also set `cf_chl_rc_i`, `cf_chl_rc_ni` and `cf_chl_rc_m`, which Cloudflare uses to find problems with the challenge itself. `cf_clearance` is a security cookie, which needs no consent in Switzerland (FDPIC cookie guidelines, 3.5.2). In the EU it's less clear: the CNIL and WP29 Opinion 04/2012 exempt security cookies that protect a login, and neither names bot checks. The privacy page names all four cookies.
 - **Cloudflare features to turn off,** because each adds a request to another domain, a script or a cookie:
   - Web Analytics (on by default on Free): its beacon loads from `static.cloudflareinsights.com`. Web Analytics > Manage site > Disable. On Free it skips visitors from the EEA, the UK and Switzerland, so a check from Switzerland can't see the beacon. Confirm that the dashboard says Disable.
   - Speed Brain (on by default on Free): a `Speculation-Rules` header names a rules file whose host isn't documented. Speed > Settings > Content Optimization.
@@ -72,25 +72,25 @@ The site has a real dependency: angerona's `Cargo.toml` sets `homepage = "https:
   - Continuous script monitoring: its report-only CSP header reports to `csp-reporting.cloudflare.com`. Security > Settings.
   - Always Online: it sets `cf_ob_info` and `cf_use_ob` and shares URLs with the Internet Archive. Caching > Configuration.
   - Keep off: Bot Fight Mode (`__cf_bm`, `cf_clearance` and a detection script), Under Attack mode, Rocket Loader (`ajax.cloudflare.com`), Zaraz, Turnstile, AI Labyrinth, Crawler Hints.
-  - Keep on: Browser Integrity Check, and DDoS protection, which can't be turned off.
-- **Logs:** Worker logs stay on (`observability` in `wrangler.jsonc`). They cover only requests for security.txt, the one path the Worker answers, and keep their IP addresses and request headers for up to 7 days. Cloudflare keeps its own security and network data under its own privacy policy. On Free, the dashboard keeps sampled request records and security events, with IP addresses, for 31 days.
+  - Keep on: Browser Integrity Check. DDoS protection is always on.
+- **Logs:** Worker logs stay on (`observability` in `wrangler.jsonc`). They cover only requests for security.txt, the one path the Worker answers. They keep each request's IP address and headers for up to 7 days. Cloudflare keeps its own security and network data under its own privacy policy. On Free, the dashboard keeps sampled request records and security events, with IP addresses, for 31 days.
 - **Privacy page contents.** I live in Switzerland, so the FADP applies. The GDPR likely doesn't: a site that people in the EU can reach isn't enough (GDPR Recital 23, EDPB Guidelines 3/2018). The page still covers EU visitors as a courtesy, with "if the GDPR applies to you". So the plan names no EU representative. If the GDPR applies, Art. 27 likely asks for one, because processing every request isn't "occasional". In plain language:
   1. A short summary at the top: no cookies (except Cloudflare's during a security check), no tracking, no other domains, Cloudflare hosts the site.
   2. Who runs the site: my name, Switzerland, and `privacy@beauti.foo`.
   3. What is processed: IP address, date and time, the requested URL, method and status, the user agent and other request headers, and the referrer. No forms, accounts, analytics or tracking. If someone writes to `privacy@beauti.foo`: their address, the message and its headers.
-  4. Why: to deliver the pages, to keep the site secure and available (Cloudflare's DDoS protection and security checks), to find and fix errors (Worker logs), and to answer mail to `privacy@`. If the GDPR applies, the legal basis is legitimate interest (GDPR Art. 6(1)(f)).
+  4. Why: to deliver the pages and to keep the site secure and available (Cloudflare's DDoS protection and security checks). Also to find and fix errors (Worker logs) and to answer mail to `privacy@`. If the GDPR applies, the legal basis is legitimate interest (GDPR Art. 6(1)(f)).
   5. Recipients: Cloudflare, Inc. (USA). It is my processor for hosting, delivery and security, and also a controller for its own security and network data, so link its privacy policy. Mail to `privacy@beauti.foo` is hosted by iCloud Mail. For Swiss and EU users, Apple Distribution International Ltd. (Cork, Ireland) is the controller under Apple's own privacy policy, so name it as an independent recipient, not as my processor, and link that policy. iCloud Mail is encrypted in transit and on Apple's servers, but not end to end.
   6. Transfers: the USA, the EEA and other countries in Cloudflare's network. Safeguards: the EU-US Data Privacy Framework (Decision (EU) 2023/1795), the Swiss-US Data Privacy Framework (Data Protection Ordinance, Annex 1), and the standard contractual clauses in Cloudflare's DPA as a fallback. Apple generally stores data with Apple Inc. in the USA and may use other data centers; Apple's policy covers those transfers with standard contractual clauses.
-  7. Retention, with real periods: Worker logs up to 7 days; the dashboard's sampled request records and security events, 31 days; mail deleted once the request is handled, at the latest 90 days after it arrives; Cloudflare's and Apple's own data as their policies say.
+  7. Retention, with real periods. Worker logs: up to 7 days. The dashboard's sampled request records and security events: 31 days. Mail: I delete it once I handle the request, at the latest 90 days after it arrives. Cloudflare's and Apple's own data: as their policies say.
   8. Rights: access, correction, erasure and restriction, and how to use them. The right to object in its own sentence. No portability: under both laws it covers only data processed with consent or for a contract, and nothing here is.
   9. Complaints: the FDPIC for Switzerland, and the visitor's own data protection authority for the EU (link the EDPB members list).
-  10. Cookies: none of the site's own. Name the cookies Cloudflare may set during a security check, and what each is for: `cf_clearance` proves that the browser passed the check, and the `cf_chl_rc_*` cookies help Cloudflare find problems with the check. A check can also run for an unusual browser. Say that visitors may refuse the cookies by blocking them, and that the check then can't let them through. The Telecommunications Act Art. 45c asks for the purpose and for the right to refuse.
+  10. Cookies: none of the site's own. Name the cookies Cloudflare may set during a security check, and what each is for. `cf_clearance` proves that the browser passed the check. The `cf_chl_rc_*` cookies help Cloudflare find problems with the check. A check can also run for an unusual browser. Say that visitors may refuse the cookies by blocking them. Also say that a visitor who blocks them can't pass the check. The Telecommunications Act Art. 45c asks for the purpose and for the right to refuse.
   11. Fonts and files load from this domain only.
   12. No automated decisions. The browser sends the request data by itself, and the page can't load without it.
   13. A "last updated" date. A bigger change gets a notice on the site for a while, because a "check this page for changes" line is not enough (EDPB/WP29 transparency guidelines).
 
 **Fixed files**
-- `robots.txt` allows all crawlers, search and AI alike. The zone must agree. In Security > Settings > Bot traffic, set Search, Agent and Training to Allow, and leave Bot Preference Sync off. Training also covers crawlers that do both, such as Googlebot. In AI Crawl Control, leave every crawler on Allow. Cloudflare's docs disagree on the defaults, so check the zone.
+- `robots.txt` allows all crawlers, search and AI alike. The zone must agree. In Security > Settings > Bot traffic, set Search, Agent and Training to Allow, and leave Bot Preference Sync off. Training also covers crawlers that do both search and training, such as Googlebot. In AI Crawl Control, leave every crawler on Allow. Cloudflare's docs disagree on the defaults, so check the zone.
 - `/.well-known/security.txt` points to the org's SECURITY.md. The site's Worker writes it on each request, with `Expires` about 11 months ahead, so it stays valid even when nobody pushes for a year.
 - No `mta-sts.txt` in v1. The domain receives mail at one address only, on Apple's mail servers.
 
@@ -111,7 +111,7 @@ The site has a real dependency: angerona's `Cargo.toml` sets `homepage = "https:
 $0 on Cloudflare's Free plan. The yearly domain renewal is the only bill.
 
 - Requests to static assets are free and unlimited, and asset storage is free. The Free plan's 100,000 requests/day limit applies only to Worker script runs. This Worker's script runs only for security.txt.
-- Free limits, all far above what this site needs: 20,000 files per version, 25 MiB per file, 2,000 static and 100 dynamic `_redirects`, 100 `_headers` rules and 10 Redirect Rules per zone.
+- Free limits, all far above what this site needs: 20,000 files per version and 25 MiB per file. Also 2,000 static and 100 dynamic `_redirects`, 100 `_headers` rules, and 10 Redirect Rules per zone.
 - Workers Builds on Free: 3,000 build minutes per month, 1 build at a time, 20-minute timeout.
 - Cloudflare's terms let it limit sites that serve video or "a disproportionate percentage" of large files, or put "an undue burden" on its network. A few small PNGs are not that.
 
@@ -129,7 +129,7 @@ $0 on Cloudflare's Free plan. The yearly domain renewal is the only bill.
 - `addPassthroughCopy` copies the rest into `_site`: `public/` to the root, `src/styles/` and the fonts. v4 copies nothing by default.
 - Each page returns one string: `<!doctype html>` and then `renderToStaticMarkup(...)`. React's renderer emits no doctype.
 - The input folder is `src`, so PLAN.md, the notes and the mockups stay out of `_site`.
-- Every CSS, font, art and icon URL starts with `/`, also inside `--art` values. The 404 page shows at any missing path, so a relative `plate.css` at `/a/b` would load `/a/plate.css`, and the page would show without styles. `og:image` is a full URL: `https://beauti.foo/…`.
+- Every CSS, font, art and icon URL starts with `/`, also inside `--art` values. The 404 page shows at any missing path. At `/a/b`, a relative `plate.css` loads `/a/plate.css`, and the page shows without styles. `og:image` is a full URL: `https://beauti.foo/…`.
 
 **Project data:** `src/_data/projects.ts`, checked with Valibot at build. A bad entry stops the build. The schema's `InferOutput` type is the type the templates use.
 - v4 reads `.ts` data files by itself under Bun, with no `addDataExtension`. With Eleventy 3, the dev server kept showing old data after an edit when it ran on Bun. Check this on v4.
@@ -160,10 +160,10 @@ src/styles/*.css                # light-dark() tokens, color-scheme: light dark
 
 **Packages:** pin exact versions, and set `packageManager: bun@1.3.14` and `"type": "module"`. Without `"type": "module"`, a `.ts` data file arrives as `{ default: [...] }` and the pages fail.
 - `@awesome.me/buildawesome`, `react`, `react-dom`, `valibot`. Give `bun add --exact` full versions, such as `react@19.3.1`: a bare `react@19` writes the range `"19"`.
-- Fonts from Fontsource: `@fontsource/im-fell-dw-pica`, `@fontsource/im-fell-english-sc`, `@fontsource/courier-prime`. None of them is variable. The IM Fell faces ship Latin 400 only. The site needs DW Pica italic only. Courier Prime needs 400, 700 and 400 italic. Copy the woff2 files and each package's licence to `/fonts/` with `addPassthroughCopy`, and write our own `@font-face` rules with `font-display: swap`. Preload Courier Prime 400 and IM Fell DW Pica italic, which the first screen needs.
+- Fonts from Fontsource: `@fontsource/im-fell-dw-pica`, `@fontsource/im-fell-english-sc`, `@fontsource/courier-prime`. None of them is variable. The IM Fell faces ship Latin 400 only. The site needs DW Pica italic only. Courier Prime needs 400, 700 and 400 italic. Copy the woff2 files and each package's licence to `/fonts/` with `addPassthroughCopy`. Write our own `@font-face` rules with `font-display: swap`. Preload Courier Prime 400 and IM Fell DW Pica italic, which the first screen needs.
 - Dev: `typescript`, `@types/react`, `@types/react-dom`, `@biomejs/biome`, `@lrnz09/biome-config` (as in pomodoro), `wrangler`. The Worker's types come from `wrangler types`.
 - Scripts: `check` runs `biome check` and `tsc --noEmit`. `build` runs `bun run --bun buildawesome --input=src`, and `dev` adds `--serve`.
-- Biome covers all TS, TSX and JSON files. Set `files.includes` in biome.json to them, unless the shared config already does. By default Biome also checks CSS and Markdown, so PLAN.md and the mockups would fail `check`.
+- Biome covers all TS, TSX and JSON files. Set `files.includes` in biome.json to them, unless the shared config already does. By default Biome also checks CSS and Markdown. Without `files.includes`, PLAN.md and the mockups fail `check`.
 
 **Project data** (the seven projects)
 
@@ -224,7 +224,7 @@ src/styles/*.css                # light-dark() tokens, color-scheme: light dark
 
 **Dithered woodcuts (landing page):** made at their display width, so each dot is one CSS pixel. Show them with `mask-size` in px at exactly that width.
 - `magick <leaf> -crop <whole plate> +repage -channel R -separate +channel -resize <display width>x -level 35%,82% -ordered-dither o8x8,4 -negate -alpha copy -fill black -colorize 100`
-- Saturn at 736 px, for the hero. Write `736px`, not `46rem` as the mockup does: a rem follows the reader's font size, so the dots would scale. The upright Aurora at 1134x800, for the band. The pair pictures at 480 px. Felicity at 550 px, for the share image. The page crops each one to its box and never scales it, also on phones, so the browser never blends neighbouring dots.
+- Saturn at 736 px, for the hero. Write `736px`, not `46rem` as the mockup does. A rem follows the reader's font size, so the dots scale. The upright Aurora at 1134x800, for the band. The pair pictures at 480 px. Felicity at 550 px, for the share image. The page crops each one to its box and never scales it, also on phones, so the browser never blends neighbouring dots.
 - Chosen by measuring each variant, lightly blurred, against the smooth woodcut: four tones and no extra softening came closest.
 
 **Tokens** (from `docs/mockups/plate.css`). Checked on 2026-12-10 with the WCAG 2 formula: every text pair passes 4.5:1 in both schemes. The lowest is soft on mist, 6.7:1 in light. Text on the wash, on the god behind the hero and on the install box passes too. The APCA audit from the Manual round is not redone yet.
@@ -253,11 +253,11 @@ src/styles/*.css                # light-dark() tokens, color-scheme: light dark
 - A Cloudflare Worker named `beauti-foo` that serves the built files, deployed by Workers Builds on each push to `main`.
 - Its only code is `src/worker.ts`. It answers `/.well-known/security.txt` (Contact: the org's SECURITY.md, `Expires` about 11 months from now) and passes anything else to `env.ASSETS.fetch()`. `assets.run_worker_first` makes it run for that one path only. Every other request goes straight to the assets, which serve the files, the redirects and the 404 page.
   - Without `run_worker_first`, a browser gets the 404 page at security.txt. From the 2025-04-01 compatibility date on, a browser page load (`Sec-Fetch-Mode: navigate`) for a path with no file skips the Worker. curl sends no `Sec-Fetch-Mode` header, so a plain curl check still passes. The array form needs Wrangler 4.20 or later.
-- `wrangler.jsonc`: `name: beauti-foo`, `main: src/worker.ts`, `compatibility_date` (the day of the commit that adds the file; Wrangler refuses to deploy without it), `assets.directory: ./_site`, `assets.binding: "ASSETS"`, `assets.not_found_handling: "404-page"`, `assets.run_worker_first: ["/.well-known/security.txt"]`, `routes: [{ pattern: "beauti.foo", custom_domain: true }]`, `workers_dev: false`, `preview_urls: false`, `observability: { enabled: true }` (Worker logs, kept 7 days). Committing it means Workers Builds never runs its automatic configuration.
+- `wrangler.jsonc`: `name: beauti-foo`, `main: src/worker.ts`, `compatibility_date`, `assets.directory: ./_site`, `assets.binding: "ASSETS"`, `assets.not_found_handling: "404-page"`, `assets.run_worker_first: ["/.well-known/security.txt"]`, `routes: [{ pattern: "beauti.foo", custom_domain: true }]`, `workers_dev: false`, `preview_urls: false`, `observability: { enabled: true }` (Worker logs, kept 7 days). Committing it means Workers Builds never runs its automatic configuration. `compatibility_date` is the day of the commit that adds the file. Wrangler refuses to deploy without it.
 - Build command: `bun run check && bun run build`. Deploy command: `bunx wrangler deploy`.
 - `public/_redirects`: `/projects/:name /projects/#:name 302`. Until the landing page ships, also `/ /projects/ 302` (step 3.4).
 - `www` gets a proxied AAAA `100::` record and a Redirect Rule `http*://www.*` to `https://${2}` (301).
-- No rate-limiting rule. Static files are free and unlimited, and DDoS protection is always on. On Free, the rule also counts each check a browser makes for a changed file, so a visitor who clicks quickly could get blocked.
+- No rate-limiting rule. Requests to static assets are free and unlimited, and DDoS protection is always on. On Free, a rate-limiting rule also counts each check a browser makes for a changed file. So it can block a visitor who clicks quickly.
 - Bluesky: a TXT record `_atproto` with the org account's `did=…` value.
 - Mail: `privacy@beauti.foo` is hosted by my iCloud+ plan (Custom Email Domain), set to "Only You". Docs: https://support.apple.com/en-us/102374. Add the domain on icloud.com/icloudplus (or Settings on the iPhone) with "No email addresses", then enter these records in Cloudflare by hand, with a 3600 s TTL:
   - Delete the null MX. Add MX `mx01.mail.icloud.com.` and `mx02.mail.icloud.com.`, both at priority 10.
@@ -329,7 +329,7 @@ src/styles/*.css                # light-dark() tokens, color-scheme: light dark
 ## Risks
 
 - **Alpha generator.** v4 may still break before it's stable. Pin the exact version and read the release notes before each bump. Its riskiest change so far (an async Nunjucks engine) doesn't touch TSX templates.
-- **Bun is not officially supported by Eleventy.** Workers Builds runs the pinned 1.3.14, the version the test builds used. Bump `packageManager` only after a local build on the new version.
+- **Eleventy doesn't officially support Bun.** Workers Builds runs the pinned 1.3.14, the version the test builds used. Bump `packageManager` only after a local build on the new version.
 - **`.ts` data reload in the dev server** may need a cache-busting import, or a restart.
 - **`.foo` is HTTPS-only** for every domain. Don't turn on Cloudflare's HSTS setting, which isn't needed, and launch only once the certificate is Active.
 - **Unknown `/projects/<name>` values** land at the top of the projects page.
