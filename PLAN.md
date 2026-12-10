@@ -9,7 +9,8 @@ The site has a real dependency: angerona's `Cargo.toml` sets `homepage = "https:
 ## Decisions
 
 **Pages**
-- **Top bar on every page:** Projects and GitHub on the left, the "bf" mark in the middle (it links to `/`), Support on the right once Liberapay exists.
+- **Top bar on every page:** Projects, GitHub and Support (once Liberapay exists), centred on a lilac double rule across the page, like a god's name on a plate frame. The links are in IM Fell English SC, in the accent colour. There's no mark and no home link. Picked on 2026-12-10 from a rendered comparison.
+  - The links have no underline: it would run just under the rule and read as a third line. So the build gives them another hover cue, next to the focus outline.
 - **Landing page (`/`):** a hero, a band, three picture-and-text pairs, then the seal. It doesn't list the projects, because the projects page does.
   - Hero: the wordmark, the one line, "See the projects" and a GitHub link. The dithered Saturn and his stars fill the right side.
   - Band: "Made for my own work, shared for yours." on a pastel wash, with the dithered Aurora.
@@ -30,7 +31,7 @@ The site has a real dependency: angerona's `Cargo.toml` sets `homepage = "https:
   - Plates: the god on a mist fill, in a frame with a lilac double rule. The god's name sits on the top rule in small caps. The Italian caption and "Cartari, 1615, p. N" go under the plate.
   - Picked on 2026-12-10 over a desktop look and a collage look, which read as retrowave and messy. "Manual" stays as the fallback (`docs/mockups/manual-*.html`). "Blueprint" (`docs/mockups/blueprint-*.html`) lost earlier, because it drops Tyrian and comes close to the common blue look of developer sites.
   - The build review waits for its own round.
-- **Type:** Courier Prime for the text, with bold for project names. IM Fell English SC for section names, god names, the band line and the seal. IM Fell DW Pica italic for "beauti", the "b" of the mark, "See the projects", the Italian captions and the seal's stars. Of the Google Fonts faces, DW Pica italic comes closest to the book's own italic. No other faces.
+- **Type:** Courier Prime for the text, with bold for project names. IM Fell English SC for the top bar, section names, god names, the band line and the seal. IM Fell DW Pica italic for "beauti", the "b" of the mark, "See the projects", the Italian captions and the seal's stars. Of the Google Fonts faces, DW Pica italic comes closest to the book's own italic. No other faces.
 - **Accent: Tyrian purple, for the whole site.** Light `#6f2563`. Dark `#fabfec`. Full family under Build.
   - Picked over ultramarine (lapis) with a scorecard: both read equally well and keep their hue in dark mode, Tyrian is slightly better for colour-blind readers, and it sits more than twice as far (CIEDE2000 19 against 8) from the stock indigo and purple that many developer sites use.
 - **Dark scheme: night neon.** A deeper blue-black ground (`#090817`), with neon pink and cyan print offsets and neon tints on the hero god. Neon never colours text. The light scheme stays pastel. Picked on 2026-12-10 from a rendered comparison, over the plum dark scheme in the mockups.
@@ -44,10 +45,10 @@ The site has a real dependency: angerona's `Cargo.toml` sets `homepage = "https:
   - Only the plates and pictures drift, never text. The mockup drifts each whole project row from 20% opacity, so its text starts under 4.5:1.
   - Browsers without scroll timelines show the still page. Support: Chrome and Edge 115+, Safari 26+, Firefox 159+.
   - Between pages, a cross-fade: `@view-transition { navigation: auto; }` inside that block. No element gets a `view-transition-name`, so no woodcut gets scaled. Support: Chrome and Edge 126+, Safari 18.2+, Firefox 162+. Other browsers just load the page. Picked on 2026-12-10 from a recorded comparison.
-- **Favicon:** "bf" with no circle, with "b" in IM Fell DW Pica italic and "f" in Courier Prime bold, in paper on a square Tyrian tile. The top bar and the footer use the same mark. It is soft at 16 px. Reference: `docs/mockups/art/brand/favicon-512.png`.
+- **Favicon:** "bf" with no circle, with "b" in IM Fell DW Pica italic and "f" in Courier Prime bold, in paper on a square Tyrian tile. The footer uses the same mark. It is soft at 16 px. Reference: `docs/mockups/art/brand/favicon-512.png`.
 - **Share image:** 1200x630, the wordmark and the band line on a pastel wash, with Felicity (p. 435) in Tyrian. Saturn is nude, so he isn't on the share image. Reference: `docs/mockups/art/brand/share-felicity.png`.
 - **Each project gets a god,** shown with a woodcut from Cartari's 1615 book. The gods are decoration. No copy says or implies that a project is named after its god.
-- **Wordmark:** "beauti" in IM Fell DW Pica italic and "foo" in Courier Prime at about 0.86em, with a soft print offset in aqua and pink. The same on every page. On the projects page and the 404 page, it links to `/`. Visitors from a project link (angerona's Homebrew homepage) land on the projects page and need a way to the rest of the site.
+- **Wordmark:** "beauti" in IM Fell DW Pica italic and "foo" in Courier Prime at about 0.86em, with a soft print offset in aqua and pink. The same on every page. On every page except the landing page, it links to `/`, the privacy page included. The top bar has no home link, so the wordmark is the way home. Visitors from a project link (angerona's Homebrew homepage) land on the projects page and need a way to the rest of the site.
 
 **Content**
 - **Landing copy,** in my voice:
@@ -244,7 +245,7 @@ src/styles/*.css                # light-dark() tokens, color-scheme: light dark
 | rule (the footer line, the plate shadow on hover) | `#e6cfe1` | `#3e3156` |
 | accent (woodcuts, section names, god names, links, "See the projects", "Not released yet", focus) | `#6f2563` | `#fabfec` |
 | on-accent (text on the accent) | `#ffffff` | `#241a33` |
-| lilac (plate rules, the orbit) | `#c9b8f2` | `#b19de4` |
+| lilac (plate rules, the top bar's rule, the orbit) | `#c9b8f2` | `#b19de4` |
 | pink, aqua (the wordmark's print offset, the button's offset, the install box's left rule) | `#f4b6d8`, `#a6e1e8` | `#ff71ce`, `#01cdfe` |
 | wash (the band and the pair pictures) | `#fbe3ef` → `#ece4fb` → `#dff3f5` | `#2a0f35` → `#1a1240` → `#0c2a38` |
 | marble (gods on hover and scroll) | `#a0468f` → `#7a68c8` → `#3f9aa6` | `#ff71ce` → `#c8b6ff` → `#01cdfe` |
