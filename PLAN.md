@@ -9,7 +9,7 @@ The site has a real dependency: angerona's `Cargo.toml` sets `homepage = "https:
 ## Decisions
 
 **Pages**
-- **Top bar on every page:** Projects and GitHub on the left, the "bf" mark in the middle (it links to `/`), Support on the right.
+- **Top bar on every page:** Projects and GitHub on the left, the "bf" mark in the middle (it links to `/`), Support on the right once Liberapay exists.
 - **Landing page (`/`):** a hero, a band, three picture-and-text pairs, then the seal. It doesn't list the projects, because the projects page does.
   - Hero: the wordmark, the one line, "See the projects" and a GitHub link. The dithered Saturn and his stars fill the right side.
   - Band: "Made for my own work, shared for yours." on a pastel wash, with the dithered Aurora.
@@ -19,7 +19,7 @@ The site has a real dependency: angerona's `Cargo.toml` sets `homepage = "https:
 - **`/projects/<name>`** redirects (302) to that project's row on the projects page.
 - **404 page:** the landing page's hero, with Iris in place of Saturn. It says "Page not found" and "Nothing lives at this address.", and links to the projects page and to `/` ("Go home").
 - **Privacy page (`/privacy/`):** plain text in the projects page's layout, with a short summary at the top. Its contents are under Privacy below. No mockup yet.
-- **Footer on every page:** Profiles and Support columns, then the mark, the copyright line ("Copyright (c) 2026 Lorenzo Pieri."), the Legal notice (my name and the GitHub org), a "Privacy" link and the Colophon (the woodcut credit and the woodcut note). It makes no licence claim, because camena has no licence yet.
+- **Footer on every page:** Profiles and Support columns, then the mark, the copyright line ("Copyright (c) 2026 Lorenzo Pieri."), the Legal notice (my name and the GitHub org), a "Privacy" link and the Colophon (the woodcut credit and the woodcut note). It makes no licence claim, because camena has no licence yet. Each link in the columns shows once its account exists, and the Support column once Liberapay does.
 - **Page titles:** each page has its own `<title>`: `beautifoo` on the landing page, `Projects – beautifoo`, `Privacy – beautifoo` and `Page not found – beautifoo`.
 
 **Look**
@@ -55,8 +55,9 @@ The site has a real dependency: angerona's `Cargo.toml` sets `homepage = "https:
 - **Project descriptions** on the projects page: from the published READMEs. Reference: `docs/mockups/projects.html`.
 - **Woodcut note** in the Colophon: "Each project gets a woodcut of a god from this book."
 - **Contact:** `privacy@beauti.foo`, hosted by my iCloud+ plan (Custom Email Domain, see Mail under Hosting). New mail shows up with push on my iPhone, and I reply as `privacy@beauti.foo`. It is the privacy page's contact, because data protection law asks for a channel that works without an account. GitHub (the org and each repo's issues) stays the place for bug reports and ideas.
-- **Profiles:** X, Mastodon (with `rel="me"`), Bluesky and GitHub. The Bluesky link goes to a new org account whose handle is `@beauti.foo`.
-- **Sponsor link:** Liberapay, once the account exists.
+- **Profiles:** X, Mastodon (with `rel="me"`), Bluesky and GitHub. The Bluesky link goes to a new org account whose handle is `@beauti.foo`. Each one shows once its account exists.
+- **Support link:** Liberapay, once the account exists. "Support" is its one name, in the top bar and the footer.
+- **No placeholder links.** The profile and Support URLs live in one data file, and a link renders only when its URL is set.
 - **News and its feed are not in v1.** When they come: hand-written news items in the repo, the newest five on the landing page, all of them in an Atom feed.
 
 **Privacy** (researched on 2026-12-10 against Cloudflare's docs and contracts, the ePrivacy Directive, the GDPR, the Swiss FADP and Telecommunications Act, and the FDPIC and EDPB guidance; not legal advice)
@@ -140,6 +141,7 @@ public/_redirects public/robots.txt
 public/art/<id>.png public/art/<id>-plate.png public/art/bg-<god>.png
 src/lib/project.ts              # Valibot schema and its InferOutput type
 src/_data/projects.ts           # the seven projects, parsed with the schema
+src/_data/links.ts              # profile and Support URLs; a link renders only when its URL is set
 src/_components/*.tsx           # Layout, Wordmark, Plate, Footer
 src/index.11ty.tsx              # landing page
 src/projects.11ty.tsx           # projects page, /projects/
@@ -291,6 +293,7 @@ src/styles/*.css                # light-dark() tokens, color-scheme: light dark
   - `/robots.txt` returns 200.
   - `_site` has no `<script>` tags, and every page starts with `<!doctype html>`.
   - Every `og:image` in `_site` starts with `https://`.
+  - `grep -rn 'href="#"' _site` finds nothing.
 - **Live:**
   - `curl -sI https://beauti.foo/` returns 200.
   - `curl -sI https://beauti.foo/projects/angerona` returns 302.
