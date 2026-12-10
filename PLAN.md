@@ -135,10 +135,16 @@ $0 on Cloudflare's Free plan. The yearly domain renewal is the only bill.
 
 **Repo layout**
 ```
-.gitignore LICENSE README.md PLAN.md GLOSSARY.md
+.gitignore LICENSE README.md PLAN.md GLOSSARY.md NOTES.md
 biome.json bun.lock package.json tsconfig.json wrangler.jsonc buildawesome.config.ts
+worker-configuration.d.ts       # from `wrangler types`; committed, because `check` runs tsc in Workers Builds
+docs/mockups/                   # the picked look and the fallback: the reference for the build
 public/_redirects public/robots.txt
-public/art/<id>.png public/art/<id>-plate.png public/art/bg-<god>.png
+public/favicon.svg public/favicon.png  # the bf tile; the SVG with outlined glyphs
+public/share.png                # the 1200x630 share image, with Felicity
+public/art/<id>.png             # one plate per project
+public/art/dither/<name>.png    # Saturn, the upright Aurora, Concord, Vulcan, Minerva
+public/art/iris.png public/art/medallion-aurora.png
 src/lib/project.ts              # Valibot schema and its InferOutput type
 src/_data/projects.ts           # the seven projects, parsed with the schema
 src/_data/links.ts              # profile and Support URLs; a link renders only when its URL is set
@@ -153,7 +159,7 @@ src/styles/*.css                # light-dark() tokens, color-scheme: light dark
 
 **Packages:** pin exact versions, and set `packageManager: bun@1.3.14` and `"type": "module"`. Without `"type": "module"`, a `.ts` data file arrives as `{ default: [...] }` and the pages fail.
 - `@awesome.me/buildawesome`, `react`, `react-dom`, `valibot`. Give `bun add --exact` full versions, such as `react@19.3.1`: a bare `react@19` writes the range `"19"`.
-- Fonts from Fontsource: `@fontsource/im-fell-dw-pica`, `@fontsource/im-fell-english-sc`, `@fontsource/courier-prime`. None of them is variable. The IM Fell faces ship Latin 400 only. The site needs DW Pica italic only. Courier Prime needs 400, 700 and 400 italic. Copy the woff2 files with `addPassthroughCopy` and write our own `@font-face` rules with `font-display: swap`. Preload Courier Prime 400 and IM Fell DW Pica italic, which the first screen needs.
+- Fonts from Fontsource: `@fontsource/im-fell-dw-pica`, `@fontsource/im-fell-english-sc`, `@fontsource/courier-prime`. None of them is variable. The IM Fell faces ship Latin 400 only. The site needs DW Pica italic only. Courier Prime needs 400, 700 and 400 italic. Copy the woff2 files and each package's licence to `/fonts/` with `addPassthroughCopy`, and write our own `@font-face` rules with `font-display: swap`. Preload Courier Prime 400 and IM Fell DW Pica italic, which the first screen needs.
 - Dev: `typescript`, `@types/react`, `@types/react-dom`, `@biomejs/biome`, `@lrnz09/biome-config` (as in pomodoro), `wrangler`. The Worker's types come from `wrangler types`.
 - Scripts: `check` runs `biome check` and `tsc --noEmit`. `build` runs `bun run --bun buildawesome --input=src`, and `dev` adds `--serve`.
 - Biome covers all TS, TSX and JSON files. Set `files.includes` in biome.json to them, unless the shared config already does. By default Biome also checks CSS and Markdown, so PLAN.md and the mockups would fail `check`.
