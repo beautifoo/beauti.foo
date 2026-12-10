@@ -69,13 +69,13 @@ The site has a real dependency: angerona's `Cargo.toml` sets `homepage = "https:
   - Continuous script monitoring: its report-only CSP header reports to `csp-reporting.cloudflare.com`. Security > Settings.
   - Always Online: it sets `cf_ob_info` and `cf_use_ob` and shares URLs with the Internet Archive. Caching > Configuration.
   - Keep off: Bot Fight Mode (`__cf_bm`, `cf_clearance` and a detection script), Under Attack mode, Rocket Loader (`ajax.cloudflare.com`), Zaraz, Turnstile, AI Labyrinth, Crawler Hints.
-  - Keep on: the rate-limiting rule with the Block action (a challenge action would set `cf_clearance`), Browser Integrity Check, and DDoS protection, which can't be turned off.
+  - Keep on: Browser Integrity Check, and DDoS protection, which can't be turned off.
 - **Logs:** Worker logs stay on (`observability` in `wrangler.jsonc`). They cover only requests for security.txt, the one path the Worker answers, and keep their IP addresses and request headers for up to 7 days. Cloudflare keeps its own security and network data under its own privacy policy. On Free, the dashboard shows sampled security events for up to 31 days.
 - **Privacy page contents.** I live in Switzerland, so the FADP applies. The page also covers EU visitors, as a safe default. In plain language:
   1. A short summary at the top: no cookies, no tracking, no other domains, Cloudflare hosts the site.
   2. Who runs the site: my name, Switzerland, and `privacy@beauti.foo`.
   3. What is processed: IP address, date and time, the requested URL, method and status, the user agent and other request headers, and the referrer. No forms, accounts, analytics or tracking.
-  4. Why: to deliver the pages, to keep the site secure and available (the rate-limiting rule), and to find and fix errors (Worker logs). For EU visitors the legal basis is legitimate interest (GDPR Art. 6(1)(f)).
+  4. Why: to deliver the pages, to keep the site secure and available (Cloudflare's DDoS protection and security checks), and to find and fix errors (Worker logs). For EU visitors the legal basis is legitimate interest (GDPR Art. 6(1)(f)).
   5. Recipients: Cloudflare, Inc. (USA). It is my processor for hosting, delivery and security, and also a controller for its own security and network data, so link its privacy policy. Mail to `privacy@beauti.foo` is hosted by iCloud Mail. For Swiss and EU users, Apple Distribution International Ltd. (Cork, Ireland) is the controller under Apple's own privacy policy, so name it as an independent recipient, not as my processor, and link that policy. iCloud Mail is encrypted in transit and on Apple's servers, but not end to end.
   6. Transfers: the USA, the EEA and other countries in Cloudflare's network. Safeguards: the EU-US Data Privacy Framework (Decision (EU) 2023/1795), the Swiss-US Data Privacy Framework (Data Protection Ordinance, Annex 1), and the standard contractual clauses in Cloudflare's DPA as a fallback. Apple generally stores data with Apple Inc. in the USA and may use other data centers; Apple's policy covers those transfers with standard contractual clauses.
   7. Retention, with real periods: Worker logs up to 7 days; mail deleted once the request is handled, at the latest 90 days after it arrives; Cloudflare's and Apple's own data as their policies say.
@@ -108,7 +108,7 @@ The site has a real dependency: angerona's `Cargo.toml` sets `homepage = "https:
 $0 on Cloudflare's Free plan. The yearly domain renewal is the only bill.
 
 - Requests to static assets are free and unlimited, and asset storage is free. The Free plan's 100,000 requests/day limit applies only to Worker script runs. This Worker's script runs only for security.txt.
-- Free limits, all far above what this site needs: 20,000 files per version, 25 MiB per file, 2,000 static and 100 dynamic `_redirects`, 100 `_headers` rules, 10 Redirect Rules and 1 rate-limiting rule per zone.
+- Free limits, all far above what this site needs: 20,000 files per version, 25 MiB per file, 2,000 static and 100 dynamic `_redirects`, 100 `_headers` rules and 10 Redirect Rules per zone.
 - Workers Builds on Free: 3,000 build minutes per month, 1 build at a time, 20-minute timeout.
 - Cloudflare's terms let it limit sites that serve video or "a disproportionate percentage" of large files, or put "an undue burden" on its network. A few small PNGs are not that.
 
@@ -241,7 +241,7 @@ src/styles/*.css                # light-dark() tokens, color-scheme: light dark
 - Build command: `bun run check && bun run build`. Deploy command: `bunx wrangler deploy`.
 - `public/_redirects`: `/projects/:name /projects/#:name 302`.
 - `www` gets a proxied AAAA `100::` record and a Redirect Rule `http*://www.*` to `https://${2}` (301).
-- One rate-limiting rule: block an IP that sends more than about 50 requests in 10 seconds.
+- No rate-limiting rule. Static files are free and unlimited, and DDoS protection is always on. On Free, the rule also counts each check a browser makes for a changed file, so a visitor who clicks quickly could get blocked.
 - Bluesky: a TXT record `_atproto` with the org account's `did=…` value.
 - Mail: `privacy@beauti.foo` is hosted by my iCloud+ plan (Custom Email Domain), set to "Only You". Docs: https://support.apple.com/en-us/102374. Add the domain on icloud.com/icloudplus (or Settings on the iPhone) with "No email addresses", then enter these records in Cloudflare by hand, with a 3600 s TTL:
   - Delete the null MX. Add MX `mx01.mail.icloud.com.` and `mx02.mail.icloud.com.`, both at priority 10.
@@ -271,7 +271,7 @@ src/styles/*.css                # light-dark() tokens, color-scheme: light dark
    - Install the Cloudflare GitHub app on the beautifoo org, limited to this repo.
    - Create the Worker from the repo with the name exactly `beauti-foo`, with the build and deploy commands above. Turn off builds for other branches.
    - If the deploy can't create the Custom Domain from `routes`, add it in the dashboard.
-   - Add the `www` record and Redirect Rule, and the rate-limiting rule (action: Block).
+   - Add the `www` record and Redirect Rule.
    - Turn off the Cloudflare features listed under Privacy.
    - Set up `privacy@beauti.foo` in iCloud+ Custom Email Domain, as under Hosting.
    - Wait until the edge certificate shows Active.
