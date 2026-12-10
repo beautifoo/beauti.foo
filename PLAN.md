@@ -17,7 +17,7 @@ The site has a real dependency: angerona's `Cargo.toml` sets `homepage = "https:
 - **Page titles:** each page has its own `<title>`: `beautifoo` on the landing page, `Projects – beautifoo` and `Page not found – beautifoo`.
 
 **Look**
-- **"Manual", on every page.** Each page is set as a man page on fanfold listing paper. Reference: `docs/mockups/landing.html`, `projects.html`, `404.html` and `manual.css`.
+- **"Manual", on every page.** Each page is set as a man page on fanfold listing paper. Reference: `docs/mockups/manual-landing.html`, `manual-projects.html`, `manual-404.html` and `manual.css`.
   - A running head (`BEAUTIFOO(7)`, `PROJECTS(7)` on the projects page) and a footer line frame each page. Section names hang in their own column.
   - The paper has bands three lines tall in a Tyrian tint, and tractor-feed holes and a perforation at both edges. A dashed fold separates the cards.
   - Dark is the pager, on Tyrian ink. Light is the printout, on paper.
@@ -118,7 +118,7 @@ src/styles/*.css                # light-dark() tokens, color-scheme: light dark
 
 - Write the card copy from the published READMEs, not from local checkouts that are ahead of them.
 - No `#` comment lines inside install blocks: zsh errors when they're pasted.
-- Install lines wrap only at spaces and after a `/` (not inside `//`). No word breaks. Reference: `docs/mockups/projects.html`.
+- Install lines wrap only at spaces and after a `/` (not inside `//`). No word breaks. Reference: `docs/mockups/manual-projects.html`.
   - Each command is one `<code>` with `display: block` and a 2ch hanging indent.
   - Each word is a `white-space: nowrap` span, because browsers also break after `-`. A `<wbr>` follows each `/`. The copied text stays the exact command.
   - The box scrolls sideways only when one word is wider than the box. For that case, the box gets `tabindex="0"` so keyboard users can scroll it. The card's text column gets `min-width: 0`, or the long word widens the grid and the page.
