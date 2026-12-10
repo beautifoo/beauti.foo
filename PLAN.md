@@ -133,7 +133,6 @@ $0 on Cloudflare's Free plan. The yearly domain renewal is the only bill.
 ```
 .gitignore LICENSE README.md PLAN.md GLOSSARY.md
 biome.json bun.lock package.json tsconfig.json wrangler.jsonc buildawesome.config.ts
-scripts/art.sh
 public/_redirects public/robots.txt
 public/art/<id>.png public/art/<id>-plate.png public/art/bg-<god>.png
 src/lib/project.ts              # Valibot schema and its InferOutput type
@@ -177,7 +176,8 @@ src/styles/*.css                # light-dark() tokens, color-scheme: light dark
 
 **Art**
 - **Source:** Vincenzo Cartari, *Le vere e nove imagini de gli dei delli antichi* (Padua, Tozzi, 1615). The Biblioteca Nazionale Centrale di Roma copy, scanned by Google, on Internet Archive as `bub_gb_Hoi_2urekcAC`, under Public Domain Mark 1.0.
-- **`scripts/art.sh`** downloads each full leaf from the Internet Archive image server (`https://iiif.archive.org/image/iiif/3/bub_gb_Hoi_2urekcAC%2fbub_gb_Hoi_2urekcAC_jp2.zip%2fbub_gb_Hoi_2urekcAC_jp2%2fbub_gb_Hoi_2urekcAC_<leaf>.jp2/full/max/0/default.jpg`), then crops locally. Run it once and commit the PNGs. Nothing runs at build time.
+- **The picked PNGs are final.** Copy them from `docs/mockups/art/` to `public/art/` and commit them. A project's plate gets the project id as its name. No script rebuilds them: Vulcan's leaf has changed, Felicity is traced by hand, and the angerona and skills plates (1328x967, 1325x964) don't match their crops. Nothing runs at build time.
+  - Each full leaf comes from the Internet Archive image server: `https://iiif.archive.org/image/iiif/3/bub_gb_Hoi_2urekcAC%2fbub_gb_Hoi_2urekcAC_jp2.zip%2fbub_gb_Hoi_2urekcAC_jp2%2fbub_gb_Hoi_2urekcAC_<leaf>.jp2/full/max/0/default.jpg`. The commands below and the table record how each PNG was made, for the next god.
   - Card masks, 1-bit: `magick <leaf> -rotate <r> -crop <geo> +repage [white-out boxes] -channel R -separate +channel -threshold 55% -trim +repage -transparent white PNG8:<out>`.
   - Background masks, smooth 8-bit alpha: `… -channel R -separate +channel -level 35%,82% -negate -alpha copy -fill black -colorize 100`.
 - **Plates and crops** (full-size leaf pixels, after rotation; checked by eye):
@@ -202,7 +202,7 @@ src/styles/*.css                # light-dark() tokens, color-scheme: light dark
   - Saturn is on p. 28 (Saturn of Time and of the Year, walking under the stars with the snake ring). p. 22 is text, and p. 24 shows him eating his children.
   - Vulcan's leaf on the image server changed on 2026-12-10: today's download is darker than the one the mockup used. Keep the committed PNG, or crop again by eye.
   - The seal's medallion is the Pegasus roundel cut from the Aurora card (320x265+0+1090 of the card, squeezed to a circle, 960x960), turned 90° like Aurora.
-  - The share image's Felicity has a traced roundel white-out, so commit its PNG and don't rebuild it in `scripts/art.sh`.
+  - The share image's Felicity has a traced roundel white-out, so its committed PNG is the only copy.
   - The book prints Aurora on her side. Turn her 90° clockwise to stand her up, in the plate, the band and the seal's medallion.
 - **CSS:** the art is a mask, so it takes the accent colour and dark mode works by itself: `.art { display: none } @supports (mask-image: none) { .art { display: block; background: var(--accent); mask: var(--art) center / contain no-repeat } }`. Two pseudo-elements on `.art` carry the marble: `::before` for the scroll shimmer and `::after` for hover, so the two never fight. Show a 1-bit mask at no more than half its pixel width. Iris on the 404 page is the one exception, at about 0.8x, because she fills the hero. Background masks may go up to about 1.5x.
 - **The art is decoration:** the image and the god's name sit together in one `aria-hidden="true"` element.
@@ -261,7 +261,7 @@ src/styles/*.css                # light-dark() tokens, color-scheme: light dark
 3. **Build in signed commits.** Each one passes `bun run check && bun run build`.
    1. `build:` the scaffold: package.json, bun.lock, tsconfig, biome.json, .gitignore, the Build Awesome config with TSX rendering, Layout, Wordmark, tokens and fonts.
    2. `feat:` the projects page: schema, data, Plate, CSS, footer.
-   3. `feat:` the woodcuts: `scripts/art.sh`, `public/art/*.png`, the art CSS and the credit.
+   3. `feat:` the woodcuts: `public/art/*.png` copied from `docs/mockups/art/`, the art CSS and the credit.
    4. `feat:` the landing page.
    5. `feat:` the 404 page, the privacy page, robots.txt and `_redirects`.
    6. `feat:` serving from a Cloudflare Worker: `wrangler.jsonc`, and `src/worker.ts` for security.txt.
