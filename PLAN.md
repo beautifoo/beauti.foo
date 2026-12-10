@@ -115,16 +115,19 @@ $0 on Cloudflare's Free plan. The yearly domain renewal is the only bill.
 ## Build
 
 **Generator:** Eleventy 4, published as `@awesome.me/buildawesome`, pinned to `4.0.0-alpha.12`. It runs on Bun (`--bun`), and Bun is also the package manager.
-- Eleventy doesn't officially support Bun. Test builds with Bun 1.3.14 worked. Workers Builds has Bun 1.4.4, which is untested; the first deploy is the test. There is no fallback to Node for now.
+- Install it by its exact version. The package's `latest` tag is 0.0.3, a placeholder that throws an error.
+- Eleventy doesn't officially support Bun. Test builds with Bun 1.3.14 worked, the last one on 2026-12-10 with React 19.3.1. Workers Builds installs the Bun that `packageManager` names, so it builds with the same 1.3.14.
+- There is no fallback to Node: Node can't load `.tsx` files.
+- The `buildawesome` command starts Node unless it gets `--bun`, so the `build` and `dev` scripts pass `--bun`.
 - v4 finds `buildawesome.config.ts` and ships its own types.
 
-**Templates:** `.11ty.tsx`, rendered to static HTML with React's `renderToStaticMarkup`, as in Eleventy's TypeScript docs (https://www.11ty.dev/docs/languages/typescript/). No JavaScript reaches the browser.
-- React's renderer emits no doctype, so a transform adds `<!doctype html>` to each HTML page.
-- The docs' compile hook uses `function` for `this`. Write it as an arrow function that imports the template module itself.
-- Check at scaffold whether the `tsx` loader is needed: under Bun, the test build loaded `.tsx` without it.
+**Templates:** `.11ty.tsx`, rendered to static HTML with React's `renderToStaticMarkup`. No JavaScript reaches the browser.
+- The config only maps the extension: `addExtension("11ty.tsx", { key: "11ty.js" })` and `addTemplateFormats("11ty.tsx")`. There is no compile hook, no transform and no `tsx` loader. The 2026-12-10 test build passed this way.
+- Each page returns one string: `<!doctype html>` and then `renderToStaticMarkup(...)`. React's renderer emits no doctype.
+- The input folder is `src`, so PLAN.md, the notes and the mockups stay out of `_site`.
 
 **Project data:** `src/_data/projects.ts`, checked with Valibot at build. A bad entry stops the build. The schema's `InferOutput` type is the type the templates use.
-- Eleventy needs `addDataExtension("ts", …)` to read `.ts` data. With Eleventy 3, the dev server kept showing old data after an edit when it ran on Bun. Check this on v4.
+- v4 reads `.ts` data files by itself under Bun, with no `addDataExtension`. With Eleventy 3, the dev server kept showing old data after an edit when it ran on Bun. Check this on v4.
 
 **Repo layout**
 ```
@@ -144,11 +147,12 @@ src/worker.ts                   # writes /.well-known/security.txt, hands everyt
 src/styles/*.css                # light-dark() tokens, color-scheme: light dark
 ```
 
-**Packages:** pin exact versions, and set `packageManager: bun@1.3.14`.
-- `@awesome.me/buildawesome`, `react`, `react-dom`, `valibot`.
+**Packages:** pin exact versions, and set `packageManager: bun@1.3.14` and `"type": "module"`. Without `"type": "module"`, a `.ts` data file arrives as `{ default: [...] }` and the pages fail.
+- `@awesome.me/buildawesome`, `react`, `react-dom`, `valibot`. Give `bun add --exact` full versions, such as `react@19.3.1`: a bare `react@19` writes the range `"19"`.
 - Fonts from Fontsource: `@fontsource/im-fell-dw-pica`, `@fontsource/im-fell-english-sc`, `@fontsource/courier-prime`. None of them is variable. The IM Fell faces ship Latin 400 only. The site needs DW Pica italic only. Courier Prime needs 400, 700 and 400 italic. Copy the woff2 files with `addPassthroughCopy` and write our own `@font-face` rules with `font-display: swap`. Preload Courier Prime 400 and IM Fell DW Pica italic, which the first screen needs.
 - Dev: `typescript`, `@types/react`, `@types/react-dom`, `@biomejs/biome`, `@lrnz09/biome-config` (as in pomodoro), `wrangler`. The Worker's types come from `wrangler types`.
-- Scripts: `check` runs `biome check` and `tsc --noEmit`. `build` and `dev` run Build Awesome on Bun. Biome covers all TS, TSX and JSON files.
+- Scripts: `check` runs `biome check` and `tsc --noEmit`. `build` runs `bun run --bun buildawesome --input=src`, and `dev` adds `--serve`.
+- Biome covers all TS, TSX and JSON files. Set `files.includes` in biome.json to them, unless the shared config already does. By default Biome also checks CSS and Markdown, so PLAN.md and the mockups would fail `check`.
 
 **Project data** (the seven projects)
 
@@ -304,7 +308,7 @@ src/styles/*.css                # light-dark() tokens, color-scheme: light dark
 ## Risks
 
 - **Alpha generator.** v4 may still break before it's stable. Pin the exact version and read the release notes before each bump. Its riskiest change so far (an async Nunjucks engine) doesn't touch TSX templates.
-- **Bun is not officially supported by Eleventy,** and Workers Builds' Bun 1.4.4 is untested. If the first deploy fails there, dropping `--bun` runs the same build on Node.
+- **Bun is not officially supported by Eleventy.** Workers Builds runs the pinned 1.3.14, the version the test builds used. Bump `packageManager` only after a local build on the new version.
 - **`.ts` data reload in the dev server** may need a cache-busting import, or a restart.
 - **`.foo` is HTTPS-only** for every domain. Don't turn on Cloudflare's HSTS setting, which isn't needed, and launch only once the certificate is Active.
 - **Unknown `/projects/<name>` values** land at the top of the projects page.
