@@ -15,4 +15,4 @@ Throwaway mockups from the design rounds of 2026-12-08 to 2026-12-10. They are t
 
 Open them through a local web server, because CSS masks don't load from `file://`. For example, run `python3 -m http.server` in this folder.
 
-The pages follow the system colour scheme. Add `?scheme=dark` or `?scheme=light` to force one. Reload a page to see its load motion again. Motion plays only when the system allows it. The pages load their fonts from Google Fonts. The real site hosts its fonts itself.
+The pages follow the system colour scheme. Add `?scheme=dark` or `?scheme=light` to force one. Reload a page to see its load motion again. Motion plays only when the system allows it. The Plate pages host their fonts in `fonts/` (from Fontsource, under the SIL Open Font License), so they contact no other domain. The Manual and Blueprint pages still load their fonts from Google Fonts.
