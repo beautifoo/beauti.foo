@@ -2,7 +2,7 @@
 
 ## Context
 
-I own beauti.foo and want a website for the beautifoo GitHub org. Cloudflare runs the domain's DNS. The domain serves nothing yet. It sends and receives no mail: it has SPF `-all`, DMARC `p=reject`, an empty wildcard DKIM key and a null MX. Research on 2026-12-08 covered the six public org repos, Cloudflare's current docs, two reference sites, five site generators and public-domain art.
+I own beauti.foo and want a website for the beautifoo GitHub org. Cloudflare runs the domain's DNS. The domain serves nothing yet. It sends and receives no mail: it has SPF `-all`, DMARC `p=reject`, an empty wildcard DKIM key and a null MX. The plan adds one forwarded address for the privacy contact (see Contact). Research on 2026-12-08 covered the six public org repos, Cloudflare's current docs, two reference sites, five site generators and public-domain art.
 
 The site has a real dependency: angerona's `Cargo.toml` sets `homepage = "https://beauti.foo/projects/angerona"`. Its Homebrew formula will use that link, and its release waits until the link loads.
 
@@ -18,8 +18,9 @@ The site has a real dependency: angerona's `Cargo.toml` sets `homepage = "https:
 - **Projects page (`/projects/`):** the wordmark and "Every project, and how to install it.", then one project per row, A to Z. Each row has the god's plate and the entry: the name (a link to the repo, except for camena), Description and Install. Plates alternate sides.
 - **`/projects/<name>`** redirects (302) to that project's row on the projects page.
 - **404 page:** the landing page's hero, with Iris in place of Saturn. It says "Page not found" and "Nothing lives at this address.", and links to the projects page and to `/` ("Go home").
-- **Footer on every page:** Profiles and Support columns, then the mark, the copyright line ("Copyright (c) 2026 Lorenzo Pieri."), the Legal notice (my name and the GitHub org) and the Colophon (the woodcut credit and the woodcut note). It makes no licence claim, because camena has no licence yet.
-- **Page titles:** each page has its own `<title>`: `beautifoo` on the landing page, `Projects – beautifoo` and `Page not found – beautifoo`.
+- **Privacy page (`/privacy/`):** plain text in the projects page's layout, with a short summary at the top. Its contents are under Privacy below. No mockup yet.
+- **Footer on every page:** Profiles and Support columns, then the mark, the copyright line ("Copyright (c) 2026 Lorenzo Pieri."), the Legal notice (my name and the GitHub org), a "Privacy" link and the Colophon (the woodcut credit and the woodcut note). It makes no licence claim, because camena has no licence yet.
+- **Page titles:** each page has its own `<title>`: `beautifoo` on the landing page, `Projects – beautifoo`, `Privacy – beautifoo` and `Page not found – beautifoo`.
 
 **Look**
 - **"Plate", on every page.** Pastel paper, one Tyrian accent, and gods from Cartari's book. Reference: `docs/mockups/landing.html`, `projects.html`, `404.html` and `plate.css`.
@@ -51,15 +52,44 @@ The site has a real dependency: angerona's `Cargo.toml` sets `homepage = "https:
   - "Ideas welcome": "Spotted a bug or want something new? Tell me on GitHub."
 - **Project descriptions** on the projects page: from the published READMEs. Reference: `docs/mockups/projects.html`.
 - **Woodcut note** in the Colophon: "Each project gets a woodcut of a god from this book."
-- **Contact:** GitHub only (the org and each repo's issues). There is no email, because the domain takes no mail.
+- **Contact:** one address on beauti.foo (name still to pick), forwarded to my own mailbox by Cloudflare Email Routing. It is the privacy page's contact, because data protection law asks for a channel that works without an account. GitHub (the org and each repo's issues) stays the place for bug reports and ideas.
 - **Profiles:** X, Mastodon (with `rel="me"`), Bluesky and GitHub. The Bluesky link goes to a new org account whose handle is `@beauti.foo`.
 - **Sponsor link:** Liberapay, once the account exists.
 - **News and its feed are not in v1.** When they come: hand-written news items in the repo, the newest five on the landing page, all of them in an Atom feed.
 
+**Privacy** (researched on 2026-12-10 against Cloudflare's docs and contracts, the ePrivacy Directive, the GDPR, the Swiss FADP and Telecommunications Act, and the FDPIC and EDPB guidance; not legal advice)
+- **No request to another domain before a click.** Fonts, art, the favicon and the share image all come from beauti.foo. No embeds, no analytics, no CDN. Links to GitHub, Mastodon, Bluesky, X and Liberapay load nothing until a visitor clicks them. Measured on the mockups: 0 requests to other domains, on load and after a full scroll.
+- **Self-hosted fonts:** the Fontsource woff2 files, served from the same origin. Google Fonts sends each visitor's IP address to Google; a German court (LG München I, 3 O 17493/20, 2022) found that unlawful when the fonts can be self-hosted.
+- **No cookies, so no banner.** The site's code sets none and stores nothing in the browser. Cloudflare sets a cookie only when one of the features below is on. If a security challenge still runs (for example, during an attack), it sets `cf_clearance`. That is a security cookie, which needs no consent in the EU (CNIL) or in Switzerland (FDPIC cookie guidelines, 3.5.2). The privacy page names it.
+- **Cloudflare features to turn off,** because each adds a request to another domain, a script or a cookie:
+  - Web Analytics (on by default on Free): its beacon loads from `static.cloudflareinsights.com`. Web Analytics > Manage site > Disable.
+  - Speed Brain (on by default on Free): a `Speculation-Rules` header names a rules file whose host isn't documented. Speed > Settings > Content Optimization.
+  - Email Address Obfuscation (on by default): it injects a script into pages that show an email address, and the privacy page shows one. Security > Settings.
+  - Network Error Logging: reports go to `a.nel.cloudflare.com`. Its default on a new zone is unclear, so turn it off and check the headers.
+  - Continuous script monitoring: its report-only CSP header reports to `csp-reporting.cloudflare.com`. Security > Settings.
+  - Always Online: it sets `cf_ob_info` and `cf_use_ob` and shares URLs with the Internet Archive. Caching > Configuration.
+  - Keep off: Bot Fight Mode (`__cf_bm`, `cf_clearance` and a detection script), Under Attack mode, Rocket Loader (`ajax.cloudflare.com`), Zaraz, Turnstile, AI Labyrinth, Crawler Hints.
+  - Keep on: the rate-limiting rule with the Block action (a challenge action would set `cf_clearance`), Browser Integrity Check, and DDoS protection, which can't be turned off.
+- **Logs:** Worker logs stay on (`observability` in `wrangler.jsonc`) and keep visitors' IP addresses and request headers for up to 7 days. Cloudflare keeps its own security and network data under its own privacy policy. On Free, the dashboard shows sampled security events for up to 31 days.
+- **Privacy page contents.** I live in Switzerland, so the FADP applies. The page also covers EU visitors, as a safe default. In plain language:
+  1. A short summary at the top: no cookies, no tracking, no other domains, Cloudflare hosts the site.
+  2. Who runs the site: my name, Switzerland, and the contact address.
+  3. What is processed: IP address, date and time, the requested URL, method and status, the user agent and other request headers, and the referrer. No forms, accounts, analytics or tracking.
+  4. Why: to deliver the pages, to keep the site secure and available (the rate-limiting rule), and to find and fix errors (Worker logs). For EU visitors the legal basis is legitimate interest (GDPR Art. 6(1)(f)).
+  5. Recipients: Cloudflare, Inc. (USA). It is my processor for hosting, delivery and security, and also a controller for its own security and network data, so link its privacy policy. Mail to the contact address goes through Cloudflare Email Routing to my mailbox provider, so name that provider too.
+  6. Transfers: the USA, the EEA and other countries in Cloudflare's network. Safeguards: the EU-US Data Privacy Framework (Decision (EU) 2023/1795), the Swiss-US Data Privacy Framework (Data Protection Ordinance, Annex 1), and the standard contractual clauses in Cloudflare's DPA as a fallback.
+  7. Retention, with real periods: Worker logs up to 7 days; mail as long as I need it to answer; Cloudflare's own data as its policy says.
+  8. Rights: access, correction, erasure, restriction, portability, and how to use them. The right to object in its own sentence.
+  9. Complaints: the FDPIC for Switzerland, and the visitor's own data protection authority for the EU (link the EDPB members list).
+  10. Cookies: none. Name `cf_clearance` as the one cookie Cloudflare may set during a security check. Say that blocking cookies in the browser can then block access, as the Telecommunications Act Art. 45c asks.
+  11. Fonts and files load from this domain only.
+  12. No automated decisions. The browser sends the request data by itself, and the page can't load without it.
+  13. A "last updated" date. A bigger change gets a notice on the site for a while, because a "check this page for changes" line is not enough (EDPB/WP29 transparency guidelines).
+
 **Fixed files**
 - `robots.txt` allows all crawlers, search and AI alike.
 - `/.well-known/security.txt` points to the org's SECURITY.md. The site's Worker writes it on each request, with `Expires` about 11 months ahead, so it stays valid even when nobody pushes for a year.
-- No `mta-sts.txt`: the domain has no mail servers to protect.
+- No `mta-sts.txt` in v1. The domain receives mail at one forwarded address only, on Cloudflare's mail servers.
 
 **Security reports**
 - A new public `beautifoo/.github` repo with one SECURITY.md. GitHub shows it on every repo in the org.
@@ -108,6 +138,7 @@ src/_components/*.tsx           # Layout, Wordmark, Plate, Footer
 src/index.11ty.tsx              # landing page
 src/projects.11ty.tsx           # projects page, /projects/
 src/404.11ty.tsx                # /404.html
+src/privacy.11ty.tsx            # privacy page, /privacy/
 src/worker.ts                   # writes /.well-known/security.txt, hands everything else to the assets
 src/styles/*.css                # light-dark() tokens, color-scheme: light dark
 ```
@@ -200,12 +231,17 @@ src/styles/*.css                # light-dark() tokens, color-scheme: light dark
 
 - A Cloudflare Worker named `beauti-foo` that serves the built files, deployed by Workers Builds on each push to `main`.
 - Its only code is `src/worker.ts`. Requests that match a file never reach it. It answers `/.well-known/security.txt` (Contact: the org's SECURITY.md, `Expires` about 11 months from now) and passes every other request to `env.ASSETS.fetch()`, which serves the 404 page.
-- `wrangler.jsonc`: `name: beauti-foo`, `main: src/worker.ts`, `assets.directory: ./_site`, `assets.binding: "ASSETS"`, `assets.not_found_handling: "404-page"`, `routes: [{ pattern: "beauti.foo", custom_domain: true }]`, `workers_dev: false`, `preview_urls: false`. Committing it means Workers Builds never runs its automatic configuration.
+- `wrangler.jsonc`: `name: beauti-foo`, `main: src/worker.ts`, `assets.directory: ./_site`, `assets.binding: "ASSETS"`, `assets.not_found_handling: "404-page"`, `routes: [{ pattern: "beauti.foo", custom_domain: true }]`, `workers_dev: false`, `preview_urls: false`, `observability: { enabled: true }` (Worker logs, kept 7 days). Committing it means Workers Builds never runs its automatic configuration.
 - Build command: `bun run check && bun run build`. Deploy command: `bunx wrangler deploy`.
 - `public/_redirects`: `/projects/:name /projects/#:name 302`.
 - `www` gets a proxied AAAA `100::` record and a Redirect Rule `http*://www.*` to `https://${2}` (301).
 - One rate-limiting rule: block an IP that sends more than about 50 requests in 10 seconds.
 - Bluesky: a TXT record `_atproto` with the org account's `did=…` value.
+- Mail: Cloudflare Email Routing (free) forwards the contact address to my mailbox. Docs: https://developers.cloudflare.com/email-service/get-started/route-emails/.
+  - Delete the null MX first. Cloudflare adds its own MX records and a DKIM key at `cf2024-1._domainkey`. That name has its own record, so the empty wildcard DKIM key doesn't apply to it.
+  - Keep one SPF record, with Cloudflare's include merged in: `v=spf1 include:_spf.mx.cloudflare.net -all`. Cloudflare's example ends in `~all`, and its docs don't say whether `-all` is fine, so test the forwarding.
+  - DMARC `p=reject` stays: the domain still sends no mail of its own.
+  - Verify the destination mailbox, and add the routing rule right after the MX change. Until the rule exists, senders get "Address does not exist" and no retry.
 
 ## Steps
 
@@ -216,7 +252,7 @@ src/styles/*.css                # light-dark() tokens, color-scheme: light dark
    2. `feat:` the projects page: schema, data, Plate, CSS, footer.
    3. `feat:` the woodcuts: `scripts/art.sh`, `public/art/*.png`, the art CSS and the credit.
    4. `feat:` the landing page.
-   5. `feat:` the 404 page, robots.txt and `_redirects`.
+   5. `feat:` the 404 page, the privacy page, robots.txt and `_redirects`.
    6. `feat:` serving from a Cloudflare Worker: `wrangler.jsonc`, and `src/worker.ts` for security.txt.
 4. **Outside this repo,** each with my go first: the `beautifoo/.github` repo with SECURITY.md, and private vulnerability reporting on for the six repos.
 5. **Publish,** with my go: create the public `beautifoo/beauti.foo` repo and push.
@@ -224,7 +260,9 @@ src/styles/*.css                # light-dark() tokens, color-scheme: light dark
    - Install the Cloudflare GitHub app on the beautifoo org, limited to this repo.
    - Create the Worker from the repo with the name exactly `beauti-foo`, with the build and deploy commands above. Turn off builds for other branches.
    - If the deploy can't create the Custom Domain from `routes`, add it in the dashboard.
-   - Add the `www` record and Redirect Rule, and the rate-limiting rule.
+   - Add the `www` record and Redirect Rule, and the rate-limiting rule (action: Block).
+   - Turn off the Cloudflare features listed under Privacy.
+   - Set up Email Routing for the contact address, as under Hosting.
    - Wait until the edge certificate shows Active.
    - Create the Liberapay account and the Bluesky org account, add the `_atproto` record, and send the X, Mastodon and GitHub handles.
 
@@ -251,6 +289,11 @@ src/styles/*.css                # light-dark() tokens, color-scheme: light dark
 - **Dithered woodcuts on phones:** check them at 390 px and on a real phone. The woodcut must be cropped, not scaled. Look for faint wavy stripes (moiré) on phones whose pixel ratio isn't a whole number.
 - **Install lines:** one click on a command selects exactly that command, without the `$`.
   - One axe run in both schemes.
+- **Privacy, live,** in a fresh browser profile:
+  - Load each page and scroll to the end: the network panel shows no domain but beauti.foo, and the cookie store stays empty.
+  - `curl -sI` on each page shows no `nel`, `report-to`, `speculation-rules` or `content-security-policy-report-only` header.
+  - The served HTML has no injected `<script>`: grep it for `cdn-cgi` and `cloudflareinsights`.
+  - A test mail to the contact address arrives in my mailbox.
 
 ## Risks
 
@@ -264,6 +307,8 @@ src/styles/*.css                # light-dark() tokens, color-scheme: light dark
 - **The scan is a Google Books scan.** Google asks for non-commercial use and for the attribution to stay. This site is non-commercial, and the credit keeps "digitized by Google".
 - **angerona's entry needs a `brew install` line** once its formula ships.
 - **The Vulcan pair has no text yet.** The landing page can't launch with the placeholder.
+- **Cloudflare turns new features on by default** (Speed Brain and Web Analytics both are). Rerun the live privacy check after Cloudflare announces a speed or security feature, and at least once a year.
+- **Some Cloudflare defaults are unclear in its docs:** Network Error Logging on a new zone, and whether Web Analytics injects into Worker responses. The live check decides.
 
 ## Not in v1
 
