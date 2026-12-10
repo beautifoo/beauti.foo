@@ -70,7 +70,7 @@ The site has a real dependency: angerona's `Cargo.toml` sets `homepage = "https:
   - Always Online: it sets `cf_ob_info` and `cf_use_ob` and shares URLs with the Internet Archive. Caching > Configuration.
   - Keep off: Bot Fight Mode (`__cf_bm`, `cf_clearance` and a detection script), Under Attack mode, Rocket Loader (`ajax.cloudflare.com`), Zaraz, Turnstile, AI Labyrinth, Crawler Hints.
   - Keep on: the rate-limiting rule with the Block action (a challenge action would set `cf_clearance`), Browser Integrity Check, and DDoS protection, which can't be turned off.
-- **Logs:** Worker logs stay on (`observability` in `wrangler.jsonc`) and keep visitors' IP addresses and request headers for up to 7 days. Cloudflare keeps its own security and network data under its own privacy policy. On Free, the dashboard shows sampled security events for up to 31 days.
+- **Logs:** Worker logs stay on (`observability` in `wrangler.jsonc`). They cover only requests for security.txt, the one path the Worker answers, and keep their IP addresses and request headers for up to 7 days. Cloudflare keeps its own security and network data under its own privacy policy. On Free, the dashboard shows sampled security events for up to 31 days.
 - **Privacy page contents.** I live in Switzerland, so the FADP applies. The page also covers EU visitors, as a safe default. In plain language:
   1. A short summary at the top: no cookies, no tracking, no other domains, Cloudflare hosts the site.
   2. Who runs the site: my name, Switzerland, and `privacy@beauti.foo`.
@@ -107,7 +107,7 @@ The site has a real dependency: angerona's `Cargo.toml` sets `homepage = "https:
 
 $0 on Cloudflare's Free plan. The yearly domain renewal is the only bill.
 
-- Requests to static assets are free and unlimited, and asset storage is free. The Free plan's 100,000 requests/day limit applies only to Worker script runs. This Worker's script runs only for security.txt and for paths with no file (404s).
+- Requests to static assets are free and unlimited, and asset storage is free. The Free plan's 100,000 requests/day limit applies only to Worker script runs. This Worker's script runs only for security.txt.
 - Free limits, all far above what this site needs: 20,000 files per version, 25 MiB per file, 2,000 static and 100 dynamic `_redirects`, 100 `_headers` rules, 10 Redirect Rules and 1 rate-limiting rule per zone.
 - Workers Builds on Free: 3,000 build minutes per month, 1 build at a time, 20-minute timeout.
 - Cloudflare's terms let it limit sites that serve video or "a disproportionate percentage" of large files, or put "an undue burden" on its network. A few small PNGs are not that.
@@ -235,8 +235,9 @@ src/styles/*.css                # light-dark() tokens, color-scheme: light dark
 ## Hosting
 
 - A Cloudflare Worker named `beauti-foo` that serves the built files, deployed by Workers Builds on each push to `main`.
-- Its only code is `src/worker.ts`. Requests that match a file never reach it. It answers `/.well-known/security.txt` (Contact: the org's SECURITY.md, `Expires` about 11 months from now) and passes every other request to `env.ASSETS.fetch()`, which serves the 404 page.
-- `wrangler.jsonc`: `name: beauti-foo`, `main: src/worker.ts`, `compatibility_date` (the day of the commit that adds the file; Wrangler refuses to deploy without it), `assets.directory: ./_site`, `assets.binding: "ASSETS"`, `assets.not_found_handling: "404-page"`, `routes: [{ pattern: "beauti.foo", custom_domain: true }]`, `workers_dev: false`, `preview_urls: false`, `observability: { enabled: true }` (Worker logs, kept 7 days). Committing it means Workers Builds never runs its automatic configuration.
+- Its only code is `src/worker.ts`. It answers `/.well-known/security.txt` (Contact: the org's SECURITY.md, `Expires` about 11 months from now) and passes anything else to `env.ASSETS.fetch()`. `assets.run_worker_first` makes it run for that one path only. Every other request goes straight to the assets, which serve the files, the redirects and the 404 page.
+  - Without `run_worker_first`, a browser gets the 404 page at security.txt. From the 2025-04-01 compatibility date on, a browser request for a path with no file skips the Worker. curl sends no `Sec-Fetch-Mode` header, so a plain curl check still passes. The array form needs Wrangler 4.20 or later.
+- `wrangler.jsonc`: `name: beauti-foo`, `main: src/worker.ts`, `compatibility_date` (the day of the commit that adds the file; Wrangler refuses to deploy without it), `assets.directory: ./_site`, `assets.binding: "ASSETS"`, `assets.not_found_handling: "404-page"`, `assets.run_worker_first: ["/.well-known/security.txt"]`, `routes: [{ pattern: "beauti.foo", custom_domain: true }]`, `workers_dev: false`, `preview_urls: false`, `observability: { enabled: true }` (Worker logs, kept 7 days). Committing it means Workers Builds never runs its automatic configuration.
 - Build command: `bun run check && bun run build`. Deploy command: `bunx wrangler deploy`.
 - `public/_redirects`: `/projects/:name /projects/#:name 302`.
 - `www` gets a proxied AAAA `100::` record and a Redirect Rule `http*://www.*` to `https://${2}` (301).
@@ -283,12 +284,13 @@ src/styles/*.css                # light-dark() tokens, color-scheme: light dark
   - `/` and `/projects/` return 200.
   - `/projects/angerona` returns 302 to `/projects/#angerona`.
   - `/nope` returns 404 with the 404 page.
-  - `/.well-known/security.txt` returns 200 as `text/plain`, with an `Expires` about 11 months ahead.
+  - `/.well-known/security.txt` returns 200 as `text/plain`, with an `Expires` about 11 months ahead. It does so also with `-H 'Sec-Fetch-Mode: navigate'`, the header a browser sends.
   - `/robots.txt` returns 200.
   - `_site` has no `<script>` tags, and every page starts with `<!doctype html>`.
 - **Live:**
   - `curl -sI https://beauti.foo/` returns 200.
   - `curl -sI https://beauti.foo/projects/angerona` returns 302.
+  - `curl -sI -H 'Sec-Fetch-Mode: navigate' https://beauti.foo/.well-known/security.txt` returns 200.
   - `curl -sI https://www.beauti.foo/` returns 301 to the apex.
 - **Content:** check every install line against its repo's published README.
 - **Accessibility:**
@@ -313,7 +315,6 @@ src/styles/*.css                # light-dark() tokens, color-scheme: light dark
 - **`.foo` is HTTPS-only** for every domain. Don't turn on Cloudflare's HSTS setting, which isn't needed, and launch only once the certificate is Active.
 - **Unknown `/projects/<name>` values** land at the top of the projects page.
 - **The 1 px dither may show moiré on some phones.** The page never scales the woodcut, but a pixel ratio such as 2.625 can still show faint stripes. If it does, make extra dithered copies for those ratios and pick them with `image-set()`.
-- **The Worker's code also runs for every 404.** Keep it to the one path check and the pass-through, so it can't break the rest of the site.
 - **The scan is a Google Books scan.** Google asks for non-commercial use and for the attribution to stay. This site is non-commercial, and the credit keeps "digitized by Google".
 - **angerona's entry needs a `brew install` line** once its formula ships.
 - **The Vulcan pair has no text yet.** The landing page can't launch with the placeholder.
