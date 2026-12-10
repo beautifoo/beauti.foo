@@ -241,6 +241,8 @@ src/styles/*.css                # light-dark() tokens, color-scheme: light dark
 | marble (gods on hover and scroll) | `#a0468f` → `#7a68c8` → `#3f9aa6` | `#f4b6d8` → `#c9b8f2` → `#a6e1e8` |
 | tile (favicon, fixed file) | `#6f2563` | `#6f2563` |
 
+**Type and spacing scales.** The tokens above cover colour only, and the mockup uses 16 font sizes and several near-equal gaps. The build adds two scales as tokens: type (caption, body, lead, section, display, hero) and spacing (tight, block, section, page). The fluid steps keep `clamp()`. Every size in plate.css maps onto a step, and near-equal values merge. A render against the mockup checks the result.
+
 **Do not copy** from the reference sites: their wing mark, artwork or brand names, their `#0000f2` on `#f2f2f2`, their `#1 Verb` numbering or `// comment` captions, or the "Aeonik Fono" font. nousresearch.com gave the idea for the seal in an orbit, the band and the pairs. Copy none of its marks, art or words.
 
 ## Hosting
