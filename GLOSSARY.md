@@ -32,11 +32,11 @@ _Avoid_: what's new, blog, changelog
 ### Decoration
 
 **God**:
-A figure from Cartari's book that decorates a project. It is decoration only: a project is not named after its god.
+A figure from Cartari's book that decorates a project, a page or the share image. It is decoration only: a project is not named after its god.
 _Avoid_: mascot, patron, codename
 
 **Plate**:
-A woodcut from Vincenzo Cartari's 1615 book of the gods, cropped to show a god. On the projects page it sits in a frame with a lilac double rule. The Plate look takes its name from it.
+A woodcut from Vincenzo Cartari's 1615 book of the gods, cropped to show a god. On the projects page it sits in a frame with a lilac double rule. The "Plate" look takes its name from it. In the art notes, "whole plate" is the woodcut on the book's page before that crop.
 _Avoid_: image, picture, illustration, card
 
 ### Pages

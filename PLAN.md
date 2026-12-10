@@ -63,7 +63,7 @@ The site has a real dependency: angerona's `Cargo.toml` sets `homepage = "https:
 **Privacy** (researched on 2026-12-10 against Cloudflare's docs and contracts, the ePrivacy Directive, the GDPR, the Swiss FADP and Telecommunications Act, and the FDPIC and EDPB guidance; not legal advice)
 - **No request to another domain before a click.** Fonts, art, the favicon and the share image all come from beauti.foo. No embeds, no analytics, no CDN. Links to GitHub, Mastodon, Bluesky, X and Liberapay load nothing until a visitor clicks them. Measured on the mockups: 0 requests to other domains, on load and after a full scroll.
 - **Self-hosted fonts:** the Fontsource woff2 files, served from the same origin. Google Fonts sends each visitor's IP address to Google; a German court (LG München I, 3 O 17493/20, 2022) found that unlawful when the fonts can be self-hosted.
-- **No cookies, so no banner.** The site's code sets none and stores nothing in the browser. Cloudflare sets a cookie only when one of the features below is on. If a security challenge runs, it sets `cf_clearance`. It can run outside attacks too: Browser Integrity Check challenges browsers with a missing or unusual user agent. The challenge page can also set `cf_chl_rc_i`, `cf_chl_rc_ni` and `cf_chl_rc_m`, which Cloudflare uses to find problems with the challenge itself. `cf_clearance` is a security cookie, which needs no consent in the EU (CNIL) or in Switzerland (FDPIC cookie guidelines, 3.5.2). The privacy page names it.
+- **No cookies, so no banner.** The site's code sets none and stores nothing in the browser. Cloudflare sets a cookie only when one of the features below is on. If a security challenge runs, it sets `cf_clearance`. It can run outside attacks too: Browser Integrity Check challenges browsers with a missing or unusual user agent. The challenge page can also set `cf_chl_rc_i`, `cf_chl_rc_ni` and `cf_chl_rc_m`, which Cloudflare uses to find problems with the challenge itself. `cf_clearance` is a security cookie, which needs no consent in Switzerland (FDPIC cookie guidelines, 3.5.2). In the EU it's less clear: the CNIL and WP29 Opinion 04/2012 exempt security cookies that protect a login, and neither names bot checks. The privacy page names all four cookies.
 - **Cloudflare features to turn off,** because each adds a request to another domain, a script or a cookie:
   - Web Analytics (on by default on Free): its beacon loads from `static.cloudflareinsights.com`. Web Analytics > Manage site > Disable. On Free it skips visitors from the EEA, the UK and Switzerland, so a check from Switzerland can't see the beacon. Confirm that the dashboard says Disable.
   - Speed Brain (on by default on Free): a `Speculation-Rules` header names a rules file whose host isn't documented. Speed > Settings > Content Optimization.
@@ -74,7 +74,7 @@ The site has a real dependency: angerona's `Cargo.toml` sets `homepage = "https:
   - Keep off: Bot Fight Mode (`__cf_bm`, `cf_clearance` and a detection script), Under Attack mode, Rocket Loader (`ajax.cloudflare.com`), Zaraz, Turnstile, AI Labyrinth, Crawler Hints.
   - Keep on: Browser Integrity Check, and DDoS protection, which can't be turned off.
 - **Logs:** Worker logs stay on (`observability` in `wrangler.jsonc`). They cover only requests for security.txt, the one path the Worker answers, and keep their IP addresses and request headers for up to 7 days. Cloudflare keeps its own security and network data under its own privacy policy. On Free, the dashboard keeps sampled request records and security events, with IP addresses, for 31 days.
-- **Privacy page contents.** I live in Switzerland, so the FADP applies. The GDPR likely doesn't: a site that people in the EU can reach isn't enough (GDPR Recital 23, EDPB Guidelines 3/2018). The page still covers EU visitors as a courtesy, with "if the GDPR applies to you". So the plan names no EU representative. If the GDPR did apply, Art. 27 would ask for one, because logging every request isn't "occasional". In plain language:
+- **Privacy page contents.** I live in Switzerland, so the FADP applies. The GDPR likely doesn't: a site that people in the EU can reach isn't enough (GDPR Recital 23, EDPB Guidelines 3/2018). The page still covers EU visitors as a courtesy, with "if the GDPR applies to you". So the plan names no EU representative. If the GDPR applies, Art. 27 likely asks for one, because processing every request isn't "occasional". In plain language:
   1. A short summary at the top: no cookies (except Cloudflare's during a security check), no tracking, no other domains, Cloudflare hosts the site.
   2. Who runs the site: my name, Switzerland, and `privacy@beauti.foo`.
   3. What is processed: IP address, date and time, the requested URL, method and status, the user agent and other request headers, and the referrer. No forms, accounts, analytics or tracking. If someone writes to `privacy@beauti.foo`: their address, the message and its headers.
@@ -125,7 +125,8 @@ $0 on Cloudflare's Free plan. The yearly domain renewal is the only bill.
 - v4 finds `buildawesome.config.ts` and ships its own types.
 
 **Templates:** `.11ty.tsx`, rendered to static HTML with React's `renderToStaticMarkup`. No JavaScript reaches the browser.
-- The config only maps the extension: `addExtension("11ty.tsx", { key: "11ty.js" })` and `addTemplateFormats("11ty.tsx")`. There is no compile hook, no transform and no `tsx` loader. The 2026-12-10 test build passed this way.
+- For TSX, the config only maps the extension: `addExtension("11ty.tsx", { key: "11ty.js" })` and `addTemplateFormats("11ty.tsx")`. There is no compile hook, no transform and no `tsx` loader. The 2026-12-10 test build passed this way.
+- `addPassthroughCopy` copies the rest into `_site`: `public/` to the root, `src/styles/` and the fonts. v4 copies nothing by default.
 - Each page returns one string: `<!doctype html>` and then `renderToStaticMarkup(...)`. React's renderer emits no doctype.
 - The input folder is `src`, so PLAN.md, the notes and the mockups stay out of `_site`.
 - Every CSS, font, art and icon URL starts with `/`, also inside `--art` values. The 404 page shows at any missing path, so a relative `plate.css` at `/a/b` would load `/a/plate.css`, and the page would show without styles. `og:image` is a full URL: `https://beauti.foo/…`.
@@ -187,8 +188,10 @@ src/styles/*.css                # light-dark() tokens, color-scheme: light dark
 
 **Art**
 - **Source:** Vincenzo Cartari, *Le vere e nove imagini de gli dei delli antichi* (Padua, Tozzi, 1615). The Biblioteca Nazionale Centrale di Roma copy, scanned by Google, on Internet Archive as `bub_gb_Hoi_2urekcAC`, under Public Domain Mark 1.0.
-- **The picked PNGs are final.** Copy them from `docs/mockups/art/` to `public/art/` and commit them. A project's plate gets the project id as its name. No script rebuilds them: Vulcan's leaf has changed, Felicity is traced by hand, and the angerona and skills plates (1328x967, 1325x964) don't match their crops. Nothing runs at build time.
-  - Each full leaf comes from the Internet Archive image server: `https://iiif.archive.org/image/iiif/3/bub_gb_Hoi_2urekcAC%2fbub_gb_Hoi_2urekcAC_jp2.zip%2fbub_gb_Hoi_2urekcAC_jp2%2fbub_gb_Hoi_2urekcAC_<leaf>.jp2/full/max/0/default.jpg`. The commands below and the table record how each PNG was made, for the next god.
+- **The picked PNGs are final.** Copy the files that the picked mockups use from `docs/mockups/art/` to `public/art/`, and commit them. Nothing runs at build time.
+  - A project's plate gets the project id as its name: angerona from `angerona-plate.png`, camena from `muses.png`, marp-theme-aurora from `aurora-upright.png`, pomodoro from `hours.png`, quell from `nemesis.png` and skills from `skills-plate.png`. `jsonresume-theme-quill.png` keeps its name. Leave out `marp-theme-aurora.png` and `pomodoro-plate.png`: the picked pages don't use them.
+  - No script rebuilds the PNGs. Vulcan's leaf changed, Felicity's roundel white-out is traced by hand, and the angerona and skills plates (1328x967, 1325x964) don't match their crops.
+  - Each full leaf comes from the Internet Archive image server: `https://iiif.archive.org/image/iiif/3/bub_gb_Hoi_2urekcAC%2fbub_gb_Hoi_2urekcAC_jp2.zip%2fbub_gb_Hoi_2urekcAC_jp2%2fbub_gb_Hoi_2urekcAC_<leaf>.jp2/full/max/0/default.jpg`. The commands below and the table are the recipe for the next god. They don't rebuild Vulcan, Felicity, or the angerona and skills plates exactly.
   - Plate masks, 1-bit: `magick <leaf> -rotate <r> -crop <geo> +repage [white-out boxes] -channel R -separate +channel -threshold 55% -trim +repage -transparent white PNG8:<out>`.
   - Background masks, smooth 8-bit alpha: `… -channel R -separate +channel -level 35%,82% -negate -alpha copy -fill black -colorize 100`.
 - **Plates and crops** (full-size leaf pixels, after rotation; checked by eye):
@@ -209,9 +212,9 @@ src/styles/*.css                # light-dark() tokens, color-scheme: light dark
   | Minerva | the "Ideas welcome" pair | 327 | 0376 | 90 | none | 1324x926+742+418 |
   | Felicity | the share image | 435 | 0486 | 0 | none | 966x1107+398+606, white out the right frame line and the roundel |
 
-  - Every new row was checked by rebuilding the committed mask from the leaf: 0 pixels differ.
+  - Every new row except Felicity was checked by rebuilding the committed mask from the leaf, before Vulcan's leaf changed: 0 pixels differ.
   - Saturn is on p. 28 (Saturn of Time and of the Year, walking under the stars with the snake ring). p. 22 is text, and p. 24 shows him eating his children.
-  - Vulcan's leaf on the image server changed on 2026-12-10: today's download is darker than the one the mockup used. Keep the committed PNG, or crop again by eye.
+  - Vulcan's leaf on the image server changed on 2026-12-10: today's download is darker than the one the mockup used. Keep the committed PNG.
   - The seal's medallion is the Pegasus roundel cut from the Aurora plate (320x265+0+1090 of the plate, squeezed to a circle, 960x960), turned 90° like Aurora.
   - The share image's Felicity has a traced roundel white-out, so its committed PNG is the only copy.
   - The book prints Aurora on her side. Turn her 90° clockwise to stand her up, in the plate, the band and the seal's medallion.
@@ -241,7 +244,7 @@ src/styles/*.css                # light-dark() tokens, color-scheme: light dark
 | marble (gods on hover and scroll) | `#a0468f` → `#7a68c8` → `#3f9aa6` | `#f4b6d8` → `#c9b8f2` → `#a6e1e8` |
 | tile (favicon, fixed file) | `#6f2563` | `#6f2563` |
 
-**Type and spacing scales.** The tokens above cover colour only, and the mockup uses 16 font sizes and several near-equal gaps. The build adds two scales as tokens: type (caption, body, lead, section, display, hero) and spacing (tight, block, section, page). The fluid steps keep `clamp()`. Every size in plate.css maps onto a step, and near-equal values merge. A render against the mockup checks the result.
+**Type and spacing scales.** The tokens above cover colour only, and the mockup uses 19 font sizes and several near-equal gaps. The build adds two scales as tokens: type (caption, body, lead, section, display, hero) and spacing (tight, block, section, page). The fluid steps keep `clamp()`. Every size in plate.css maps onto a step, and near-equal values merge. A render against the mockup checks the result.
 
 **Do not copy** from the reference sites: their wing mark, artwork or brand names, their `#0000f2` on `#f2f2f2`, their `#1 Verb` numbering or `// comment` captions, or the "Aeonik Fono" font. nousresearch.com gave the idea for the seal in an orbit, the band and the pairs. Copy none of its marks, art or words.
 
@@ -249,10 +252,10 @@ src/styles/*.css                # light-dark() tokens, color-scheme: light dark
 
 - A Cloudflare Worker named `beauti-foo` that serves the built files, deployed by Workers Builds on each push to `main`.
 - Its only code is `src/worker.ts`. It answers `/.well-known/security.txt` (Contact: the org's SECURITY.md, `Expires` about 11 months from now) and passes anything else to `env.ASSETS.fetch()`. `assets.run_worker_first` makes it run for that one path only. Every other request goes straight to the assets, which serve the files, the redirects and the 404 page.
-  - Without `run_worker_first`, a browser gets the 404 page at security.txt. From the 2025-04-01 compatibility date on, a browser request for a path with no file skips the Worker. curl sends no `Sec-Fetch-Mode` header, so a plain curl check still passes. The array form needs Wrangler 4.20 or later.
+  - Without `run_worker_first`, a browser gets the 404 page at security.txt. From the 2025-04-01 compatibility date on, a browser page load (`Sec-Fetch-Mode: navigate`) for a path with no file skips the Worker. curl sends no `Sec-Fetch-Mode` header, so a plain curl check still passes. The array form needs Wrangler 4.20 or later.
 - `wrangler.jsonc`: `name: beauti-foo`, `main: src/worker.ts`, `compatibility_date` (the day of the commit that adds the file; Wrangler refuses to deploy without it), `assets.directory: ./_site`, `assets.binding: "ASSETS"`, `assets.not_found_handling: "404-page"`, `assets.run_worker_first: ["/.well-known/security.txt"]`, `routes: [{ pattern: "beauti.foo", custom_domain: true }]`, `workers_dev: false`, `preview_urls: false`, `observability: { enabled: true }` (Worker logs, kept 7 days). Committing it means Workers Builds never runs its automatic configuration.
 - Build command: `bun run check && bun run build`. Deploy command: `bunx wrangler deploy`.
-- `public/_redirects`: `/projects/:name /projects/#:name 302`.
+- `public/_redirects`: `/projects/:name /projects/#:name 302`. Until the landing page ships, also `/ /projects/ 302` (step 3.4).
 - `www` gets a proxied AAAA `100::` record and a Redirect Rule `http*://www.*` to `https://${2}` (301).
 - No rate-limiting rule. Static files are free and unlimited, and DDoS protection is always on. On Free, the rule also counts each check a browser makes for a changed file, so a visitor who clicks quickly could get blocked.
 - Bluesky: a TXT record `_atproto` with the org account's `did=…` value.
@@ -272,7 +275,7 @@ src/styles/*.css                # light-dark() tokens, color-scheme: light dark
 1. **Mockup rounds (done 2026-12-10).** The "Plate" look, Tyrian purple, the 1 px Bayer dither, the "bf" favicon. The picked mockups are in `docs/mockups/` as a reference for the build, with "Manual" kept there as the fallback.
 2. **This plan holds the picks (done).** The favicon SVG must use outlined glyphs, because a favicon can't load web fonts.
 3. **Build in signed commits.** Each one passes `bun run check && bun run build`. Only `/projects/angerona` holds back angerona's release, so the landing page comes last, after that release.
-   1. `build:` the scaffold: package.json, bun.lock, tsconfig, biome.json, .gitignore, the Build Awesome config with TSX rendering, Layout, Wordmark, tokens and fonts.
+   1. `build:` the scaffold: package.json, bun.lock, tsconfig, biome.json, .gitignore, the Build Awesome config with TSX rendering, Layout, Wordmark, tokens, fonts, the favicon files and the share image.
    2. `feat:` the projects page: schema, data, Plate, CSS, footer.
    3. `feat:` the woodcuts: `public/art/*.png` copied from `docs/mockups/art/`, the art CSS and the credit.
    4. `feat:` the 404 page, the privacy page, robots.txt and `_redirects`. Until the landing page exists, `_redirects` also sends `/` to `/projects/` with a 302.
@@ -282,13 +285,13 @@ src/styles/*.css                # light-dark() tokens, color-scheme: light dark
 5. **Publish,** with my go: create the public `beautifoo/beauti.foo` repo and push.
 6. **My steps in Cloudflare and elsewhere,** in this order:
    - Turn off the Cloudflare features listed under Privacy, and set the crawler settings listed under Fixed files. The zone already exists, so this comes before the first deploy.
+   - Set up `privacy@beauti.foo` in iCloud+ Custom Email Domain, as under Hosting. It needs only DNS records, so it also comes before the first deploy. The privacy page then never names an address that bounces.
    - Install the Cloudflare GitHub app on the beautifoo org, limited to this repo.
    - Create the Worker from the repo with the name exactly `beauti-foo`, with the build and deploy commands above. Turn off builds for other branches.
    - If the deploy can't create the Custom Domain from `routes`, add it in the dashboard.
    - Add the `www` record and Redirect Rule.
-   - Set up `privacy@beauti.foo` in iCloud+ Custom Email Domain, as under Hosting.
    - Wait until the edge certificate shows Active.
-   - Run the live checks under Verification, then release angerona. The landing page (step 3.6) follows.
+   - Run the live checks under Verification, then release angerona. Its entry then gets its `brew install` line, and the landing page (step 3.6) follows.
    - Create the Liberapay account and the Bluesky org account, add the `_atproto` record, and send the X, Mastodon and GitHub handles.
 
 ## Verification
@@ -320,7 +323,7 @@ src/styles/*.css                # light-dark() tokens, color-scheme: light dark
 - **Privacy, live,** in a fresh browser profile:
   - Load each page and scroll to the end: the network panel shows no domain but beauti.foo, and the cookie store stays empty.
   - `curl -sI` on each page shows no `nel`, `report-to`, `speculation-rules` or `content-security-policy-report-only` header.
-  - The served HTML has no injected `<script>`: grep it for `cdn-cgi` and `cloudflareinsights`. From Switzerland this can't catch Web Analytics, so its dashboard setting decides.
+  - The served HTML has no injected `<script>`: grep it for `cdn-cgi` and `cloudflareinsights`. Web Analytics skips visitors from the EEA, the UK and Switzerland, so also run this check from a network outside them.
   - A test mail from an outside mailbox to `privacy@beauti.foo` arrives with push on my iPhone, and mail to any other address on the domain bounces. My reply, sent as `privacy@beauti.foo`, shows `dkim=pass` and `dmarc=pass` in the outside mailbox.
 
 ## Risks
