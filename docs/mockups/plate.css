@@ -1,0 +1,249 @@
+/* beauti.foo, "Plate" with a subtle vaporwave layer.
+   Pastel paper, Tyrian accent, gods in lilac frames, the plan's type and wordmark.
+   Motion answers the visitor: hover and focus, or scrolling. Nothing loops. */
+:root {
+  color-scheme: light dark;
+  --paper: light-dark(#fbf5f9, #1b1527);
+  --mist: light-dark(#f3eefc, #221a33);
+  --ink: light-dark(#241a33, #f0eaf8);
+  --soft: light-dark(#5b4e6e, #c3b8d6);
+  --rule: light-dark(#e6cfe1, #3e3156);
+  --accent: light-dark(#6f2563, #fabfec); /* Tyrian, as in the plan */
+  --on-accent: light-dark(#ffffff, #241a33);
+  --lilac: light-dark(#c9b8f2, #b19de4);
+  --pink: light-dark(#f4b6d8, #e9a3cc);
+  --aqua: light-dark(#a6e1e8, #86cdd6);
+  --wash: linear-gradient(120deg, light-dark(#fbe3ef, #3a2340), light-dark(#ece4fb, #2b2548) 50%, light-dark(#dff3f5, #1f3340));
+  --marble: linear-gradient(160deg, light-dark(#a0468f, #f4b6d8), light-dark(#7a68c8, #c9b8f2) 50%, light-dark(#3f9aa6, #a6e1e8));
+
+  --fell: "IM Fell DW Pica", Georgia, serif; /* closest to the 1615 book's italic */
+  --sc: "IM Fell English SC", "IM Fell English", Georgia, serif;
+  --mono: "Courier Prime", "Courier New", monospace;
+
+  --pad: clamp(16px, 4vw, 48px);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; color: var(--ink); background: var(--paper); font: 400 1.0625rem/1.6 var(--mono); }
+a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+::selection { background: var(--pink); color: #241a33; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.wrap { max-width: 75rem; margin-inline: auto; padding-inline: var(--pad); }
+
+/* ---------- the wordmark from the plan, printed slightly off register ---------- */
+.wordmark { margin: 0; font-weight: 400; line-height: 1; color: var(--accent); text-shadow: -0.02em 0.012em 0 var(--aqua), 0.02em -0.008em 0 var(--pink); }
+.wordmark a { color: inherit; text-decoration: none; }
+.wordmark span:first-child { font-family: var(--fell); font-style: italic; }
+.wordmark span:last-child { font-family: var(--mono); font-size: 0.86em; }
+.overline { margin: 0; font-size: 1rem; line-height: 1; letter-spacing: 0.6em; padding-left: 0.6em; }
+
+/* the bf mark: "b" in IM Fell italic, "f" in Courier Prime, inside a ring */
+.mark { display: inline-flex; align-items: baseline; color: var(--accent); text-decoration: none; font-size: 1.75rem; line-height: 1; }
+.mark span:first-child { font-family: var(--fell); font-style: italic; }
+.mark span:last-child { font-family: var(--mono); font-size: 0.86em; }
+
+/* ---------- top bar ---------- */
+.topbar { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 1rem; padding-block: 1.1rem; font-size: 0.9375rem; }
+.topbar ul { display: flex; flex-wrap: wrap; gap: 0.4rem clamp(1rem, 3vw, 1.5rem); margin: 0; padding: 0; list-style: none; }
+.topbar ul:last-child { justify-content: end; }
+
+/* ---------- frames: a lilac double rule with a mist fill ---------- */
+.frame {
+  display: block;
+  position: relative;
+  border: 1px solid var(--lilac);
+  box-shadow: inset 0 0 0 3px var(--paper), inset 0 0 0 4px var(--lilac);
+  background: linear-gradient(var(--paper), var(--mist));
+}
+/* the name on the top edge: the god's, or the page's */
+.edge {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  translate: -50% -52%;
+  padding-inline: 0.55em;
+  background: var(--paper);
+  color: var(--accent);
+  font: 400 1.25rem/1 var(--sc);
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+
+/* ---------- hero: landing and 404, with a god and the sky on the right ---------- */
+.hero { position: relative; display: grid; align-items: center; min-height: min(44rem, 86svh); overflow: clip; background: linear-gradient(var(--paper), var(--mist)); }
+.hero-text { position: relative; width: 100%; padding-block: 3rem 4rem; }
+.hero .wordmark { font-size: clamp(4rem, 13vw, 9.5rem); }
+.hero .wordmark a { color: inherit; text-decoration: none; }
+.hero .lost { margin: 0 0 1rem; font: 400 1.5rem/1.2 var(--sc); color: var(--accent); }
+.hero .lead { max-width: 17em; margin: 1.5rem 0 0; font-size: clamp(1.125rem, 2.2vw, 1.5rem); line-height: 1.45; }
+.hero .actions { justify-content: flex-start; margin-top: 2rem; }
+/* the woodcut printed in pastel; its left edge fades into the paper */
+.god { display: none; }
+@supports (mask-image: none) {
+  .god {
+    display: block;
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: min(52rem, 56%);
+    pointer-events: none;
+    background: linear-gradient(160deg, light-dark(rgb(244 182 216 / 0.85), rgb(233 163 204 / 0.32)), light-dark(rgb(201 184 242 / 0.85), rgb(177 157 228 / 0.32)) 50%, light-dark(rgb(166 225 232 / 0.85), rgb(134 205 214 / 0.32)));
+    mask: var(--god, url(art/dither/saturn-final.png)) right -2rem top -1.5rem / 46rem auto no-repeat, linear-gradient(90deg, transparent, #000 8rem);
+    mask-composite: intersect;
+  }
+}
+/* phones crop the god instead of shrinking it, so each dither dot stays one pixel */
+@media (max-width: 42rem) { .god { width: 100%; mask-position: right -15rem top 5rem, 0 0; } }
+.actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 1rem 1.5rem; margin: 1.5rem 0 0; }
+.cta { display: inline-block; padding: 0.55em 1.1em 0.6em; background: var(--accent); color: var(--on-accent); font: italic 400 1.375rem/1.1 var(--fell); text-decoration: none; box-shadow: 4px 4px 0 var(--pink); }
+.cta:hover { box-shadow: 4px 4px 0 var(--aqua); }
+
+/* ---------- the band: a pastel wash and the dithered Aurora ---------- */
+.band { position: relative; overflow: clip; margin-top: clamp(3rem, 8vw, 5rem); background: var(--wash); }
+.band .wrap { position: relative; z-index: 1; display: grid; align-items: center; min-height: 26rem; }
+.band p { margin: 0; max-width: 11em; font: 400 clamp(2.5rem, 6vw, 5.5rem)/1 var(--sc); color: var(--ink); }
+/* cropped, never scaled, so each dot stays one pixel; the left crop edge fades out */
+.band .dither { display: none; }
+@supports (mask-image: none) {
+  .band .dither {
+    display: block;
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: min(1134px, 34%);
+    background: var(--accent);
+    mask: url(art/dither/aurora-upright.png) right -20px top -30px / 1134px auto no-repeat, linear-gradient(90deg, transparent, #000 4rem);
+    mask-composite: intersect;
+  }
+}
+@media (max-width: 42rem) {
+  .band .wrap { align-items: start; padding-block: 2rem; }
+  .band .dither { inset: 50% 0 0 0; width: 100%; }
+}
+
+/* ---------- mission: three picture-and-text pairs ---------- */
+.mission { display: grid; gap: clamp(3rem, 7vw, 5rem); margin-top: clamp(3rem, 8vw, 5.5rem); }
+.pair { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; align-items: center; }
+.pair .pic { justify-self: center; max-width: 100%; overflow: clip; padding: 1.25rem; background: var(--wash); }
+.pair .pic div { width: var(--w); height: var(--h); max-width: 100%; background: var(--accent); mask: var(--art) left top / var(--w) auto no-repeat; }
+.pair h2 { margin: 0 0 0.5rem; font: 400 1.75rem/1.2 var(--sc); color: var(--accent); }
+.pair h2 { font-size: clamp(2rem, 4vw, 3rem); }
+.pair p { margin: 0; max-width: 30ch; font-size: 1.25rem; line-height: 1.5; }
+.todo { outline: 1px dashed var(--accent); outline-offset: 4px; }
+@media (min-width: 52rem) {
+  .pair { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 3rem; }
+  .pair:nth-child(even) .pic { order: 2; }
+}
+
+/* ---------- plates: a god in a frame (the projects page) ---------- */
+.plate { position: relative; display: grid; justify-items: center; gap: 0.9rem; margin: 0; }
+.plate .frame { width: 100%; max-width: calc(var(--w) + 2.5rem + 2px); padding: 1.6rem 1.25rem 1.25rem; transition: translate 0.25s ease, box-shadow 0.25s ease; }
+.art { display: none; }
+@supports (mask-image: none) {
+  .art { position: relative; display: block; width: 100%; background: var(--accent); mask: var(--art) center / contain no-repeat; }
+  /* two marble layers inside the mask: one for scrolling, one for hover and focus */
+  .art::before, .art::after { content: ""; position: absolute; inset: 0; background: var(--marble); opacity: 0; }
+  .art::after { transition: opacity 0.35s ease; }
+}
+/* a sparkle on the frame's corner */
+.plate .frame::after {
+  content: "";
+  position: absolute;
+  top: -0.7rem;
+  right: -0.7rem;
+  width: 1.4rem;
+  aspect-ratio: 1;
+  background: var(--accent);
+  clip-path: polygon(50% 0, 58% 42%, 100% 50%, 58% 58%, 50% 100%, 42% 58%, 0 50%, 42% 42%);
+  opacity: 0;
+  scale: 0.4;
+  transition: opacity 0.25s ease, scale 0.35s ease;
+}
+/* hover, or arriving from a link to the project: lift, marble, sparkle */
+:is(.project:hover, :target) .frame { translate: 0 -6px; box-shadow: inset 0 0 0 3px var(--paper), inset 0 0 0 4px var(--lilac), 0 10px 0 -4px var(--rule); }
+:is(.project:hover, :target) .art::after { opacity: 1; }
+:is(.project:hover, :target) .frame::after { opacity: 1; scale: 1; }
+
+/* ---------- the seal in its orbit ---------- */
+.orbit-wrap { position: relative; display: grid; place-items: center; width: min(100% - 2 * var(--pad), 40rem); aspect-ratio: 1; margin: clamp(4rem, 9vw, 6rem) auto 0; }
+.orbit-wrap > * { grid-area: 1 / 1; }
+.orbit { width: 100%; height: 100%; fill: none; stroke: var(--lilac); }
+.seal { position: relative; width: min(60%, 17rem); aspect-ratio: 1; display: grid; place-items: center; border-radius: 50%; background: var(--paper); transform: perspective(700px) rotateY(18deg) rotateX(8deg); }
+.seal > * { grid-area: 1 / 1; }
+.ring { width: 100%; height: 100%; fill: none; stroke: var(--accent); }
+.ring text { fill: var(--accent); stroke: none; font-family: var(--sc); font-size: 1.15rem; letter-spacing: 0.12em; white-space: pre; }
+/* the coin: bf on the front, Aurora's medallion on the back */
+.coin { width: 58%; aspect-ratio: 1; perspective: 600px; }
+.coin-turn, .coin-flip { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; }
+.coin-flip { transition: transform 0.6s ease; }
+.orbit-wrap:hover .coin-flip { transform: rotateY(180deg); }
+.face { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; border-radius: 50%; backface-visibility: hidden; color: var(--accent); }
+.face.front { font-size: clamp(3rem, 8vw, 4.5rem); line-height: 1; }
+.face.front span:first-child { font-family: var(--fell); font-style: italic; }
+.face.front span:last-child { font-family: var(--mono); font-size: 0.86em; }
+.face.back { transform: rotateY(180deg); background: var(--accent); mask: url(art/brand/medallion-aurora.png) center / 92% no-repeat; }
+
+/* ---------- footer ---------- */
+footer { margin-top: clamp(4rem, 9vw, 6rem); padding-block: 2.5rem 3rem; border-top: 1px solid var(--rule); font-size: 0.9375rem; }
+.columns { display: flex; flex-wrap: wrap; gap: 2rem 4rem; }
+.columns h2 { margin: 0 0 0.5rem; font: 400 1.125rem/1.3 var(--sc); color: var(--accent); }
+.columns ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.3rem; }
+.credits { display: flex; gap: 1.25rem; align-items: start; margin-top: 2.5rem; color: var(--soft); }
+.credits p { margin: 0 0 0.5rem; max-width: 46em; }
+.credits i { font-family: var(--fell); font-size: 1.08em; }
+.credits .mark { flex: none; }
+
+/* ---------- projects page ---------- */
+.page-title { margin: clamp(1.5rem, 5vw, 3rem) 0 0; text-align: center; }
+.page-title .wordmark { font-size: clamp(3.5rem, 12vw, 6rem); margin-top: 0.75rem; }
+.page-title h1 { max-width: 26em; margin: 1rem auto 0; font: 400 1.125rem/1.5 var(--mono); }
+.plates { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(4rem, 9vw, 7rem); margin-top: clamp(3rem, 7vw, 5rem); }
+.project { display: grid; align-content: start; gap: 1.75rem; scroll-margin-top: 2rem; }
+.project figcaption { display: grid; gap: 0.15rem; text-align: center; font-size: 0.875rem; color: var(--soft); }
+.project figcaption i { font: italic 400 1.0625rem/1.35 var(--fell); color: var(--ink); }
+.entry { max-width: 34em; justify-self: center; width: 100%; }
+/* one project per row: plate and entry side by side, alternating sides */
+@media (min-width: 48rem) {
+  .project { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: center; column-gap: clamp(2rem, 5vw, 4.5rem); }
+  .project:nth-child(even) { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+  .project:nth-child(even) .plate { order: 2; }
+  .entry { justify-self: start; }
+}
+.entry h2 { margin: 0 0 0.75rem; font: 700 clamp(1.375rem, 2.6vw, 1.75rem)/1.2 var(--mono); overflow-wrap: anywhere; color: var(--accent); }
+.entry h3 { margin: 1rem 0 0.3rem; font: 400 1.125rem/1.4 var(--sc); letter-spacing: 0.02em; color: var(--accent); }
+.entry p { margin: 0 0 0.75rem; }
+.label { margin-bottom: 0.3rem !important; font-style: italic; }
+.status { color: var(--accent); font-style: italic; }
+code { font-family: var(--mono); }
+pre { margin: 0 0 0.75rem; padding: 0.7rem 0.9rem; border-left: 3px solid var(--pink); background: var(--mist); font: 400 0.9375rem/1.5 var(--mono); white-space: pre-wrap; overflow-x: auto; }
+pre code { display: block; padding-left: 2ch; text-indent: -2ch; -webkit-user-select: all; user-select: all; }
+pre code::before { content: "$ " / ""; color: var(--accent); } /* never copied or read out */
+pre.url code { padding-left: 0; text-indent: 0; }
+pre.url code::before { content: none; }
+pre code span { white-space: nowrap; }
+
+/* ---------- motion ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  /* one load moment, under a second */
+  .rise { animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) 0.1s backwards; }
+
+  @supports (animation-timeline: view()) {
+    /* plates and mission pictures drift up as they come into view; gods shimmer into marble, then settle */
+    .drift { animation: drift linear both; animation-timeline: view(); animation-range: entry 0% cover 35%; }
+    .art::before { animation: shimmer linear both; animation-timeline: view(); animation-range: entry 0% cover 45%; }
+    /* the band's dithered Aurora slides sideways as the band passes */
+    .band .dither { animation: slide linear both; animation-timeline: view(); animation-range: cover 0% cover 100%; }
+    /* the seal turns, its orbit turns the other way, and the coin shows its other face halfway */
+    .orbit { animation: orbit-turn linear both; animation-timeline: view(); animation-range: cover 0% cover 100%; }
+    .ring { animation: ring-turn linear both; animation-timeline: view(); animation-range: cover 0% cover 100%; }
+    .coin-turn { animation: coin-turn linear both; animation-timeline: view(); animation-range: entry 50% exit 50%; }
+  }
+}
+@keyframes rise { from { opacity: 0; translate: 0 1.25rem; } }
+@keyframes drift { from { opacity: 0.2; translate: 0 2.5rem; } }
+@keyframes shimmer { 0% { opacity: 0; } 45% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes slide { from { translate: 4rem 0; } to { translate: -4rem 0; } }
+@keyframes orbit-turn { to { rotate: -40deg; } }
+@keyframes ring-turn { to { rotate: 60deg; } }
+@keyframes coin-turn { to { transform: rotateY(360deg); } }
