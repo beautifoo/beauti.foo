@@ -135,7 +135,7 @@ $0 on Cloudflare's Free plan. The yearly domain renewal is the only bill.
 - For TSX, the config only maps the extension: `addExtension("11ty.tsx", { key: "11ty.js" })` and `addTemplateFormats("11ty.tsx")`. There is no compile hook, no transform and no `tsx` loader. The 2026-12-10 test build passed this way.
 - `addPassthroughCopy` copies the rest into `_site`: `public/` to the root, `src/styles/` and the fonts. v4 copies nothing by default.
 - Each page returns one string: `<!doctype html>` and then `renderToStaticMarkup(...)`. React's renderer emits no doctype.
-- The input folder is `src`, so PLAN.md, the notes and the mockups stay out of `_site`.
+- The input folder is `src`, so PLAN.md and the mockups stay out of `_site`.
 - Every CSS, font, art and icon URL starts with `/`, also inside `--art` values. The 404 page shows at any missing path. At `/a/b`, a relative `plate.css` loads `/a/plate.css`, and the page shows without styles. `og:image` is a full URL: `https://beauti.foo/…`.
 
 **Project data:** `src/_data/projects.ts`, checked with Valibot at build. A bad entry stops the build. The schema's `InferOutput` type is the type the templates use.
@@ -143,7 +143,7 @@ $0 on Cloudflare's Free plan. The yearly domain renewal is the only bill.
 
 **Repo layout**
 ```
-.gitignore LICENSE README.md PLAN.md GLOSSARY.md NOTES.md
+.gitignore LICENSE README.md PLAN.md GLOSSARY.md
 biome.json bun.lock package.json tsconfig.json wrangler.jsonc buildawesome.config.ts
 worker-configuration.d.ts       # from `wrangler types`; committed, because `check` runs tsc in Workers Builds
 docs/mockups/                   # the picked look and the fallback: the reference for the build
