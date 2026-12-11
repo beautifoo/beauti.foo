@@ -57,8 +57,10 @@ a:hover { text-decoration-thickness: 2px; }
 /* the side columns draw the frames' double rule; the 1rem grid gap cuts it */
 .topbar::before, .topbar::after { content: ""; height: 5px; border-block: 1px solid var(--lilac); }
 .topbar ul { display: flex; flex-wrap: wrap; gap: 1.5em; margin: 0; padding: 0; list-style: none; font: 400 1.125rem/1 var(--sc); letter-spacing: 0.03em; }
-/* no underline: it would run just under the rule and read as a third line */
+/* no underline at rest: it would run just under the rule and read as a third line */
 .topbar a { text-decoration: none; }
+/* on hover and focus, an underline 7 px clear of the rule; unlike a colour change, it still shows in forced colours */
+.topbar a:is(:hover, :focus-visible) { text-decoration-line: underline; text-decoration-thickness: 2px; text-underline-offset: 0.3em; }
 
 /* ---------- frames: a lilac double rule with a mist fill ---------- */
 .frame {

@@ -10,7 +10,7 @@ The site has a real dependency: angerona's `Cargo.toml` sets `homepage = "https:
 
 **Pages**
 - **Top bar on every page:** Projects, GitHub and Support (once Liberapay exists), centred on a lilac double rule across the page, like a god's name on a plate frame. The links are in IM Fell English SC, in the accent colour. There's no mark and no home link. Picked on 2026-12-10 from a rendered comparison.
-  - The links have no underline: it would run just under the rule and read as a third line. So the build gives them another hover cue, next to the focus outline.
+  - At rest the links have no underline: it would run just under the rule and read as a third line. On hover and focus, a 2 px underline appears 0.3em below the baseline, 7 px clear of the rule. Unlike a colour change or a sparkle, it still shows in Windows high-contrast mode. Picked on 2026-12-11 from a rendered comparison.
 - **Landing page (`/`):** a hero, a band, three picture-and-text pairs, then the seal. It doesn't list the projects, because the projects page does.
   - Hero: the wordmark, the one line, "See the projects" and a GitHub link. The dithered Saturn and his stars fill the right side.
   - Band: "Made for my own work, shared for yours." on a pastel wash, with the dithered Aurora.
