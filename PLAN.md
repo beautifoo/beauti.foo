@@ -17,6 +17,7 @@ The site has a real dependency: angerona's `Cargo.toml` sets `homepage = "https:
   - Pairs: "Open source" with Concord, a pair with Vulcan whose title and text are still to come, and "Ideas welcome" with Minerva. The pictures alternate sides, starting on the left.
   - Seal: a ring that reads "READ IT * FORK IT * CHANGE IT *", inside an orbit of thin rules, around a coin with the "bf" mark. The back of the coin is the Aurora medallion.
     - The stars are IM Fell DW Pica's italic asterisk, a six-arm star, at 1.5x and lowered to the middle of the letters (`baseline-shift`, Firefox 149+). The site's own font draws them, so every system shows the same star. ✦ is in none of the fonts. Picked on 2026-12-10 from a rendered comparison.
+    - Each phrase and each star sits on its own `textPath`, centred at a measured offset, and each phrase keeps its measured `textLength`. With the whole ring as one stretched line, Safari drew the bottom star on the "R" of READ (seen in Safari on 2026-12-11).
 - **Projects page (`/projects/`):** the wordmark and "Every project, and how to install it.", then one project per row, A to Z. Each row has the god's plate and the entry: the name (a link to the repo, except for camena), Description and Install. Plates alternate sides.
 - **`/projects/<name>`** redirects (302) to that project's row on the projects page.
 - **404 page:** the landing page's hero, with Iris in place of Saturn. It says "Page not found" and "Nothing lives at this address.", and links to the projects page and to `/` ("Go home").
