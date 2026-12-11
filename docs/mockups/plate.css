@@ -250,8 +250,9 @@ pre code span { white-space: nowrap; }
     /* plates and mission pictures drift up as they come into view; gods shimmer into marble, then settle */
     .drift { animation: drift linear both; animation-timeline: view(); animation-range: entry 0% cover 35%; }
     .art::before { animation: shimmer linear both; animation-timeline: view(); animation-range: entry 0% cover 45%; }
-    /* the band's dithered Aurora slides sideways as the band passes */
-    .band .dither { animation: slide linear both; animation-timeline: view(); animation-range: cover 0% cover 100%; }
+    /* the hero's god sinks behind the text over the first 700 px of scroll, at 70% of its speed;
+       the lag is a registered length rounded to whole px, so the dither dots stay crisp */
+    .hero .god { animation: lag linear both; animation-timeline: scroll(root); animation-range: 0px 700px; translate: 0 round(var(--lag), 1px); }
     /* the seal turns, its orbit turns the other way, and the coin shows its other face halfway */
     .orbit { animation: orbit-turn linear both; animation-timeline: view(); animation-range: cover 0% cover 100%; }
     .ring { animation: ring-turn linear both; animation-timeline: view(); animation-range: cover 0% cover 100%; }
@@ -261,7 +262,8 @@ pre code span { white-space: nowrap; }
 @keyframes rise { from { opacity: 0; translate: 0 1.25rem; } }
 @keyframes drift { from { opacity: 0.2; translate: 0 2.5rem; } }
 @keyframes shimmer { 0% { opacity: 0; } 45% { opacity: 1; } 100% { opacity: 0; } }
-@keyframes slide { from { translate: 4rem 0; } to { translate: -4rem 0; } }
+@property --lag { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@keyframes lag { to { --lag: 210px; } }
 @keyframes orbit-turn { to { rotate: -40deg; } }
 @keyframes ring-turn { to { rotate: 60deg; } }
 @keyframes coin-turn { to { transform: rotateY(360deg); } }
