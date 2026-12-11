@@ -326,7 +326,7 @@ src/styles/*.css                # light-dark() tokens, color-scheme: light dark
   - Links are underlined, with a visible focus outline.
   - No motion, or only inside `prefers-reduced-motion: no-preference`.
   - It works at 390 px wide with no sideways page scroll.
-- **Dithered woodcuts on phones:** check them at 390 px and on a real phone. The woodcut must be cropped, not scaled. Look for faint wavy stripes (moiré) on phones whose pixel ratio isn't a whole number. On a 2x and a 3x screen, in Safari, Firefox and Chrome, the dots stay square.
+- **Dithered woodcuts on phones:** check them at 390 px and on a real phone. The woodcut must be cropped, not scaled. On a phone whose pixel ratio isn't a whole number, the dots may vary between 2 and 3 device px. Check that they read as an even grain, with no stripes. On a 2x and a 3x screen, in Safari, Firefox and Chrome, the dots stay square.
 - **Install lines:** one click on a command selects exactly that command, without the `$`.
   - One axe run in both schemes.
 - **Privacy, live,** in a fresh browser profile:
@@ -342,7 +342,8 @@ src/styles/*.css                # light-dark() tokens, color-scheme: light dark
 - **`.ts` data reload in the dev server** may need a cache-busting import, or a restart.
 - **`.foo` is HTTPS-only** for every domain. Don't turn on Cloudflare's HSTS setting, which isn't needed, and launch only once the certificate is Active.
 - **Unknown `/projects/<name>` values** land at the top of the projects page.
-- **The 1 px dither may show moiré on some phones.** The page never scales the woodcut, but a pixel ratio such as 2.625 can still show faint stripes. If it does, make extra dithered copies for those ratios and pick them with `image-set()`.
+- **Fractional pixel ratios.** On a screen with a ratio such as 2.625, crisp dots come out 2 or 3 device px wide, not all the same. A Chromium render on 2026-12-10 still found them closer to the 1x look than `auto`, which blurs about 17% of the pixels into in-between tones. Pixelated only at whole ratios gained nothing either. So there are no extra copies for those ratios.
+- **The band's slide softens Aurora.** While the band slides, Aurora's dots sit between device pixels, so they blur at 1x with any `image-rendering`. Only dropping the slide fixes that.
 - **The scan is a Google Books scan.** Google's own PDFs ask readers to use the files for "personal, non-commercial purposes" and not to remove the "Digitized by Google" watermark. These are requests, not licence terms, and this Internet Archive copy doesn't carry them. Its only rights field is Public Domain Mark 1.0, which allows even commercial use. The crops leave out the watermark, so the credit names Google. The Liberapay link takes donations for the code, with no rewards. It's my own site and no woodcut is sold, so I read the use as personal and non-commercial. That's my reading, not Google's.
 - **Italian heritage law has its own test.** The woodcuts come from the Biblioteca Nazionale Centrale di Roma's copy. Italy's Cultural Heritage Code (art. 108, c. 3-bis) frees the sharing of images of cultural goods from permission and fees when it's not for profit, serves aims such as creative expression, and leaves the images unfit for reuse for profit. I haven't checked whether it applies here, or how it treats the donation link and the Public Domain Mark.
 - **angerona's entry needs a `brew install` line** once its formula ships.
