@@ -146,7 +146,6 @@ a:hover { text-decoration-thickness: 2px; }
 .pair h2 { margin: 0 0 0.5rem; font: 400 1.75rem/1.2 var(--sc); color: var(--accent); }
 .pair h2 { font-size: clamp(2rem, 4vw, 3rem); }
 .pair p { margin: 0; max-width: 30ch; font-size: 1.25rem; line-height: 1.5; }
-.todo { outline: 1px dashed var(--accent); outline-offset: 4px; }
 @media (min-width: 52rem) {
   .pair { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 3rem; }
   .pair:nth-child(even) .pic { order: 2; }

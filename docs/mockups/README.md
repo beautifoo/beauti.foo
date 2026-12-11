@@ -6,7 +6,6 @@ Throwaway mockups from the design rounds of 2026-12-08 to 2026-12-10. They are t
   - The landing page opens with Saturn and his stars on the right. Then come a pastel band with Aurora, three picture-and-text pairs, and a seal that turns as you scroll.
   - The projects page sets one project per row. Each god sits in a plate with a lilac double rule.
   - The 404 page has the landing page's layout, with Iris in place of Saturn.
-  - The second pair on the landing page (Vulcan) has placeholder text in a dashed box. Its text is still to come.
 - `art/brand/favicon.png` and `favicon-512.png`: the "bf" favicon, in paper on a Tyrian tile, with no circle. `art/brand/share-felicity.png`: the share image, with Felicity.
 - `manual-landing.html` and `manual-projects.html`: the landing and projects pages in the "Manual" look, kept as the fallback. Each page is set as a man page on fanfold listing paper. `manual.css` holds the styles for both.
 - `manual-404.html`: the 404 page in the same look. It says "No manual entry for this page" and links to the projects page and the landing page.

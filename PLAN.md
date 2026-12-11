@@ -14,7 +14,7 @@ The site has a real dependency: angerona's `Cargo.toml` sets `homepage = "https:
 - **Landing page (`/`):** a hero, a band, three picture-and-text pairs, then the seal. It doesn't list the projects, because the projects page does.
   - Hero: the wordmark, the one line, "See the projects" and a GitHub link. The dithered Saturn and his stars fill the right side.
   - Band: "Made for my own work, shared for yours." on a pastel wash, with the dithered Aurora.
-  - Pairs: "Open source" with Concord, a pair with Vulcan whose title and text are still to come, and "Ideas welcome" with Minerva. The pictures alternate sides, starting on the left.
+  - Pairs: "Open source" with Concord, "Made with care" with Vulcan, and "Ideas welcome" with Minerva. The pictures alternate sides, starting on the left.
   - Seal: a ring that reads "READ IT * FORK IT * CHANGE IT *", inside an orbit of thin rules, around a coin with the "bf" mark. The back of the coin is the Aurora medallion.
     - The stars are IM Fell DW Pica's italic asterisk, a six-arm star, at 1.5x and lowered to the middle of the letters (`baseline-shift`, Firefox 149+). The site's own font draws them, so every system shows the same star. ✦ is in none of the fonts. Picked on 2026-12-10 from a rendered comparison.
     - Each phrase and each star sits on its own `textPath`, centred at a measured offset, and each phrase keeps its measured `textLength`. With the whole ring as one stretched line, Safari drew the bottom star on the "R" of READ (seen in Safari on 2026-12-11).
@@ -57,7 +57,7 @@ The site has a real dependency: angerona's `Cargo.toml` sets `homepage = "https:
   - One line: "Small tools for coding, theming and writing."
   - Band: "Made for my own work, shared for yours."
   - "Open source": "Take it apart, learn from it, build on it."
-  - The Vulcan pair: my own title and text, still to come.
+  - "Made with care": "I build each tool for real work, and fix it when it breaks."
   - "Ideas welcome": "Spotted a bug or want something new? Tell me on GitHub."
 - **Project descriptions** on the projects page: from the published READMEs. Reference: `docs/mockups/projects.html`.
 - **Woodcut note** in the Colophon: "Each project gets a woodcut of a god from this book."
@@ -351,7 +351,6 @@ src/styles/*.css                # light-dark() tokens, color-scheme: light dark
 - **The scan is a Google Books scan.** Google's own PDFs ask readers to use the files for "personal, non-commercial purposes" and not to remove the "Digitized by Google" watermark. These are requests, not licence terms, and this Internet Archive copy doesn't carry them. Its only rights field is Public Domain Mark 1.0, which allows even commercial use. The crops leave out the watermark, so the credit names Google. The Liberapay link takes donations for the code, with no rewards. It's my own site and no woodcut is sold, so I read the use as personal and non-commercial. That's my reading, not Google's.
 - **Italian heritage law has its own test.** The woodcuts come from the Biblioteca Nazionale Centrale di Roma's copy. Italy's Cultural Heritage Code (art. 108, c. 3-bis) frees the sharing of images of cultural goods from permission and fees when it's not for profit, serves aims such as creative expression, and leaves the images unfit for reuse for profit. I haven't checked whether it applies here, or how it treats the donation link and the Public Domain Mark.
 - **angerona's entry needs a `brew install` line** once its formula ships.
-- **The Vulcan pair has no text yet.** The landing page can't launch with the placeholder. It doesn't hold back angerona: the landing page comes after that release.
 - **Cloudflare turns new features on by default** (Speed Brain and Web Analytics both are). Rerun the live privacy check after Cloudflare announces a speed or security feature, and at least once a year.
 - **Some Cloudflare defaults are unclear in its docs:** Network Error Logging on a new zone, and whether Web Analytics injects into Worker responses. The live check decides.
 - **The privacy contact hangs on one consumer Apple account.** If I drop to the free plan, Apple says iCloud+ features, Custom Email Domain among them, end with the billing period. It doesn't say whether mail to `privacy@` then bounces while the MX still points at Apple. Mail also stops arriving when iCloud storage is full. Keep iCloud+ paid with storage to spare, and update the privacy page if the mail host changes.
