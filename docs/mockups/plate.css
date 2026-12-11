@@ -99,15 +99,18 @@ a:hover { text-decoration-thickness: 2px; }
     display: block;
     position: absolute;
     inset: 0 0 0 auto;
-    width: min(52rem, 56%);
+    width: min(736px - 2rem, 56%); /* the woodcut's left edge stays outside the box, or pixelated dots come out uneven */
+    width: round(min(736px - 2rem, 56%), 1px); /* whole pixels, or one column of dots comes out uneven */
+    height: round(100%, 1px); /* whole pixels, or one row of dots comes out uneven; without round(), inset keeps the full height */
     pointer-events: none;
     background: linear-gradient(160deg, light-dark(rgb(244 182 216 / 0.85), rgb(255 113 206 / 0.4)), light-dark(rgb(201 184 242 / 0.85), rgb(200 182 255 / 0.4)) 50%, light-dark(rgb(166 225 232 / 0.85), rgb(1 205 254 / 0.4)));
-    mask: var(--god, url(art/dither/saturn-final.png)) right -2rem top -1.5rem / 46rem auto no-repeat, linear-gradient(90deg, transparent, #000 8rem);
+    mask: var(--god, url(art/dither/saturn-final.png)) right -2rem top -1.5rem / 736px auto no-repeat, linear-gradient(90deg, transparent, #000 8rem);
     mask-composite: intersect;
+    image-rendering: pixelated;
   }
 }
-/* phones crop the god instead of shrinking it, so each dither dot stays one pixel */
-@media (max-width: 42rem) { .god { width: 100%; mask-position: right -15rem top 5rem, 0 0; } }
+/* phones crop the god instead of shrinking it, so each dither dot stays one pixel; the box, not the mask, moves down, so his top edge stays outside too */
+@media (max-width: 42rem) { .god { top: 5rem; width: min(100%, 736px - 15rem); mask-position: right -15rem top 0, 0 0; } }
 .actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 1rem 1.5rem; margin: 1.5rem 0 0; }
 .cta { display: inline-block; padding: 0.55em 1.1em 0.6em; background: var(--accent); color: var(--on-accent); font: italic 400 1.375rem/1.1 var(--fell); text-decoration: none; box-shadow: 4px 4px 0 var(--pink); }
 .cta:hover { box-shadow: 4px 4px 0 var(--aqua); }

@@ -27,7 +27,7 @@ The site has a real dependency: angerona's `Cargo.toml` sets `homepage = "https:
 
 **Look**
 - **"Plate", on every page.** Pastel paper, one Tyrian accent, and gods from Cartari's book. Reference: `docs/mockups/landing.html`, `projects.html`, `404.html` and `plate.css`.
-  - Where the plan and the mockups differ, the plan wins. The mockups still carry the bugs that the plan tells the build to avoid. Saturn's dots stay soft there until his fade edge is fixed.
+  - Where the plan and the mockups differ, the plan wins. The mockups still carry the bugs that the plan tells the build to avoid.
   - A light vaporwave layer: a pink, lilac and aqua wash, gods that turn to marble, and a soft print offset on the wordmark. No sun, grid, windows or tape effects.
   - Plates: the god on a mist fill, in a frame with a lilac double rule. The god's name sits on the top rule in small caps. The Italian caption and "Cartari, 1615, p. N" go under the plate.
   - Picked on 2026-12-10 over a desktop look and a collage look, which read as retrowave and messy. "Manual" stays as the fallback (`docs/mockups/manual-*.html`). "Blueprint" (`docs/mockups/blueprint-*.html`) lost earlier, because it drops Tyrian and comes close to the common blue look of developer sites.
@@ -230,9 +230,11 @@ src/styles/*.css                # light-dark() tokens, color-scheme: light dark
 
 **Dithered woodcuts (landing page):** made at their display width, so each dot is one CSS pixel. Show them with `mask-size` in px at exactly that width.
 - `magick <leaf> -crop <whole plate> +repage -channel R -separate +channel -resize <display width>x -level 35%,82% -ordered-dither o8x8,4 -negate -alpha copy -fill black -colorize 100`
-- Saturn at 736 px, for the hero. Write `736px`, not `46rem` as the mockup does. A rem follows the reader's font size, so the dots scale. The upright Aurora at 1134x800, for the band. The pair pictures at 480 px. Felicity at 550 px, for the share image. The page crops each one to its box and never scales it, also on phones.
+- Saturn at 736 px, for the hero. Write `736px`, not `46rem`. A rem follows the reader's font size, so the dots scale. The upright Aurora at 1134x800, for the band. The pair pictures at 480 px. Felicity at 550 px, for the share image. The page crops each one to its box and never scales it, also on phones.
 - The three dithered masks (Saturn, the band's Aurora, the pair pictures) get `image-rendering: pixelated`. Without it, a 2x or 3x screen blends neighbouring dots when it scales the mask up. Picked on 2026-12-10 from a rendered comparison in Chromium.
-  - Saturn's dots come out uneven with `pixelated` while his left fade layer is on and his left edge sits inside the box. Move his edge outside the box, or fade him with one mask layer.
+  - With `pixelated`, a woodcut edge inside the box, or a box on fractional pixels, makes the dots uneven. So Saturn's box keeps every edge of his woodcut outside it, and sits on whole pixels: `width: round(min(736px - 2rem, 56%), 1px)` and `height: round(100%, 1px)`, each after a plain fallback. On phones the box, not the mask, moves down 5rem, so his top edge stays outside too. Write the caps in px: with rem, a larger default font puts the edge back inside. A Chromium render on 2026-12-11 gave 100% even dots at every width from 390 to 1920, at 2x and 3x.
+  - At 1440 px and wider, the fade now covers the first 128 px of his woodcut. That hides the hard crop line that showed at 1920 px, and softens the left arc of his snake ring. Picked on 2026-12-11 from a rendered comparison.
+  - Iris on the 404 page keeps `image-rendering: auto`. She is shown at about 0.8x, and crisp scaling turns her edges into stair steps.
 - Chosen by measuring each variant, lightly blurred, against the smooth woodcut: four tones and no extra softening came closest.
 
 **Tokens** (from `docs/mockups/plate.css`). Checked on 2026-12-10 with the WCAG 2 formula: every text pair passes 4.5:1 in both schemes. The lowest token pair is soft on mist, 6.7:1 in light. Text on the wash, on the god behind the hero and on the install box passes too. Text over the hero god's print goes lowest: 5.0:1 for the wordmark in dark at 390 px. The print's dark tints can go up to 43% before a pair drops under 4.5:1. The APCA audit from the Manual round is not redone yet.
