@@ -329,7 +329,8 @@ src/styles/*.css                # light-dark() tokens, color-scheme: light dark
   - Links are underlined, with a visible focus outline.
   - No motion, or only inside `prefers-reduced-motion: no-preference`.
   - It works at 390 px wide with no sideways page scroll.
-- **Dithered woodcuts on phones:** check them at 390 px and on a real phone. The woodcut must be cropped, not scaled. On a phone whose pixel ratio isn't a whole number, the dots may vary between 2 and 3 device px. Check that they read as an even grain, with no stripes. On a 2x and a 3x screen, in Safari, Firefox and Chrome, the dots stay square.
+- **Dithered woodcuts on phones:** check them at 390 px and on a real phone. The woodcut must be cropped, not scaled. On a phone whose pixel ratio isn't a whole number, the dots may vary between 2 and 3 device px. Check that they read as an even grain, with no stripes. On a 2x and a 3x screen, in Safari, Firefox and Chrome, the dots stay square. On 2026-12-11 the mockups gave 100% even dots at 2x in headless Chromium 145, WebKit 26.0 and Firefox 146. Real phones are still to check.
+- **Headless WebKit draws both faces of the seal's coin.** Real Safari hides the back face, so judge the coin in Safari itself, not in a headless render.
 - **Install lines:** one click on a command selects exactly that command, without the `$`.
   - One axe run in both schemes.
 - **Privacy, live,** in a fresh browser profile:
