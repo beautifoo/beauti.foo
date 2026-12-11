@@ -85,9 +85,9 @@ The site has a real dependency: angerona's `Cargo.toml` sets `homepage = "https:
   2. Who runs the site: my name, Switzerland, and `privacy@beauti.foo`.
   3. What is processed: IP address, date and time, the requested URL, method and status, the user agent and other request headers, and the referrer. No forms, accounts, analytics or tracking. If someone writes to `privacy@beauti.foo`: their address, the message and its headers.
   4. Why: to deliver the pages and to keep the site secure and available (Cloudflare's DDoS protection and security checks). Also to find and fix errors (Worker logs) and to answer mail to `privacy@`. If the GDPR applies, the legal basis is legitimate interest (GDPR Art. 6(1)(f)).
-  5. Recipients: Cloudflare, Inc. (USA). It is my processor for hosting, delivery and security, and also a controller for its own security and network data, so link its privacy policy. Mail to `privacy@beauti.foo` is hosted by iCloud Mail. For Swiss and EU users, Apple Distribution International Ltd. (Cork, Ireland) is the controller under Apple's own privacy policy, so name it as an independent recipient, not as my processor, and link that policy. iCloud Mail is encrypted in transit and on Apple's servers, but not end to end.
-  6. Transfers: the USA, the EEA and other countries in Cloudflare's network. Safeguards: the EU-US Data Privacy Framework (Decision (EU) 2023/1795), the Swiss-US Data Privacy Framework (Data Protection Ordinance, Annex 1), and the standard contractual clauses in Cloudflare's DPA as a fallback. Apple generally stores data with Apple Inc. in the USA and may use other data centers; Apple's policy covers those transfers with standard contractual clauses.
-  7. Retention, with real periods. Worker logs: up to 7 days. The dashboard's sampled request records and security events: 31 days. Mail: I delete it once I handle the request, at the latest 90 days after it arrives. Cloudflare's and Apple's own data: as their policies say.
+  5. Recipients: Cloudflare, Inc. (USA). It is my processor for hosting, delivery and security, and also a controller for its own security and network data, so link its privacy policy. Mail to `privacy@beauti.foo` is hosted by iCloud Mail. Apple's privacy policy says Apple Distribution International Ltd. (Cork, Ireland) controls personal data relating to people in the EEA, the UK and Switzerland. So name it as an independent recipient, not as my processor, and link that policy. iCloud Mail is encrypted in transit and on Apple's servers, but not end to end, even with Advanced Data Protection. Mail from the sender's provider reaches Apple encrypted only if that provider uses TLS.
+  6. Transfers: the USA, the EEA and other countries in Cloudflare's network. Safeguards: the EU-US Data Privacy Framework (Decision (EU) 2023/1795), the Swiss-US Data Privacy Framework (Data Protection Ordinance, Annex 1), and the standard contractual clauses in Cloudflare's DPA as a fallback. Apple says it generally stores personal data with Apple Inc. in the USA, and that Apple companies and service providers around the world may receive or access it. Its policy says standard contractual clauses govern transfers from the EEA, the UK and Switzerland.
+  7. Retention, with real periods. Worker logs: up to 7 days. The dashboard's sampled request records and security events: 31 days. Mail: I delete it and my replies once I handle the request, at the latest 90 days after it arrives. Then I empty the Trash, because iCloud keeps deleted mail there for 30 days. Cloudflare's and Apple's own data: as their policies say.
   8. Rights: access, correction, erasure and restriction, and how to use them. The right to object in its own sentence. No portability: under both laws it covers only data processed with consent or for a contract, and nothing here is.
   9. Complaints: the FDPIC for Switzerland, and the visitor's own data protection authority for the EU (link the EDPB members list).
   10. Cookies: none of the site's own. Name the cookies Cloudflare may set during a security check, and what each is for. `cf_clearance` proves that the browser passed the check. The `cf_chl_rc_*` cookies help Cloudflare find problems with the check. A check can also run for an unusual browser. Say that visitors may refuse the cookies by blocking them. Also say that a visitor who blocks them can't pass the check. The Telecommunications Act Art. 45c asks for the purpose and for the right to refuse.
@@ -110,7 +110,7 @@ The site has a real dependency: angerona's `Cargo.toml` sets `homepage = "https:
 - **Entries don't over-claim.** No versions, no badges. A project with no install line shows "Not released yet" (angerona, camena, quell). camena's repo is private, so its name has no link. homebrew-tap gets no entry.
 - **Gods in reserve** for new projects, from my favourites in the book: Aesculapius (p. 74), Salus (p. 81), Serapis (p. 70), Diana Cinthia (p. 100), Jupiter (p. 137), Juno Lucina (p. 161), the three Fates (p. 270), Peace (p. 286), Mars (p. 351), Discord (p. 357), Victory (p. 360), Typhon (p. 387), Fortune (p. 405), happy and sad Fortune (p. 407), Scythian Fortune (p. 425), two Victories (p. XX), Victory crowning (p. XXII), a haloed monk (p. XL) and a bodhisattva (p. LXII). Also the plates on pp. 55, 170, 203, 212, 264, 278, 369 and 481. Janus is kept for LRNZ09/janus.
 - **No analytics, no tests.** The data is checked at build, and tsc checks the code.
-- **Privacy mail is deleted after 90 days at the latest,** by hand in iCloud Mail. That leaves time to answer a request (one month under the GDPR, 30 days under the FADP) and to keep a record of it.
+- **I delete privacy mail after 90 days at the latest,** by hand in iCloud Mail, and then empty the Trash, because iCloud keeps deleted mail there for 30 days. That leaves time to answer a request (one month under the GDPR, 30 days under the FADP) and to keep a record of it.
 
 ## Cost
 
@@ -273,11 +273,11 @@ src/styles/*.css                # light-dark() tokens, color-scheme: light dark
   - Add the personal verification TXT that the setup flow shows.
   - Edit the one SPF record to `v=spf1 include:icloud.com -all`. Apple says to copy its value, which ends in `~all`, exactly. If Verify refuses `-all`, use Apple's value. DMARC still rejects forged mail either way.
   - Add the DKIM CNAME `sig1._domainkey` → `sig1.dkim.beauti.foo.at.icloudmailadmin.com.`, set to DNS only (grey cloud). That name has its own record, so the empty wildcard DKIM key still covers every other selector.
-  - DMARC `p=reject` stays only once a test reply to an outside mailbox shows `dkim=pass` and `dmarc=pass`. Apple doesn't document that its signing aligns with my domain. If it doesn't, relax DMARC to `p=none` until it does.
-  - Then click Verify, create `privacy@beauti.foo`, and pick it as the "Send From" address for replies. Catch-all stays off, so mail to any other address bounces.
-  - Mail arrives with push in Mail on my iPhone (Fetch New Data > Push), and I reply as `privacy@beauti.foo`. iCloud allows 1,000 messages a day, and the mail counts against my iCloud storage.
-  - Custom Email Domain isn't offered in every country, and Apple doesn't list Switzerland. The setup screen shows whether it is.
-  - If I ever leave iCloud: put the null MX, SPF `v=spf1 -all` and the empty DKIM key back, so the domain stops pointing at Apple's mail servers.
+  - DMARC `p=reject` stays only once a test reply to an outside mailbox shows `dkim=pass` with `header.d=beauti.foo`, and `dmarc=pass`. A `dmarc=pass` alone can come from SPF, and a `dkim=pass` can be for another domain. Apple doesn't document which domain it signs with. If it doesn't sign with mine, relax DMARC to `p=none` until it does.
+  - Then click Verify, finish setup, and create `privacy@beauti.foo`. In Mail settings on iCloud.com, select it under Send From, so I can reply from it. Catch-all stays off, so mail to any other address bounces.
+  - Mail arrives with push in Mail on my iPhone (Fetch New Data > Push; Apple allows Push for one account at a time), and I reply as `privacy@beauti.foo`. iCloud Mail sends at most 1,000 messages a day. The mail counts against my iCloud storage, and when that is full, new mail to the address doesn't arrive.
+  - Custom Email Domain isn't offered in every country. Apple's feature availability page lists Switzerland (checked 2026-12-10): https://www.apple.com/ios/feature-availability/#icloud-custom-email-domain.
+  - If I ever leave iCloud: pick "Stop using this domain" on icloud.com/icloudplus. Then delete the two MX records, the verification TXT and the `sig1._domainkey` CNAME, and put the null MX and SPF `v=spf1 -all` back. The empty wildcard DKIM key then covers `sig1` again.
 
 ## Steps
 
@@ -333,7 +333,7 @@ src/styles/*.css                # light-dark() tokens, color-scheme: light dark
   - Load each page and scroll to the end: the network panel shows no domain but beauti.foo, and the cookie store stays empty.
   - `curl -sI` on each page shows no `nel`, `report-to`, `speculation-rules` or `content-security-policy-report-only` header.
   - The served HTML has no injected `<script>`: grep it for `cdn-cgi` and `cloudflareinsights`. Web Analytics skips visitors from the EEA, the UK and Switzerland, so also run this check from a network outside them.
-  - A test mail from an outside mailbox to `privacy@beauti.foo` arrives with push on my iPhone, and mail to any other address on the domain bounces. My reply, sent as `privacy@beauti.foo`, shows `dkim=pass` and `dmarc=pass` in the outside mailbox.
+  - A test mail from an outside mailbox to `privacy@beauti.foo` arrives with push on my iPhone, and mail to any other address on the domain bounces. My reply, sent as `privacy@beauti.foo`, shows `dkim=pass` with `header.d=beauti.foo`, and `dmarc=pass`, in the outside mailbox.
 
 ## Risks
 
@@ -348,9 +348,9 @@ src/styles/*.css                # light-dark() tokens, color-scheme: light dark
 - **The Vulcan pair has no text yet.** The landing page can't launch with the placeholder. It doesn't hold back angerona: the landing page comes after that release.
 - **Cloudflare turns new features on by default** (Speed Brain and Web Analytics both are). Rerun the live privacy check after Cloudflare announces a speed or security feature, and at least once a year.
 - **Some Cloudflare defaults are unclear in its docs:** Network Error Logging on a new zone, and whether Web Analytics injects into Worker responses. The live check decides.
-- **The privacy contact hangs on one consumer Apple account.** If iCloud+ lapses or the account ends, mail to `privacy@` likely bounces while the MX still points at Apple. Apple doesn't say what happens. Keep iCloud+ paid, and update the privacy page if the mail host changes.
-- **iCloud's terms say the service is "for personal use on an individual basis".** A contact for my own non-commercial site fits that, but it's my reading, not Apple's.
-- **Apple doesn't confirm** that Custom Email Domain is offered in Switzerland, that Verify accepts SPF `-all`, or that its DKIM aligns with my domain for DMARC. The setup and the live check decide.
+- **The privacy contact hangs on one consumer Apple account.** If I drop to the free plan, Apple says iCloud+ features, Custom Email Domain among them, end with the billing period. It doesn't say whether mail to `privacy@` then bounces while the MX still points at Apple. Mail also stops arriving when iCloud storage is full. Keep iCloud+ paid with storage to spare, and update the privacy page if the mail host changes.
+- **iCloud's terms say the service is "designed and intended for personal use on an individual basis",** in the sentence that bans sharing the account. The Swiss German terms say "nur für den privaten Gebrauch" (only for private use). A contact for my own non-commercial site fits that, but it's my reading, not Apple's.
+- **Apple doesn't confirm** that Verify accepts SPF `-all`, or which domain its DKIM signs with. The setup and the live check decide.
 
 ## Not in v1
 
