@@ -52,6 +52,9 @@ export const Footer = () => (
 			<div>
 				<p>Copyright (c) 2026 Lorenzo Pieri.</p>
 				<p>Legal notice: Lorenzo Pieri, github.com/beautifoo.</p>
+				<p>
+					<a href='/privacy/'>Privacy</a>
+				</p>
 				{/* the Colophon: the woodcut credit and the woodcut note */}
 				<p>
 					Woodcuts from Vincenzo Cartari,{' '}

@@ -94,13 +94,15 @@ a:hover { text-decoration-thickness: 2px; }
   .entry { justify-self: start; }
 }
 .entry h2 { margin: 0 0 0.75rem; font: 700 var(--text-section)/1.2 var(--mono); overflow-wrap: anywhere; color: var(--accent); }
-.entry h3 { margin: 1rem 0 0.3rem; font: 400 var(--text-body)/1.4 var(--sc); letter-spacing: 0.02em; color: var(--accent); }
+.entry h3, .prose h2 { margin: 1rem 0 0.3rem; font: 400 var(--text-body)/1.4 var(--sc); letter-spacing: 0.02em; color: var(--accent); }
 .entry p { margin: 0 0 0.75rem; }
 .entry .label { margin-bottom: 0.3rem; font-style: italic; }
 .status { color: var(--accent); font-style: italic; }
 
 /* install lines: one <code> per command, with a hanging indent; one click selects exactly one command */
-pre { margin: 0 0 0.75rem; padding: 0.7rem 0.9rem; border-left: 3px solid var(--pink); background: var(--mist); font: 400 var(--text-caption)/1.5 var(--mono); white-space: pre-wrap; overflow-x: auto; }
+pre { margin: 0 0 0.75rem; font: 400 var(--text-caption)/1.5 var(--mono); white-space: pre-wrap; overflow-x: auto; }
+/* the mist box with a pink rule, for install lines and the privacy summary */
+pre, .prose .summary { padding: 0.7rem 0.9rem; border-left: 3px solid var(--pink); background: var(--mist); }
 code { font-family: var(--mono); }
 pre code { display: block; padding-left: 2ch; text-indent: -2ch; -webkit-user-select: all; user-select: all; }
 pre code::before { content: "$ " / ""; color: var(--accent); } /* never copied or read out */
@@ -108,6 +110,41 @@ pre.url code { padding-left: 0; text-indent: 0; }
 pre.url code::before { content: none; }
 /* browsers also break after "-", so each word keeps together; lines wrap at spaces and at each <wbr> */
 pre code span { white-space: nowrap; }
+
+/* ---------- privacy page: plain text in one column, as wide as a project entry (about 57 characters) ---------- */
+.prose { max-width: 34em; margin: var(--space-section) auto 0; }
+.prose h2 { margin-top: 2rem; }
+.prose p, .prose ul { margin: 0 0 0.75rem; }
+.prose ul { padding-left: 2ch; }
+
+/* ---------- hero (404 page): a god printed in pastel on the right, behind the text ---------- */
+.hero { position: relative; display: grid; align-items: center; min-height: min(44rem, 86svh); overflow: clip; background: linear-gradient(var(--paper), var(--mist)); }
+.hero-text { position: relative; width: 100%; padding-block: 3rem 4rem; }
+.hero .wordmark { font-size: var(--text-hero); }
+.hero .lost { margin: 0 0 1rem; font: 400 var(--text-lead)/1.2 var(--sc); color: var(--accent); }
+.hero .lead { max-width: 17em; margin: 1.5rem 0 0; font-size: var(--text-lead); line-height: 1.45; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin: 2rem 0 0; }
+.cta { padding: 0.55em 1.1em 0.6em; background: var(--accent); color: var(--on-accent); font: italic 400 var(--text-lead)/1.1 var(--fell); text-decoration: none; box-shadow: 4px 4px 0 var(--pink); }
+.cta:hover { box-shadow: 4px 4px 0 var(--aqua); }
+/* forced colours remove the background, so a border shows the button */
+@media (forced-colors: active) { .cta { border: 1px solid; } }
+/* the page sets the god in --god; the woodcut's left edge fades into the paper */
+.god { display: none; }
+@supports (mask-image: none) {
+  .god {
+    display: block;
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: min(736px - 2rem, 56%);
+    height: 100%;
+    pointer-events: none;
+    background: var(--print);
+    mask: var(--god) right -2rem top -1.5rem / 736px auto no-repeat, linear-gradient(90deg, transparent, #000 8rem);
+    mask-composite: intersect;
+  }
+}
+/* phones crop the god and keep its size. The box moves down, not the mask, so no woodcut edge falls inside the box: a dithered god needs that for even dots */
+@media (max-width: 42rem) { .god { top: 5rem; width: min(100%, 736px - 15rem); mask-position: right -15rem top 0, 0 0; } }
 
 /* ---------- footer ---------- */
 footer { margin-top: var(--space-page); padding-block: 2.5rem 3rem; border-top: 1px solid var(--rule); font-size: var(--text-caption); }
@@ -131,7 +168,13 @@ footer { margin-top: var(--space-page); padding-block: 2.5rem 3rem; border-top: 
   .frame::after { transition: opacity 0.25s ease, scale 0.35s ease; }
   .art::after { transition: opacity 0.35s ease; }
 
+  /* one load moment, under a second */
+  .rise { animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) 0.1s backwards; }
+
   @supports (animation-timeline: view()) {
+    /* the hero's god sinks behind the text over the first 700 px of scroll, at 70% of its speed;
+       the lag is a registered length rounded to whole px, so a dithered god keeps crisp dots */
+    .god { animation: lag linear both; animation-timeline: scroll(root); animation-range: 0px 700px; translate: 0 round(var(--lag), 1px); }
     /* plates drift up as they come into view; text never fades */
     .drift { animation: drift linear both; animation-timeline: view(); animation-range: entry 0% cover 35%; }
     /* gods shimmer into marble as they come into view, then settle */
@@ -140,3 +183,6 @@ footer { margin-top: var(--space-page); padding-block: 2.5rem 3rem; border-top: 
 }
 @keyframes drift { from { transform: translateY(2.5rem); } }
 @keyframes shimmer { 45% { opacity: 1; } }
+@keyframes rise { from { opacity: 0; translate: 0 1.25rem; } }
+@property --lag { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@keyframes lag { to { --lag: 210px; } }
