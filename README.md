@@ -6,6 +6,14 @@ how to install each one.
 
 The site is not live yet. [PLAN.md](PLAN.md) has the plan.
 
+## Woodcuts
+
+Woodcuts from Vincenzo Cartari, *Le vere e nove imagini de gli dei delli
+antichi*, Padua: P. P. Tozzi, 1615. Biblioteca Nazionale Centrale di Roma copy,
+digitized by Google, via Internet Archive
+([bub_gb_Hoi_2urekcAC](https://archive.org/details/bub_gb_Hoi_2urekcAC)),
+Public Domain Mark 1.0.
+
 ## License
 
 [MIT](LICENSE)

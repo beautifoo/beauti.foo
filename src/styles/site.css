@@ -67,6 +67,15 @@ a:hover { text-decoration-thickness: 2px; }
 :is(.project:hover, .project:focus-within, .project:target) .frame { translate: 0 -6px; box-shadow: inset 0 0 0 3px var(--paper), inset 0 0 0 4px var(--lilac), 0 10px 0 -4px var(--rule); }
 :is(.project:hover, .project:focus-within, .project:target) .frame::after { opacity: 1; scale: 1; }
 
+/* ---------- woodcuts: a 1-bit mask in the accent colour, so dark mode works by itself ---------- */
+.art { display: none; }
+@supports (mask-image: none) {
+  .art { position: relative; display: block; width: 100%; background: var(--accent); mask: var(--art) center / contain no-repeat; }
+  /* two marble layers inside the mask: ::before for scrolling, ::after for hover and focus, so the two never fight */
+  .art::before, .art::after { content: ""; position: absolute; inset: 0; background: var(--marble); opacity: 0; }
+}
+:is(.project:hover, .project:focus-within, .project:target) .art::after { opacity: 1; }
+
 /* ---------- projects page: one project per row, A to Z ---------- */
 .page-title { margin: clamp(1.5rem, 5vw, 3rem) 0 0; text-align: center; }
 .page-title .wordmark { margin-top: 0.75rem; font-size: var(--text-display); }
@@ -120,10 +129,14 @@ footer { margin-top: var(--space-page); padding-block: 2.5rem 3rem; border-top: 
   /* hover and focus ease in here; with reduced motion they switch at once */
   .frame { transition: translate 0.25s ease, box-shadow 0.25s ease; }
   .frame::after { transition: opacity 0.25s ease, scale 0.35s ease; }
+  .art::after { transition: opacity 0.35s ease; }
 
   @supports (animation-timeline: view()) {
     /* plates drift up as they come into view; text never fades */
     .drift { animation: drift linear both; animation-timeline: view(); animation-range: entry 0% cover 35%; }
+    /* gods shimmer into marble as they come into view, then settle */
+    .art::before { animation: shimmer linear both; animation-timeline: view(); animation-range: entry 0% cover 45%; }
   }
 }
 @keyframes drift { from { transform: translateY(2.5rem); } }
+@keyframes shimmer { 45% { opacity: 1; } }

@@ -52,6 +52,15 @@ export const Footer = () => (
 			<div>
 				<p>Copyright (c) 2026 Lorenzo Pieri.</p>
 				<p>Legal notice: Lorenzo Pieri, github.com/beautifoo.</p>
+				{/* the Colophon: the woodcut credit and the woodcut note */}
+				<p>
+					Woodcuts from Vincenzo Cartari,{' '}
+					<i lang='it'>Le vere e nove imagini de gli dei delli antichi</i>,
+					Padua: P. P. Tozzi, 1615. Biblioteca Nazionale Centrale di Roma copy,
+					digitized by Google, via Internet Archive (bub_gb_Hoi_2urekcAC),
+					Public Domain Mark 1.0. Each project gets a woodcut of a god from this
+					book.
+				</p>
 			</div>
 		</div>
 	</footer>
