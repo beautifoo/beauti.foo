@@ -1,0 +1,46 @@
+/* Fonts: Fontsource 5.3.1, latin subset, SIL OFL 1.1. They load from this domain only. */
+@font-face { font-family: "Courier Prime"; font-style: normal; font-weight: 400; font-display: swap; src: url(/fonts/courier-prime-latin-400-normal.woff2) format("woff2"); }
+@font-face { font-family: "Courier Prime"; font-style: italic; font-weight: 400; font-display: swap; src: url(/fonts/courier-prime-latin-400-italic.woff2) format("woff2"); }
+@font-face { font-family: "Courier Prime"; font-style: normal; font-weight: 700; font-display: swap; src: url(/fonts/courier-prime-latin-700-normal.woff2) format("woff2"); }
+@font-face { font-family: "IM Fell DW Pica"; font-style: italic; font-weight: 400; font-display: swap; src: url(/fonts/im-fell-dw-pica-latin-400-italic.woff2) format("woff2"); }
+@font-face { font-family: "IM Fell English SC"; font-style: normal; font-weight: 400; font-display: swap; src: url(/fonts/im-fell-english-sc-latin-400-normal.woff2) format("woff2"); }
+
+:root {
+  color-scheme: light dark;
+
+  /* colour: light, then dark ("night neon") */
+  --paper: light-dark(#fbf5f9, #090817);
+  --mist: light-dark(#f3eefc, #10091f);
+  --ink: light-dark(#241a33, #f0eaf8);
+  --soft: light-dark(#5b4e6e, #c3b8d6);
+  --rule: light-dark(#e6cfe1, #3e3156);
+  --accent: light-dark(#6f2563, #fabfec); /* Tyrian */
+  --on-accent: light-dark(#ffffff, #241a33);
+  --lilac: light-dark(#c9b8f2, #b19de4);
+  --pink: light-dark(#f4b6d8, #ff71ce);
+  --aqua: light-dark(#a6e1e8, #01cdfe);
+  --wash: linear-gradient(120deg, light-dark(#fbe3ef, #2a0f35), light-dark(#ece4fb, #1a1240) 50%, light-dark(#dff3f5, #0c2a38));
+  --marble: linear-gradient(160deg, light-dark(#a0468f, #ff71ce), light-dark(#7a68c8, #c8b6ff) 50%, light-dark(#3f9aa6, #01cdfe));
+  /* the hero god, in place of the accent; neon never colours text */
+  --print: linear-gradient(160deg, light-dark(rgb(244 182 216 / 0.85), rgb(255 113 206 / 0.4)), light-dark(rgb(201 184 242 / 0.85), rgb(200 182 255 / 0.4)) 50%, light-dark(rgb(166 225 232 / 0.85), rgb(1 205 254 / 0.4)));
+
+  /* type faces */
+  --fell: "IM Fell DW Pica", Georgia, serif; /* closest to the 1615 book's italic */
+  --sc: "IM Fell English SC", Georgia, serif;
+  --mono: "Courier Prime", "Courier New", monospace;
+
+  /* type scale */
+  --text-caption: 0.9375rem;
+  --text-body: 1.0625rem;
+  --text-lead: clamp(1.25rem, 2.2vw, 1.5rem);
+  --text-section: clamp(1.375rem, 2.6vw, 1.75rem);
+  --text-display: clamp(3.5rem, 12vw, 6rem);
+  --text-hero: clamp(4rem, 13vw, 9.5rem);
+
+  /* spacing scale */
+  --space-tight: 0.5rem;
+  --space-block: 1.5rem;
+  --space-section: clamp(3rem, 7vw, 5rem);
+  --space-page: clamp(4rem, 9vw, 6rem);
+  --pad: clamp(16px, 4vw, 48px); /* the page's side gutter */
+}
