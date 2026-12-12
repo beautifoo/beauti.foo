@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import links from '../_data/links'
+import { Footer } from './Footer'
 
 interface LayoutProps {
 	readonly title: string
@@ -36,7 +37,7 @@ const Layout = ({ title, children }: LayoutProps) => (
 			<link rel='stylesheet' href='/styles/site.css' />
 		</head>
 		<body>
-			<header className='wrap topbar'>
+			<nav className='wrap topbar' aria-label='Site'>
 				<ul>
 					<li>
 						<a href='/projects/'>Projects</a>
@@ -50,8 +51,9 @@ const Layout = ({ title, children }: LayoutProps) => (
 						</li>
 					)}
 				</ul>
-			</header>
+			</nav>
 			{children}
+			<Footer />
 		</body>
 	</html>
 )
