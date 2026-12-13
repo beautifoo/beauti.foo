@@ -9,5 +9,27 @@
 			"**/*.jsonc",
 			"!worker-configuration.d.ts"
 		]
-	}
+	},
+	"overrides": [
+		{
+			"includes": ["src/worker.ts"],
+			"linter": {
+				"rules": {
+					"style": {
+						"noRestrictedGlobals": {
+							"level": "error",
+							"options": {
+								"deniedGlobals": {
+									"Bun": "The Worker runs in Cloudflare's runtime, not Bun.",
+									"process": "The Worker runs in Cloudflare's runtime, not Node.",
+									"Buffer": "The Worker runs in Cloudflare's runtime, not Node."
+								}
+							}
+						}
+					},
+					"correctness": { "noNodejsModules": "error" }
+				}
+			}
+		}
+	]
 }
