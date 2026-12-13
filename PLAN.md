@@ -230,7 +230,7 @@ src/styles/*.css                # light-dark() tokens, color-scheme: light dark
   - The temple comes from the book's second part, on the gods of the Indies. Its god of letters is the lizard on the ceiling; the seated figure is a worshipper. The Internet Archive page map has errors, so read the printed page number on the leaf.
   - The angerona and skills crops above replace their old crops with white-out boxes: they were found on 2026-12-13 by matching the committed plates against the leaf, 0 pixels apart.
   - Vulcan's leaf on the image server changed on 2026-12-10: today's download is darker than the one the mockup used. Keep the committed PNG.
-  - The seal's medallion is the Pegasus roundel cut from the Aurora plate (320x265+0+1090 of the plate, squeezed to a circle), dithered at 145 px, the coin's largest size, then turned 90° like Aurora.
+  - The seal's medallion is the Pegasus roundel from the Aurora plate: leaf 0132, crop 256x212+424+1512, just inside the roundel's ring. It is squeezed to a 145 px square (the coin's largest size), dithered, cut to a circle without antialiasing, then turned 90° like Aurora. The mockup's 1-bit medallion has the same framing, but its exact recipe is lost.
   - The share image's Felicity has a traced roundel white-out, so its committed PNG is the only copy.
   - The book prints Aurora on her side. Turn her 90° clockwise to stand her up, in the plate, the band and the seal's medallion.
 - **CSS:** the art is a mask, so it takes the accent colour and dark mode works by itself.
