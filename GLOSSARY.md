@@ -36,7 +36,7 @@ A figure from Cartari's book that decorates a project, a page or the share image
 _Avoid_: mascot, patron, codename
 
 **Woodcut**:
-A picture the site takes from Vincenzo Cartari's 1615 book: a plate, a hero's background, the band's picture, a pair's picture or the seal's medallion. Most show a god; the landing page's shows a temple.
+A picture the site takes from Vincenzo Cartari's 1615 book: a plate, a hero's background, the band's picture, a pair's picture, the seal's medallion or the share image's god. Most show a god; the landing page's hero shows a temple.
 _Avoid_: image, art, illustration
 
 **Plate**:

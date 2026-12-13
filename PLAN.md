@@ -36,11 +36,11 @@ The site has a real dependency: angerona's `Cargo.toml` sets `homepage = "https:
 - **Type:** Courier Prime for the text, with bold for project names. IM Fell English SC for the top bar, section names, god names, the band line and the seal. IM Fell DW Pica italic for "beauti", the "b" of the mark, "See the projects", the Italian captions and the seal's stars. Of the Google Fonts faces, DW Pica italic comes closest to the book's own italic. No other faces.
 - **Accent: Tyrian purple, for the whole site.** Light `#6f2563`. Dark `#fabfec`. Full family under Build.
   - Picked over ultramarine (lapis) with a scorecard: both read equally well and keep their hue in dark mode, Tyrian is slightly better for colour-blind readers, and it sits more than twice as far (CIEDE2000 19 against 8) from the stock indigo and purple that many developer sites use.
-- **Dark scheme: night neon.** A deeper blue-black ground (`#090817`), with neon pink and cyan print offsets and neon tints on the hero god. Neon never colours text. The light scheme stays pastel. Picked on 2026-12-10 from a rendered comparison, over the plum dark scheme in the mockups.
+- **Dark scheme: night neon.** A deeper blue-black ground (`#090817`), with neon pink and cyan print offsets and neon tints on the hero woodcut. Neon never colours text. The light scheme stays pastel. Picked on 2026-12-10 from a rendered comparison, over the plum dark scheme in the mockups.
 - **Woodcuts:** every woodcut is dithered: a 1 px Bayer pattern, the variant closest to the original engraving. Each file is made at the width it shows at, so each dot is one CSS pixel.
   - The heroes, the band and the pairs crop their woodcut and never scale it, also on phones.
-  - Plates and the seal's medallion fit frames that change with the window, so they scale below the width they are made for. The plates are made for their box in a 1280 px window. The four wide plates are exact there only, and about 0.99x in wider windows. Scaled dots turn slightly irregular, which doesn't show at a normal distance.
-  - Picked on 2026-12-13 from a rendered comparison of every woodcut in both kinds, at 390 to 1440 px. Until then the plates and Iris were 1-bit.
+  - Plates and the seal's medallion fit frames that change with the window, so they scale below the width they are made for. The four wide plates are exact from about 1196 to 1300 px windows, about 0.99x in wider ones, and scaled below. The three upright plates are exact from about 1013 px up. Scaled dots turn slightly irregular, which doesn't show at a normal distance.
+  - Picked on 2026-12-13 from a rendered comparison of every woodcut in both kinds, at 390 to 1440 px. Until then the plates, Iris and the seal's medallion were 1-bit.
 - **Install lines** start with a `$` prompt. It comes from `::before` with empty alt text, so it is never copied or read out. Each command has `user-select: all`, so one click selects exactly one command.
 - **Hover on a project, or arriving at it (`:target`):** the plate lifts, the god turns to marble, and a sparkle shows on the frame's corner. Keyboard focus inside a row (`:focus-within`) does the same. The mockup's selectors match only `:hover` and `:target`.
 - **Motion:** CSS only, and only inside `prefers-reduced-motion: no-preference`. Nothing loops. WCAG 2.2.2 asks for a pause button only for motion that starts by itself and runs over 5 seconds. The load motion ends in under 1 s, and scroll motion stops when scrolling stops, so the page needs no pause button. WCAG doesn't say how to time motion tied to scrolling, so that part is my reading.
@@ -112,7 +112,7 @@ The site has a real dependency: angerona's `Cargo.toml` sets `homepage = "https:
 
 ## Defaults (open to change)
 
-- **Project ids** are the repo names: `angerona`, `camena`, `jsonresume-theme-quill`, `marp-theme-aurora`, `pomodoro`, `quell`, `skills`. One value gives the anchor, the redirect and the art file.
+- **Project ids** are the repo names: `angerona`, `camena`, `jsonresume-theme-quill`, `marp-theme-aurora`, `pomodoro`, `quell`, `skills`. One value gives the anchor, the redirect and the woodcut.
 - **Entries don't over-claim.** No versions, no badges. A project with no install line shows "Not released yet" (angerona, camena, quell). camena's repo is private, so its name has no link. homebrew-tap gets no entry.
 - **Gods in reserve** for new projects, from my favourites in the book: Aesculapius (p. 74), Salus (p. 81), Serapis (p. 70), Diana Cinthia (p. 100), Jupiter (p. 137), Juno Lucina (p. 161), the three Fates (p. 270), Peace (p. 286), Mars (p. 351), Discord (p. 357), Victory (p. 360), Typhon (p. 387), Fortune (p. 405), happy and sad Fortune (p. 407), Scythian Fortune (p. 425), two Victories (p. XX), Victory crowning (p. XXII), a haloed monk (p. XL) and a bodhisattva (p. LXII). Also the plates on pp. 55, 170, 203, 212, 264, 278, 369 and 481, and Iris (p. 165), who left the 404 page on 2026-12-13. Janus is kept for LRNZ09/janus.
 - **No analytics, no tests.** The data and every woodcut file are checked at build, and tsc checks the code.
@@ -206,7 +206,7 @@ src/styles/*.css                # light-dark() tokens, color-scheme: light dark
   - A project's plate gets the project id as its name. The other woodcuts are named after what they show: `saturn`, `temple-of-letters`, `aurora-band`, `concord`, `vulcan`, `minerva` and `medallion-aurora`.
   - No script rebuilds the PNGs. Vulcan's leaf changed, and Felicity's roundel white-out is traced by hand.
   - Each full leaf comes from the Internet Archive image server: `https://iiif.archive.org/image/iiif/3/bub_gb_Hoi_2urekcAC%2fbub_gb_Hoi_2urekcAC_jp2.zip%2fbub_gb_Hoi_2urekcAC_jp2%2fbub_gb_Hoi_2urekcAC_<leaf>.jp2/full/max/0/default.jpg`. The table and the dither recipe are the recipe for the next god. They don't rebuild Vulcan or Felicity exactly.
-- **Plates and crops** (full-size leaf pixels, after rotation; checked by eye). "Plate crop" is the frame of a project's plate; "Whole plate" is the frame of every other woodcut:
+- **Plates and crops** (full-size leaf pixels, after rotation; checked by eye). "Plate crop" is the crop a project's plate uses. "Whole plate" is the woodcut's full frame on the page, which the other woodcuts use:
 
   | God | Project | Page | Leaf | Rotate | Plate crop | Whole plate |
   |---|---|---|---|---|---|---|
@@ -235,23 +235,24 @@ src/styles/*.css                # light-dark() tokens, color-scheme: light dark
   - The book prints Aurora on her side. Turn her 90° clockwise to stand her up, in the plate, the band and the seal's medallion.
 - **CSS:** the art is a mask, so it takes the accent colour and dark mode works by itself.
   - The build writes `/styles/woodcuts.css` with one class per woodcut: its URL (`--art`), its pixel width (`--w`) and its aspect ratio, all from the PNG. The markup carries only class names, never a `style` attribute.
-  - A plate: `.art { display: none } @supports (mask-image: none) { .art { display: block; background: var(--accent); mask: var(--art) center top / min(100%, var(--w)) auto no-repeat; image-rendering: pixelated } }`. Its frame is at most `--w` wide plus its padding.
+  - A plate: `.art { display: none } @supports (mask-image: none) { .art { display: block; width: 100%; aspect-ratio: var(--ratio); background: var(--accent); mask: var(--art) center / contain no-repeat; image-rendering: pixelated } }`, in a frame with `max-width: calc(var(--w) + 2.5rem + 2px)`. So the plate is at most its file width, and smaller when the frame is narrower.
   - Two pseudo-elements on `.art` carry the marble: `::before` for the scroll shimmer and `::after` for hover, so the two never fight.
 - **The art is decoration:** the image and the god's name sit together in one `aria-hidden="true"` element.
 - **Credit** in the footer and the README: "Woodcuts from Vincenzo Cartari, *Le vere e nove imagini de gli dei delli antichi*, Padua: P. P. Tozzi, 1615. Biblioteca Nazionale Centrale di Roma copy, digitized by Google, via Internet Archive (bub_gb_Hoi_2urekcAC), Public Domain Mark 1.0."
 
-**Dithered woodcuts:** made at their display width, so each dot is one CSS pixel. Show them with `mask-size` in px at exactly that width, from `--w`.
-- `magick <leaf> [-rotate <r>] -crop <crop> +repage -channel R -separate +channel -resize <display width>x -level 35%,82% -ordered-dither o8x8,4 -negate -alpha copy -fill black -colorize 100`. Aurora and her medallion are resized and dithered first, then turned 90°: turning first changes 4.5% of the pixels.
+**Dithered woodcuts:** made at their display width, so each dot is one CSS pixel. The heroes, the band and the pairs show them with `mask-size` in px at exactly that width, from `--w`. Plates and the medallion scale below it (see Woodcuts under Look).
+- `magick <leaf> [-rotate <r>] -crop <crop> +repage -channel R -separate +channel -resize <display width>x -level 35%,82% -ordered-dither o8x8,4 -negate -alpha copy -fill black -colorize 100`. Aurora and her medallion are resized and dithered first, then turned 90°: turning first changes 4.5% of the pixels. For a woodcut turned at the end, resize by height (`-resize x<display width>`), because its height becomes its width.
 - Widths:
   - The two hero woodcuts (the temple, Saturn) at 640 px. Picked on 2026-12-13 from 640, 736 and 832 px: 736 was left over from an earlier layout, a 46rem mask on a band (2026-12-09).
-  - The plates at their box width in a 1280 px window: 564 px (angerona, camena, marp-theme-aurora, skills), 450, 465 and 472 px.
+  - The plates: the four wide ones at 564 px, their box width in a 1280 px window (angerona, camena, marp-theme-aurora, skills). The three upright ones at their old 1-bit display width, half their crop: 450, 465 and 472 px.
   - The upright Aurora at 1134x800, for the band. The pair pictures at 480 px. The seal's medallion at 145 px. Felicity at 550 px, for the share image.
 - Every dithered mask gets `image-rendering: pixelated`. Without it, a 2x or 3x screen blends neighbouring dots when it scales the mask up. Picked on 2026-12-10 from a rendered comparison in Chromium.
-  - With `pixelated`, a woodcut edge inside the box, or a box on fractional pixels, makes the dots uneven. So the hero's box keeps every edge of its woodcut outside it, and sits on whole pixels: `width: round(min(var(--w) - 2rem, 56%), 1px)` and `height: round(100%, 1px)`, each after a plain fallback. On phones the box, not the mask, moves down 5rem, so the top edge stays outside too. The caps come from `--w`, in px: with rem, a larger default font puts the edge back inside. A Chromium render on 2026-12-11 gave 100% even dots at every width from 390 to 1920, at 2x and 3x, at 736 px; measure again at 640.
-  - At 1440 px and wider, the fade covers the first 128 px of the hero's woodcut. That hides the hard crop line that showed at 1920 px. Picked on 2026-12-11 for Saturn at 736; check it again at 640.
+  - With `pixelated`, a woodcut edge inside the box, or a box on fractional pixels, makes the dots uneven. So the hero's box keeps every edge of its woodcut outside it, and sits on whole pixels: `width: round(min(var(--w) - 2rem, 56%), 1px)` and `height: round(100%, 1px)`. The rounded widths sit in an `@supports (width: round(1%, 1px))` block: a width with `var()` always wins the cascade, so a plain line before it is no fallback, and a browser without `round()` would draw the god 0 px wide. On phones the box, not the mask, moves down 5rem, so the top edge stays outside too. The caps come from `--w`, in px: with rem, a larger default font puts the edge back inside. A Chromium render on 2026-12-13 gave even dots at 14 widths from 360 to 1920 px, at 2x and 3x, with Saturn at 640.
+  - Where the width cap applies (windows of about 1086 px and wider, at 640), the box starts at the woodcut's left edge, so the fade covers its first 128 px and hides the hard crop line. In narrower windows the box crops the woodcut's left side, and the fade softens that cut. Picked on 2026-12-11 for Saturn at 736; the geometry is the same at 640.
+  - With motion on, the plates' drift is rounded to whole px, like the hero's lag. A plate that stopped mid-drift sat between pixels, and its dots blurred.
 - Chosen by measuring each variant, lightly blurred, against the smooth woodcut: four tones and no extra softening came closest.
 
-**Tokens** (from `docs/mockups/plate.css`). Checked on 2026-12-10 with the WCAG 2 formula: every text pair passes 4.5:1 in both schemes. The lowest token pair is soft on mist, 6.7:1 in light. Text on the wash, on the god behind the hero and on the install box passes too. Text over the hero god's print goes lowest: 5.0:1 for the wordmark in dark at 390 px. The print's dark tints can go up to 43% before a pair drops under 4.5:1. The APCA audit from the Manual round is not redone yet.
+**Tokens** (from `docs/mockups/plate.css`). Checked on 2026-12-10 with the WCAG 2 formula: every text pair passes 4.5:1 in both schemes. The lowest token pair is soft on mist, 6.7:1 in light. Text on the wash, on the woodcut behind the hero and on the install box passes too. Text over the hero's print goes lowest: 4.95:1 for "Go home" on the 404 page, in dark at 390 px, with Saturn at 640 (measured 2026-12-13). The print's dark tints could go up to 43% before a pair dropped under 4.5:1, measured with Saturn at 736 on 2026-12-10. The APCA audit from the Manual round is not redone yet.
 
 | Token | Light | Dark |
 |---|---|---|
@@ -266,7 +267,7 @@ src/styles/*.css                # light-dark() tokens, color-scheme: light dark
 | pink, aqua (the wordmark's print offset, the button's offset, the install box's left rule) | `#f4b6d8`, `#a6e1e8` | `#ff71ce`, `#01cdfe` |
 | wash (the band and the pair pictures) | `#fbe3ef` → `#ece4fb` → `#dff3f5` | `#2a0f35` → `#1a1240` → `#0c2a38` |
 | marble (gods on hover and scroll) | `#a0468f` → `#7a68c8` → `#3f9aa6` | `#ff71ce` → `#c8b6ff` → `#01cdfe` |
-| print (the hero god on the landing and 404 pages, in place of the accent) | `#f4b6d8` → `#c9b8f2` → `#a6e1e8` at 85% | `#ff71ce` → `#c8b6ff` → `#01cdfe` at 40% |
+| print (the hero woodcut on the landing and 404 pages, in place of the accent) | `#f4b6d8` → `#c9b8f2` → `#a6e1e8` at 85% | `#ff71ce` → `#c8b6ff` → `#01cdfe` at 40% |
 | tile (favicon, fixed file) | `#6f2563` | `#6f2563` |
 
 **Type and spacing scales.** The tokens above cover colour only, and the mockup uses 19 font sizes and several near-equal gaps. The build adds two scales as tokens: type (caption, body, lead, section, display, hero) and spacing (tight, block, section, page). The fluid steps keep `clamp()`. Every size in plate.css maps onto a step, and near-equal values merge. A render against the mockup checks the result.
