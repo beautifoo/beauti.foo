@@ -136,10 +136,9 @@ pre code span { white-space: nowrap; }
     display: block;
     position: absolute;
     inset: 0 0 0 auto;
-    /* every woodcut edge stays outside the box, and the box sits on whole pixels, or the pixelated dots come out uneven;
-       the plain values are fallbacks for browsers without round() */
+    /* every woodcut edge stays outside the box, and the box sits on whole pixels, or the pixelated dots come out uneven.
+       The widths are rounded in the @supports block below: a width with var() always wins the cascade, so a plain line before it is no fallback */
     width: min(var(--w) - 2rem, 56%);
-    width: round(min(var(--w) - 2rem, 56%), 1px);
     height: 100%;
     height: round(100%, 1px);
     pointer-events: none;
@@ -151,7 +150,12 @@ pre code span { white-space: nowrap; }
 }
 /* phones crop the god and keep its size. The box moves down, not the mask, so the top edge stays outside the box too */
 @media (max-width: 42rem) {
-  .god { top: 5rem; width: min(100%, var(--w) - 15rem); width: round(min(100%, var(--w) - 15rem), 1px); mask-position: right -15rem top 0, 0 0; }
+  .god { top: 5rem; width: min(100%, var(--w) - 15rem); mask-position: right -15rem top 0, 0 0; }
+}
+/* only where round() takes mixed units; other browsers keep the unrounded widths above */
+@supports (width: round(1%, 1px)) {
+  .god { width: round(min(var(--w) - 2rem, 56%), 1px); }
+  @media (max-width: 42rem) { .god { width: round(min(100%, var(--w) - 15rem), 1px); } }
 }
 
 /* ---------- footer ---------- */
