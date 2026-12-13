@@ -35,6 +35,10 @@ _Avoid_: what's new, blog, changelog
 A figure from Cartari's book that decorates a project, a page or the share image. It is decoration only: a project is not named after its god.
 _Avoid_: mascot, patron, codename
 
+**Woodcut**:
+A picture the site takes from Vincenzo Cartari's 1615 book: a plate, a hero's background, the band's picture, a pair's picture or the seal's medallion. Most show a god; the landing page's shows a temple.
+_Avoid_: image, art, illustration
+
 **Plate**:
 A woodcut from Vincenzo Cartari's 1615 book of the gods, cropped to show a god. On the projects page it sits in a frame with a lilac double rule. The "Plate" look takes its name from it. In the art notes, "whole plate" is the woodcut on the book's page before that crop.
 _Avoid_: image, picture, illustration, card

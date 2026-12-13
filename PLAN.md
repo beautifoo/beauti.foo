@@ -12,7 +12,7 @@ The site has a real dependency: angerona's `Cargo.toml` sets `homepage = "https:
 - **Top bar on every page:** Projects, GitHub and Support (once Liberapay exists), centred on a lilac double rule across the page, like a god's name on a plate frame. The links are in IM Fell English SC, in the accent colour. There's no mark and no home link. Picked on 2026-12-10 from a rendered comparison.
   - At rest the links have no underline: it would run just under the rule and read as a third line. On hover and focus, a 2 px underline appears 0.3em below the baseline, 7 px clear of the rule. Unlike a colour change or a sparkle, it still shows in Windows high-contrast mode. Picked on 2026-12-11 from a rendered comparison.
 - **Landing page (`/`):** a hero, a band, three picture-and-text pairs, then the seal. It doesn't list the projects, because the projects page does.
-  - Hero: the wordmark, the one line, "See the projects" and a GitHub link. The dithered Saturn and his stars fill the right side.
+  - Hero: the wordmark, the one line, "See the projects" and a GitHub link. The dithered Temple of the god of letters (second part, p. XXXVI) fills the right side. Picked on 2026-12-13 from a rendered comparison of woodcuts with a full background. Saturn was there before, but he is nude in front.
   - Band: "Made for my own work, shared for yours." on a pastel wash, with the dithered Aurora.
   - Pairs: "Open source" with Concord, "Made with care" with Vulcan, and "Ideas welcome" with Minerva. The pictures alternate sides, starting on the left.
   - Seal: a ring that reads "READ IT * FORK IT * CHANGE IT *", inside an orbit of thin rules, around a coin with the "bf" mark. The back of the coin is the Aurora medallion.
@@ -20,7 +20,7 @@ The site has a real dependency: angerona's `Cargo.toml` sets `homepage = "https:
     - Each phrase and each star sits on its own `textPath`, centred at a measured offset, and each phrase keeps its measured `textLength`. With the whole ring as one stretched line, Safari drew the bottom star on the "R" of READ (seen in Safari on 2026-12-11).
 - **Projects page (`/projects/`):** the wordmark and "Every project, and how to install it.", then one project per row, A to Z. Each row has the god's plate and the entry: the name (a link to the repo, except for camena), Description and Install. Plates alternate sides.
 - **`/projects/<name>`** redirects (302) to that project's row on the projects page.
-- **404 page:** the landing page's hero, with Iris in place of Saturn. It says "Page not found" and "Nothing lives at this address.", and links to the projects page and to `/` ("Go home").
+- **404 page:** the landing page's hero, with Saturn in place of the temple. It says "Page not found" and "Nothing lives at this address.", and links to the projects page and to `/` ("Go home").
 - **Privacy page (`/privacy/`):** plain text in the projects page's layout, with a short summary at the top. Its contents are under Privacy below. No mockup yet.
   - The text column is at most 34em wide, like a project entry: about 57 characters of Courier Prime. At the full page width, one line would hold about 108.
 - **Footer on every page:** Profiles and Support columns, then the mark, the copyright line ("Copyright (c) 2026 Lorenzo Pieri."), the Legal notice (my name and the GitHub org), a "Privacy" link and the Colophon (the woodcut credit and the woodcut note). It makes no licence claim, because camena has no licence yet. Each link in the columns shows once its account exists. The Support column shows once Liberapay exists.
@@ -37,14 +37,17 @@ The site has a real dependency: angerona's `Cargo.toml` sets `homepage = "https:
 - **Accent: Tyrian purple, for the whole site.** Light `#6f2563`. Dark `#fabfec`. Full family under Build.
   - Picked over ultramarine (lapis) with a scorecard: both read equally well and keep their hue in dark mode, Tyrian is slightly better for colour-blind readers, and it sits more than twice as far (CIEDE2000 19 against 8) from the stock indigo and purple that many developer sites use.
 - **Dark scheme: night neon.** A deeper blue-black ground (`#090817`), with neon pink and cyan print offsets and neon tints on the hero god. Neon never colours text. The light scheme stays pastel. Picked on 2026-12-10 from a rendered comparison, over the plum dark scheme in the mockups.
-- **Woodcuts:** the plates use 1-bit woodcuts. Saturn, the band's Aurora and the pair pictures are dithered: a 1 px Bayer pattern, the variant closest to the original engraving. The page crops a dithered woodcut and never scales it, also on phones, so each dot stays one CSS pixel on every screen. Iris on the 404 page is a 1-bit woodcut.
+- **Woodcuts:** every woodcut is dithered: a 1 px Bayer pattern, the variant closest to the original engraving. Each file is made at the width it shows at, so each dot is one CSS pixel.
+  - The heroes, the band and the pairs crop their woodcut and never scale it, also on phones.
+  - Plates and the seal's medallion fit frames that change with the window, so they scale below the width they are made for. The plates are made for their box in a 1280 px window. The four wide plates are exact there only, and about 0.99x in wider windows. Scaled dots turn slightly irregular, which doesn't show at a normal distance.
+  - Picked on 2026-12-13 from a rendered comparison of every woodcut in both kinds, at 390 to 1440 px. Until then the plates and Iris were 1-bit.
 - **Install lines** start with a `$` prompt. It comes from `::before` with empty alt text, so it is never copied or read out. Each command has `user-select: all`, so one click selects exactly one command.
 - **Hover on a project, or arriving at it (`:target`):** the plate lifts, the god turns to marble, and a sparkle shows on the frame's corner. Keyboard focus inside a row (`:focus-within`) does the same. The mockup's selectors match only `:hover` and `:target`.
 - **Motion:** CSS only, and only inside `prefers-reduced-motion: no-preference`. Nothing loops. WCAG 2.2.2 asks for a pause button only for motion that starts by itself and runs over 5 seconds. The load motion ends in under 1 s, and scroll motion stops when scrolling stops, so the page needs no pause button. WCAG doesn't say how to time motion tied to scrolling, so that part is my reading.
   - Hover transitions count as motion too. The mockup's plate lift, sparkle and coin flip sit outside that block, so the build moves them in. With reduced motion, hover still changes the state, at once.
   - On load, the hero rises into place in under 1 s.
   - Tied to scrolling (`animation-timeline: view()`, inside `@supports`): plates and pictures drift up and shimmer into marble, the seal's ring and orbit turn, and the coin turns over halfway to show the Aurora medallion. Hover on the seal also turns the coin.
-  - The hero's god (Saturn, and Iris on the 404 page) sinks behind the text over the first 700 px of scroll, at 70% of the scroll's speed (`animation-timeline: scroll(root)`). The lag is a registered `<length>` rounded to whole px, so the dither dots stay crisp. Picked on 2026-12-11 from live variants on a phone.
+  - The hero's woodcut (the temple, and Saturn on the 404 page) sinks behind the text over the first 700 px of scroll, at 70% of the scroll's speed (`animation-timeline: scroll(root)`). The lag is a registered `<length>` rounded to whole px, so the dither dots stay crisp. Picked on 2026-12-11 from live variants on a phone.
   - The band's Aurora doesn't move. A slide put her dots between pixels, so they blurred, and opened a hard cut at the band's edge. Dropped on 2026-12-11 after live variants on a phone.
   - Only the plates and pictures drift, never text. The mockup drifts each whole project row from 20% opacity, so its text starts under 4.5:1.
   - Browsers without scroll timelines show the still page. Support: Chrome and Edge 115+, Safari 26+, Firefox 159+.
@@ -111,8 +114,8 @@ The site has a real dependency: angerona's `Cargo.toml` sets `homepage = "https:
 
 - **Project ids** are the repo names: `angerona`, `camena`, `jsonresume-theme-quill`, `marp-theme-aurora`, `pomodoro`, `quell`, `skills`. One value gives the anchor, the redirect and the art file.
 - **Entries don't over-claim.** No versions, no badges. A project with no install line shows "Not released yet" (angerona, camena, quell). camena's repo is private, so its name has no link. homebrew-tap gets no entry.
-- **Gods in reserve** for new projects, from my favourites in the book: Aesculapius (p. 74), Salus (p. 81), Serapis (p. 70), Diana Cinthia (p. 100), Jupiter (p. 137), Juno Lucina (p. 161), the three Fates (p. 270), Peace (p. 286), Mars (p. 351), Discord (p. 357), Victory (p. 360), Typhon (p. 387), Fortune (p. 405), happy and sad Fortune (p. 407), Scythian Fortune (p. 425), two Victories (p. XX), Victory crowning (p. XXII), a haloed monk (p. XL) and a bodhisattva (p. LXII). Also the plates on pp. 55, 170, 203, 212, 264, 278, 369 and 481. Janus is kept for LRNZ09/janus.
-- **No analytics, no tests.** The data is checked at build, and tsc checks the code.
+- **Gods in reserve** for new projects, from my favourites in the book: Aesculapius (p. 74), Salus (p. 81), Serapis (p. 70), Diana Cinthia (p. 100), Jupiter (p. 137), Juno Lucina (p. 161), the three Fates (p. 270), Peace (p. 286), Mars (p. 351), Discord (p. 357), Victory (p. 360), Typhon (p. 387), Fortune (p. 405), happy and sad Fortune (p. 407), Scythian Fortune (p. 425), two Victories (p. XX), Victory crowning (p. XXII), a haloed monk (p. XL) and a bodhisattva (p. LXII). Also the plates on pp. 55, 170, 203, 212, 264, 278, 369 and 481, and Iris (p. 165), who left the 404 page on 2026-12-13. Janus is kept for LRNZ09/janus.
+- **No analytics, no tests.** The data and every woodcut file are checked at build, and tsc checks the code.
 - **I delete privacy mail after 90 days at the latest,** by hand in iCloud Mail, and then empty the Trash, because iCloud keeps deleted mail there for 30 days. That leaves time to answer a request (one month under the GDPR, 30 days under the FADP) and to keep a record of it.
 
 ## Cost
@@ -140,7 +143,7 @@ $0 on Cloudflare's Free plan. The yearly domain renewal is the only bill.
 - The input folder is `src`, so PLAN.md and the mockups stay out of `_site`.
 - Every CSS, font, art and icon URL starts with `/`, also inside `--art` values. The 404 page shows at any missing path. At `/a/b`, a relative `plate.css` loads `/a/plate.css`, and the page shows without styles. `og:image` is a full URL: `https://beauti.foo/…`.
 
-**Project data:** `src/_data/projects.ts`, checked with Valibot at build. A bad entry stops the build. The schema's `InferOutput` type is the type the templates use.
+**Project data:** `src/_data/projects.ts`, checked with Valibot at build. A bad entry stops the build. The schema's `InferOutput` type is the type the templates use. The schema also checks that each project id names a woodcut.
 - v4 reads `.ts` data files by itself under Bun, with no `addDataExtension`. With Eleventy 3, the dev server kept showing old data after an edit when it ran on Bun. Checked on v4 alpha.12 on 2026-12-12: under Bun, `bun run dev` does not rebuild after any edit, to data or to a template, and logs nothing. Restart it after each edit. Its `--port` flag also crashes the server under Bun, so keep the default port 8080.
 
 **Repo layout**
@@ -152,9 +155,10 @@ docs/mockups/                   # the picked look and the fallback: the referenc
 public/_redirects public/robots.txt
 public/favicon.svg public/favicon.png  # the bf tile; the SVG with outlined glyphs
 public/share.png                # the 1200x630 share image, with Felicity
-public/art/<id>.png             # one plate per project
-public/art/dither/<name>.png    # Saturn, the upright Aurora, Concord, Vulcan, Minerva
-public/art/iris.png public/art/medallion-aurora.png
+public/art/<name>.png           # every woodcut, dithered: one plate per project (named by its id), the two hero
+                                # woodcuts, the band's Aurora, the three pair pictures and the seal's medallion
+src/lib/woodcut.ts              # imports every woodcut PNG and reads its size at build
+src/woodcuts.11ty.tsx           # writes /styles/woodcuts.css: one class per woodcut
 src/lib/project.ts              # Valibot schema and its InferOutput type
 src/_data/projects.ts           # the seven projects, parsed with the schema
 src/_data/links.ts              # profile and Support URLs; a link renders only when its URL is set
@@ -170,7 +174,8 @@ src/styles/*.css                # light-dark() tokens, color-scheme: light dark
 **Packages:** pin exact versions, and set `packageManager: bun@1.3.14` and `"type": "module"`. Without `"type": "module"`, a `.ts` data file arrives as `{ default: [...] }` and the pages fail.
 - `@awesome.me/buildawesome`, `react`, `react-dom`, `valibot`. Give `bun add --exact` full versions, such as `react@19.3.1`: a bare `react@19` writes the range `"19"`.
 - Fonts from Fontsource: `@fontsource/im-fell-dw-pica`, `@fontsource/im-fell-english-sc`, `@fontsource/courier-prime`. None of them is variable. The IM Fell faces ship Latin 400 only. The site needs DW Pica italic only. Courier Prime needs 400, 700 and 400 italic. Copy the woff2 files and each package's licence to `/fonts/` with `addPassthroughCopy`. Write our own `@font-face` rules with `font-display: swap`. Preload Courier Prime 400 and IM Fell DW Pica italic, which the first screen needs.
-- Dev: `typescript`, `@types/react`, `@types/react-dom`, `@biomejs/biome`, `@lrnz09/biome-config` (as in pomodoro), `wrangler`. The Worker's types come from `wrangler types`.
+- Dev: `typescript`, `@types/react`, `@types/react-dom`, `@types/bun`, `@biomejs/biome`, `@lrnz09/biome-config` (as in pomodoro), `wrangler`. The Worker's types come from `wrangler types`.
+- One tsconfig, with `"types": ["bun"]`, because the build reads each woodcut's size with `Bun.Image`. The Worker runs in Cloudflare's runtime, not in Bun, so a Biome override on `src/worker.ts` bans the `Bun`, `process` and `Buffer` globals and `node:*` imports.
 - Scripts: `check` runs `biome check` and `tsc --noEmit`. `build` runs `bun run --bun buildawesome --input=src`, and `dev` adds `--serve`.
 - Biome covers all TS, TSX and JSON files. Set `files.includes` in biome.json to them, unless the shared config already does. By default Biome also checks CSS and Markdown. Without `files.includes`, PLAN.md and the mockups fail `check`.
 
@@ -197,25 +202,24 @@ src/styles/*.css                # light-dark() tokens, color-scheme: light dark
 
 **Art**
 - **Source:** Vincenzo Cartari, *Le vere e nove imagini de gli dei delli antichi* (Padua, Tozzi, 1615). The Biblioteca Nazionale Centrale di Roma copy, scanned by Google, on Internet Archive as `bub_gb_Hoi_2urekcAC`, under Public Domain Mark 1.0.
-- **The picked PNGs are final.** Copy the files that the picked mockups use from `docs/mockups/art/` to `public/art/`, and commit them. Nothing runs at build time.
-  - A project's plate gets the project id as its name: angerona from `angerona-plate.png`, camena from `muses.png`, marp-theme-aurora from `aurora-upright.png`, pomodoro from `hours.png`, quell from `nemesis.png` and skills from `skills-plate.png`. `jsonresume-theme-quill.png` keeps its name. Leave out `marp-theme-aurora.png` and `pomodoro-plate.png`: the picked pages don't use them.
-  - No script rebuilds the PNGs. Vulcan's leaf changed, Felicity's roundel white-out is traced by hand, and the angerona and skills plates (1328x967, 1325x964) don't match their crops.
-  - Each full leaf comes from the Internet Archive image server: `https://iiif.archive.org/image/iiif/3/bub_gb_Hoi_2urekcAC%2fbub_gb_Hoi_2urekcAC_jp2.zip%2fbub_gb_Hoi_2urekcAC_jp2%2fbub_gb_Hoi_2urekcAC_<leaf>.jp2/full/max/0/default.jpg`. The commands below and the table are the recipe for the next god. They don't rebuild Vulcan, Felicity, or the angerona and skills plates exactly.
-  - Plate masks, 1-bit: `magick <leaf> -rotate <r> -crop <geo> +repage [white-out boxes] -channel R -separate +channel -threshold 55% -trim +repage -transparent white PNG8:<out>`.
-  - Background masks, smooth 8-bit alpha: `… -channel R -separate +channel -level 35%,82% -negate -alpha copy -fill black -colorize 100`.
-- **Plates and crops** (full-size leaf pixels, after rotation; checked by eye):
+- **The committed PNGs are final.** Each is made once from its leaf with the dither recipe under "Dithered woodcuts" and committed. The build reads only their size; it makes no image.
+  - A project's plate gets the project id as its name. The other woodcuts are named after what they show: `saturn`, `temple-of-letters`, `aurora-band`, `concord`, `vulcan`, `minerva` and `medallion-aurora`.
+  - No script rebuilds the PNGs. Vulcan's leaf changed, and Felicity's roundel white-out is traced by hand.
+  - Each full leaf comes from the Internet Archive image server: `https://iiif.archive.org/image/iiif/3/bub_gb_Hoi_2urekcAC%2fbub_gb_Hoi_2urekcAC_jp2.zip%2fbub_gb_Hoi_2urekcAC_jp2%2fbub_gb_Hoi_2urekcAC_<leaf>.jp2/full/max/0/default.jpg`. The table and the dither recipe are the recipe for the next god. They don't rebuild Vulcan or Felicity exactly.
+- **Plates and crops** (full-size leaf pixels, after rotation; checked by eye). "Plate crop" is the frame of a project's plate; "Whole plate" is the frame of every other woodcut:
 
   | God | Project | Page | Leaf | Rotate | Plate crop | Whole plate |
   |---|---|---|---|---|---|---|
-  | Angerona | angerona | 335 | 0384 | 90 | 375x911+1181+389, white out 0,216-48,911 and 295,0-375,346 | 1300x945+790+392 |
+  | Angerona | angerona | 335 | 0384 | 90 | 1328x967+778+375 | 1300x945+790+392 |
   | the nine Muses | camena | 48 | 0089 | 90 | 1316x930+760+470 | same |
   | Mercury & Minerva | jsonresume-theme-quill | 318 | 0367 | 0 | 900x1260+450+440 | same |
   | Aurora | marp-theme-aurora, the band, the seal | 89 | 0132 | 0, then 90 at the end | 956x1355+392+396 | same |
   | the Hours | pomodoro | 493 | 0544 | 0 | 930x1282+401+425 | same |
   | Nemesis | quell | 409 | 0460 | 0 | 944x1376+392+412 | same |
-  | Genius | skills | 398 | 0449 | 90 | 508x833+1145+556, white out 0,0-60,60 and 380,0-508,45 and 430,560-508,833 | 1300x940+748+440 |
-  | Saturn | the landing hero | 28 | 0067 | 0 | 883x1221+409+499 | 980x1353+412+372 |
-  | Iris | the 404 hero | 165 | 0210 | 0 | 945x1360+422+412 | none |
+  | Genius | skills | 398 | 0449 | 90 | 1325x964+736+431 | 1300x940+748+440 |
+  | Saturn | the 404 hero | 28 | 0067 | 0 | none | 980x1353+412+372 |
+  | the Temple of the god of letters | the landing hero | second part, XXXVI | 0662 | 0 | none | 933x1310+460+553 |
+  | Iris | in reserve | 165 | 0210 | 0 | 945x1333+422+412 | none |
   | Concord | the "Open source" pair | 289 | 0338 | 90 | none | 1294x938+764+404 |
   | Vulcan and the Cyclopes | the second pair | 347 | 0396 | 90 | none | 1348x920+724+392 |
   | Minerva | the "Ideas welcome" pair | 327 | 0376 | 90 | none | 1324x926+742+418 |
@@ -223,21 +227,28 @@ src/styles/*.css                # light-dark() tokens, color-scheme: light dark
 
   - Every new row except Felicity was checked by rebuilding the committed mask from the leaf, before Vulcan's leaf changed: 0 pixels differ.
   - Saturn is on p. 28 (Saturn of Time and of the Year, walking under the stars with the snake ring). p. 22 is text, and p. 24 shows him eating his children.
+  - The temple comes from the book's second part, on the gods of the Indies. Its god of letters is the lizard on the ceiling; the seated figure is a worshipper. The Internet Archive page map has errors, so read the printed page number on the leaf.
+  - The angerona and skills crops above replace their old crops with white-out boxes: they were found on 2026-12-13 by matching the committed plates against the leaf, 0 pixels apart.
   - Vulcan's leaf on the image server changed on 2026-12-10: today's download is darker than the one the mockup used. Keep the committed PNG.
-  - The seal's medallion is the Pegasus roundel cut from the Aurora plate (320x265+0+1090 of the plate, squeezed to a circle, 960x960), turned 90° like Aurora.
+  - The seal's medallion is the Pegasus roundel cut from the Aurora plate (320x265+0+1090 of the plate, squeezed to a circle), dithered at 145 px, the coin's largest size, then turned 90° like Aurora.
   - The share image's Felicity has a traced roundel white-out, so its committed PNG is the only copy.
   - The book prints Aurora on her side. Turn her 90° clockwise to stand her up, in the plate, the band and the seal's medallion.
-- **CSS:** the art is a mask, so it takes the accent colour and dark mode works by itself: `.art { display: none } @supports (mask-image: none) { .art { display: block; background: var(--accent); mask: var(--art) center / contain no-repeat } }`. Two pseudo-elements on `.art` carry the marble: `::before` for the scroll shimmer and `::after` for hover, so the two never fight. Show a 1-bit mask at no more than half its pixel width. Iris on the 404 page is the one exception, at about 0.8x, because she fills the hero. Background masks may go up to about 1.5x.
+- **CSS:** the art is a mask, so it takes the accent colour and dark mode works by itself.
+  - The build writes `/styles/woodcuts.css` with one class per woodcut: its URL (`--art`), its pixel width (`--w`) and its aspect ratio, all from the PNG. The markup carries only class names, never a `style` attribute.
+  - A plate: `.art { display: none } @supports (mask-image: none) { .art { display: block; background: var(--accent); mask: var(--art) center top / min(100%, var(--w)) auto no-repeat; image-rendering: pixelated } }`. Its frame is at most `--w` wide plus its padding.
+  - Two pseudo-elements on `.art` carry the marble: `::before` for the scroll shimmer and `::after` for hover, so the two never fight.
 - **The art is decoration:** the image and the god's name sit together in one `aria-hidden="true"` element.
 - **Credit** in the footer and the README: "Woodcuts from Vincenzo Cartari, *Le vere e nove imagini de gli dei delli antichi*, Padua: P. P. Tozzi, 1615. Biblioteca Nazionale Centrale di Roma copy, digitized by Google, via Internet Archive (bub_gb_Hoi_2urekcAC), Public Domain Mark 1.0."
 
-**Dithered woodcuts (landing page):** made at their display width, so each dot is one CSS pixel. Show them with `mask-size` in px at exactly that width.
-- `magick <leaf> -crop <whole plate> +repage -channel R -separate +channel -resize <display width>x -level 35%,82% -ordered-dither o8x8,4 -negate -alpha copy -fill black -colorize 100`
-- Saturn at 736 px, for the hero. Write `736px`, not `46rem`. A rem follows the reader's font size, so the dots scale. The upright Aurora at 1134x800, for the band. The pair pictures at 480 px. Felicity at 550 px, for the share image. The page crops each one to its box and never scales it, also on phones.
-- The three dithered masks (Saturn, the band's Aurora, the pair pictures) get `image-rendering: pixelated`. Without it, a 2x or 3x screen blends neighbouring dots when it scales the mask up. Picked on 2026-12-10 from a rendered comparison in Chromium.
-  - With `pixelated`, a woodcut edge inside the box, or a box on fractional pixels, makes the dots uneven. So Saturn's box keeps every edge of his woodcut outside it, and sits on whole pixels: `width: round(min(736px - 2rem, 56%), 1px)` and `height: round(100%, 1px)`, each after a plain fallback. On phones the box, not the mask, moves down 5rem, so his top edge stays outside too. Write the caps in px: with rem, a larger default font puts the edge back inside. A Chromium render on 2026-12-11 gave 100% even dots at every width from 390 to 1920, at 2x and 3x.
-  - At 1440 px and wider, the fade now covers the first 128 px of his woodcut. That hides the hard crop line that showed at 1920 px, and softens the left arc of his snake ring. Picked on 2026-12-11 from a rendered comparison.
-  - Iris on the 404 page keeps `image-rendering: auto`. She is shown at about 0.8x, and crisp scaling turns her edges into stair steps.
+**Dithered woodcuts:** made at their display width, so each dot is one CSS pixel. Show them with `mask-size` in px at exactly that width, from `--w`.
+- `magick <leaf> [-rotate <r>] -crop <crop> +repage -channel R -separate +channel -resize <display width>x -level 35%,82% -ordered-dither o8x8,4 -negate -alpha copy -fill black -colorize 100`. Aurora and her medallion are resized and dithered first, then turned 90°: turning first changes 4.5% of the pixels.
+- Widths:
+  - The two hero woodcuts (the temple, Saturn) at 640 px. Picked on 2026-12-13 from 640, 736 and 832 px: 736 was left over from an earlier layout, a 46rem mask on a band (2026-12-09).
+  - The plates at their box width in a 1280 px window: 564 px (angerona, camena, marp-theme-aurora, skills), 450, 465 and 472 px.
+  - The upright Aurora at 1134x800, for the band. The pair pictures at 480 px. The seal's medallion at 145 px. Felicity at 550 px, for the share image.
+- Every dithered mask gets `image-rendering: pixelated`. Without it, a 2x or 3x screen blends neighbouring dots when it scales the mask up. Picked on 2026-12-10 from a rendered comparison in Chromium.
+  - With `pixelated`, a woodcut edge inside the box, or a box on fractional pixels, makes the dots uneven. So the hero's box keeps every edge of its woodcut outside it, and sits on whole pixels: `width: round(min(var(--w) - 2rem, 56%), 1px)` and `height: round(100%, 1px)`, each after a plain fallback. On phones the box, not the mask, moves down 5rem, so the top edge stays outside too. The caps come from `--w`, in px: with rem, a larger default font puts the edge back inside. A Chromium render on 2026-12-11 gave 100% even dots at every width from 390 to 1920, at 2x and 3x, at 736 px; measure again at 640.
+  - At 1440 px and wider, the fade covers the first 128 px of the hero's woodcut. That hides the hard crop line that showed at 1920 px. Picked on 2026-12-11 for Saturn at 736; check it again at 640.
 - Chosen by measuring each variant, lightly blurred, against the smooth woodcut: four tones and no extra softening came closest.
 
 **Tokens** (from `docs/mockups/plate.css`). Checked on 2026-12-10 with the WCAG 2 formula: every text pair passes 4.5:1 in both schemes. The lowest token pair is soft on mist, 6.7:1 in light. Text on the wash, on the god behind the hero and on the install box passes too. Text over the hero god's print goes lowest: 5.0:1 for the wordmark in dark at 390 px. The print's dark tints can go up to 43% before a pair drops under 4.5:1. The APCA audit from the Manual round is not redone yet.
@@ -294,7 +305,14 @@ src/styles/*.css                # light-dark() tokens, color-scheme: light dark
    3. `feat:` the woodcuts: `public/art/*.png` copied from `docs/mockups/art/`, the art CSS and the credit. Done 2026-12-12.
    4. `feat:` the 404 page, the privacy page, robots.txt and `_redirects`. Until the landing page exists, `_redirects` also sends `/` to `/projects/` with a 302. Done 2026-12-12.
    5. `feat:` serving from a Cloudflare Worker: `wrangler.jsonc`, and `src/worker.ts` for security.txt. Done 2026-12-12.
-   6. `feat:` the landing page, after angerona's release. It copies the dithered woodcuts and the Aurora medallion to `public/art/`, maps the landing page's sizes (pair headings, band line, coin) onto the type scale, and drops the temporary `/` line from `_redirects`.
+   6. The woodcut rework, from the architecture review of 2026-12-13:
+      - `docs:` this plan and GLOSSARY.md.
+      - `build:` the Bun types, and the Biome override that keeps Bun and Node APIs out of the Worker.
+      - `refactor:` the Woodcut module. It imports every PNG, reads its size at build and writes `/styles/woodcuts.css`. `god.width`, `god.height` and every `style` attribute go.
+      - `feat:` the dithered plates.
+      - `feat:` Saturn on the 404 page, at 640 px. Iris leaves `public/art/` for the reserve.
+      - `feat:` the landing page's woodcuts: the temple, the band's Aurora, the three pair pictures and the medallion, unused until step 3.7.
+   7. `feat:` the landing page, after angerona's release. It maps the landing page's sizes (pair headings, band line, coin) onto the type scale, and drops the temporary `/` line from `_redirects`.
 4. **Outside this repo,** each with my go first: the `beautifoo/.github` repo with SECURITY.md, and private vulnerability reporting on for every public repo.
 5. **Publish,** with my go: create the public `beautifoo/beauti.foo` repo and push. Then turn on private vulnerability reporting for it.
 6. **My steps in Cloudflare and elsewhere,** in this order:
@@ -305,7 +323,7 @@ src/styles/*.css                # light-dark() tokens, color-scheme: light dark
    - If the deploy can't create the Custom Domain from `routes`, add it in the dashboard.
    - Add the `www` record and Redirect Rule.
    - Wait until the edge certificate shows Active.
-   - Run the live checks under Verification, then release angerona. Its entry then gets its `brew install` line, and the landing page (step 3.6) follows.
+   - Run the live checks under Verification, then release angerona. Its entry then gets its `brew install` line, and the landing page (step 3.7) follows.
    - Create the Liberapay account and the Bluesky org account, add the `_atproto` record, and send the X, Mastodon and GitHub handles.
 
 ## Verification
@@ -331,7 +349,7 @@ src/styles/*.css                # light-dark() tokens, color-scheme: light dark
   - Links are underlined, with a visible focus outline.
   - No motion, or only inside `prefers-reduced-motion: no-preference`.
   - It works at 390 px wide with no sideways page scroll, also with motion on. The seal's orbit turns with the scroll, so its box clips it; without that, its corners widened the page on a phone (2026-12-11).
-- **Dithered woodcuts on phones:** check them at 390 px and on a real phone. The woodcut must be cropped, not scaled. On a phone whose pixel ratio isn't a whole number, the dots may vary between 2 and 3 device px. Check that they read as an even grain, with no stripes. On a 2x and a 3x screen, in Safari, Firefox and Chrome, the dots stay square. On 2026-12-11 the mockups gave 100% even dots at 2x in headless Chromium 145, WebKit 26.0 and 27.2, and Firefox 146 and 162, and the dots looked crisp and even on my phone.
+- **Dithered woodcuts on phones:** check them at 390 px and on a real phone. The hero, band and pair woodcuts must be cropped, not scaled. Plates and the medallion scale in narrower windows by design. On a phone whose pixel ratio isn't a whole number, the dots may vary between 2 and 3 device px. Check that they read as an even grain, with no stripes. On a 2x and a 3x screen, in Safari, Firefox and Chrome, the dots stay square. On 2026-12-11 the mockups gave 100% even dots at 2x in headless Chromium 145, WebKit 26.0 and 27.2, and Firefox 146 and 162, and the dots looked crisp and even on my phone.
 - **Headless WebKit draws both faces of the seal's coin.** Real Safari hides the back face, so judge the coin in Safari itself, not in a headless render.
 - **Install lines:** one click on a command selects exactly that command, without the `$`.
   - One axe run in both schemes.
