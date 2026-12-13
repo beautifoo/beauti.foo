@@ -129,23 +129,30 @@ pre code span { white-space: nowrap; }
 .cta:hover { box-shadow: 4px 4px 0 var(--aqua); }
 /* forced colours remove the background, so a border shows the button */
 @media (forced-colors: active) { .cta { border: 1px solid; } }
-/* the page sets the god in --god; the woodcut's left edge fades into the paper */
+/* the woodcut class sets --art and --w; the woodcut's left edge fades into the paper */
 .god { display: none; }
 @supports (mask-image: none) {
   .god {
     display: block;
     position: absolute;
     inset: 0 0 0 auto;
-    width: min(736px - 2rem, 56%);
+    /* every woodcut edge stays outside the box, and the box sits on whole pixels, or the pixelated dots come out uneven;
+       the plain values are fallbacks for browsers without round() */
+    width: min(var(--w) - 2rem, 56%);
+    width: round(min(var(--w) - 2rem, 56%), 1px);
     height: 100%;
+    height: round(100%, 1px);
     pointer-events: none;
     background: var(--print);
-    mask: var(--art) right -2rem top -1.5rem / 736px auto no-repeat, linear-gradient(90deg, transparent, #000 8rem);
+    mask: var(--art) right -2rem top -1.5rem / var(--w) auto no-repeat, linear-gradient(90deg, transparent, #000 8rem);
     mask-composite: intersect;
+    image-rendering: pixelated; /* a 2x or 3x screen keeps each dot square */
   }
 }
-/* phones crop the god and keep its size. The box moves down, not the mask, so no woodcut edge falls inside the box: a dithered god needs that for even dots */
-@media (max-width: 42rem) { .god { top: 5rem; width: min(100%, 736px - 15rem); mask-position: right -15rem top 0, 0 0; } }
+/* phones crop the god and keep its size. The box moves down, not the mask, so the top edge stays outside the box too */
+@media (max-width: 42rem) {
+  .god { top: 5rem; width: min(100%, var(--w) - 15rem); width: round(min(100%, var(--w) - 15rem), 1px); mask-position: right -15rem top 0, 0 0; }
+}
 
 /* ---------- footer ---------- */
 footer { margin-top: var(--space-page); padding-block: 2.5rem 3rem; border-top: 1px solid var(--rule); font-size: var(--text-caption); }

@@ -12,7 +12,7 @@ export const render = () =>
 			<main>
 				<section className='hero rise' aria-labelledby='lost'>
 					<div
-						className={`god ${woodcuts.iris.className}`}
+						className={`god ${woodcuts.saturn.className}`}
 						aria-hidden='true'
 					/>
 					<div className='wrap hero-text'>

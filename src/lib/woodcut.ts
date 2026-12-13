@@ -1,7 +1,6 @@
 import { basename, join, relative } from 'node:path'
 import angerona from '../../public/art/angerona.png' with { type: 'file' }
 import camena from '../../public/art/camena.png' with { type: 'file' }
-import iris from '../../public/art/iris.png' with { type: 'file' }
 import jsonresumeThemeQuill from '../../public/art/jsonresume-theme-quill.png' with {
 	type: 'file',
 }
@@ -10,6 +9,7 @@ import marpThemeAurora from '../../public/art/marp-theme-aurora.png' with {
 }
 import pomodoro from '../../public/art/pomodoro.png' with { type: 'file' }
 import quell from '../../public/art/quell.png' with { type: 'file' }
+import saturn from '../../public/art/saturn.png' with { type: 'file' }
 import skills from '../../public/art/skills.png' with { type: 'file' }
 
 /** One woodcut: what the generated stylesheet and the markup need. */
@@ -38,11 +38,11 @@ const load = async (path: string): Promise<Woodcut> => {
 export const woodcuts = {
 	angerona: await load(angerona),
 	camena: await load(camena),
-	iris: await load(iris),
 	'jsonresume-theme-quill': await load(jsonresumeThemeQuill),
 	'marp-theme-aurora': await load(marpThemeAurora),
 	pomodoro: await load(pomodoro),
 	quell: await load(quell),
+	saturn: await load(saturn),
 	skills: await load(skills),
 }
 
