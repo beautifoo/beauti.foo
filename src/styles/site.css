@@ -31,7 +31,7 @@ a:hover { text-decoration-thickness: 2px; }
 .frame {
   position: relative;
   width: 100%;
-  max-width: calc(var(--w) / 2 + 2.5rem + 2px); /* a 1-bit plate shows at no more than half its pixel width */
+  max-width: calc(var(--w) + 2.5rem + 2px); /* a dithered plate shows at its pixel width at most, and scales in narrower windows */
   padding: 1.6rem 1.25rem 1.25rem;
   border: 1px solid var(--lilac);
   box-shadow: inset 0 0 0 3px var(--paper), inset 0 0 0 4px var(--lilac);
@@ -67,10 +67,11 @@ a:hover { text-decoration-thickness: 2px; }
 :is(.project:hover, .project:focus-within, .project:target) .frame { translate: 0 -6px; box-shadow: inset 0 0 0 3px var(--paper), inset 0 0 0 4px var(--lilac), 0 10px 0 -4px var(--rule); }
 :is(.project:hover, .project:focus-within, .project:target) .frame::after { opacity: 1; scale: 1; }
 
-/* ---------- woodcuts: a 1-bit mask in the accent colour, so dark mode works by itself ---------- */
+/* ---------- woodcuts: a dithered mask in the accent colour, so dark mode works by itself ---------- */
 .art { display: none; }
 @supports (mask-image: none) {
-  .art { position: relative; display: block; width: 100%; aspect-ratio: var(--ratio); background: var(--accent); mask: var(--art) center / contain no-repeat; }
+  /* pixelated: a 2x or 3x screen keeps each dot square instead of blending it */
+  .art { position: relative; display: block; width: 100%; aspect-ratio: var(--ratio); background: var(--accent); mask: var(--art) center / contain no-repeat; image-rendering: pixelated; }
   /* two marble layers inside the mask: ::before for scrolling, ::after for hover and focus, so the two never fight */
   .art::before, .art::after { content: ""; position: absolute; inset: 0; background: var(--marble); opacity: 0; }
 }
