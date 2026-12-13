@@ -187,13 +187,15 @@ footer { margin-top: var(--space-page); padding-block: 2.5rem 3rem; border-top: 
     /* the hero's god sinks behind the text over the first 700 px of scroll, at 70% of its speed;
        the lag is a registered length rounded to whole px, so a dithered god keeps crisp dots */
     .god { animation: lag linear both; animation-timeline: scroll(root); animation-range: 0px 700px; translate: 0 round(var(--lag), 1px); }
-    /* plates drift up as they come into view; text never fades */
-    .drift { animation: drift linear both; animation-timeline: view(); animation-range: entry 0% cover 35%; }
+    /* plates drift up as they come into view; text never fades. Like the lag, the drift is rounded to whole px,
+       or a plate that stops mid-drift sits between pixels and its dots blur */
+    .drift { animation: drift linear both; animation-timeline: view(); animation-range: entry 0% cover 35%; transform: translateY(round(var(--drift), 1px)); }
     /* gods shimmer into marble as they come into view, then settle */
     .art::before { animation: shimmer linear both; animation-timeline: view(); animation-range: entry 0% cover 45%; }
   }
 }
-@keyframes drift { from { transform: translateY(2.5rem); } }
+@property --drift { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@keyframes drift { from { --drift: 2.5rem; } }
 @keyframes shimmer { 45% { opacity: 1; } }
 @keyframes rise { from { opacity: 0; translate: 0 1.25rem; } }
 @property --lag { syntax: "<length>"; inherits: false; initial-value: 0px; }
