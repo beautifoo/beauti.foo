@@ -1,4 +1,5 @@
 import * as v from 'valibot'
+import { isWoodcutName, type WoodcutName } from './woodcut'
 
 const Text = v.pipe(v.string(), v.trim(), v.nonEmpty())
 const Count = v.pipe(v.number(), v.integer(), v.minValue(1))
@@ -28,8 +29,14 @@ const InstallSchema = v.variant('kind', [
 ])
 
 const ProjectSchema = v.strictObject({
-	/** The repo name. It gives the anchor, the redirect and the art file. */
-	id: v.pipe(v.string(), v.regex(/^[a-z0-9-]+$/)),
+	/** The repo name. It gives the anchor, the redirect and the woodcut, so it must name one. */
+	id: v.pipe(
+		v.custom<WoodcutName>(
+			isWoodcutName,
+			'Each project id must name a woodcut in src/lib/woodcut.ts.',
+		),
+		v.regex(/^[a-z0-9-]+$/),
+	),
 	/** A private repo gets no link. */
 	repo: v.picklist(['public', 'private']),
 	description: Text,
@@ -48,9 +55,6 @@ const ProjectSchema = v.strictObject({
 		/** The book's Italian caption. */
 		caption: Text,
 		page: Count,
-		/** The size of the 1-bit art file in px. */
-		width: Count,
-		height: Count,
 	}),
 })
 

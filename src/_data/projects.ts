@@ -12,8 +12,6 @@ export default parseProjects([
 			name: 'Angerona',
 			caption: 'Imagine della Dea Angerona',
 			page: 335,
-			width: 1328,
-			height: 967,
 		},
 	},
 	{
@@ -26,8 +24,6 @@ export default parseProjects([
 			name: 'The nine Muses',
 			caption: 'Imagine delle noue Muse',
 			page: 48,
-			width: 1316,
-			height: 930,
 		},
 	},
 	{
@@ -42,8 +38,6 @@ export default parseProjects([
 			name: 'Mercury & Minerva',
 			caption: 'Imagini di Mercurio, & di Minerua',
 			page: 318,
-			width: 900,
-			height: 1260,
 		},
 	},
 	{
@@ -65,8 +59,6 @@ export default parseProjects([
 			name: 'Aurora',
 			caption: "Imagine dell'Aurora",
 			page: 89,
-			width: 1355,
-			height: 956,
 		},
 	},
 	{
@@ -92,8 +84,6 @@ export default parseProjects([
 			name: 'The Hours',
 			caption: 'Imagini delle Hore dette anco da alcuni Gratie',
 			page: 493,
-			width: 930,
-			height: 1282,
 		},
 	},
 	{
@@ -106,8 +96,6 @@ export default parseProjects([
 			name: 'Nemesis',
 			caption: 'Imagine della dea Nemesi',
 			page: 409,
-			width: 944,
-			height: 1376,
 		},
 	},
 	{
@@ -128,8 +116,6 @@ export default parseProjects([
 			name: 'Genius',
 			caption: 'Imagini del Genio buono & cattiuo',
 			page: 398,
-			width: 1325,
-			height: 964,
 		},
 	},
 ])

@@ -31,7 +31,7 @@ a:hover { text-decoration-thickness: 2px; }
 .frame {
   position: relative;
   width: 100%;
-  max-width: calc(var(--w) + 2.5rem + 2px);
+  max-width: calc(var(--w) / 2 + 2.5rem + 2px); /* a 1-bit plate shows at no more than half its pixel width */
   padding: 1.6rem 1.25rem 1.25rem;
   border: 1px solid var(--lilac);
   box-shadow: inset 0 0 0 3px var(--paper), inset 0 0 0 4px var(--lilac);
@@ -70,7 +70,7 @@ a:hover { text-decoration-thickness: 2px; }
 /* ---------- woodcuts: a 1-bit mask in the accent colour, so dark mode works by itself ---------- */
 .art { display: none; }
 @supports (mask-image: none) {
-  .art { position: relative; display: block; width: 100%; background: var(--accent); mask: var(--art) center / contain no-repeat; }
+  .art { position: relative; display: block; width: 100%; aspect-ratio: var(--ratio); background: var(--accent); mask: var(--art) center / contain no-repeat; }
   /* two marble layers inside the mask: ::before for scrolling, ::after for hover and focus, so the two never fight */
   .art::before, .art::after { content: ""; position: absolute; inset: 0; background: var(--marble); opacity: 0; }
 }
@@ -139,7 +139,7 @@ pre code span { white-space: nowrap; }
     height: 100%;
     pointer-events: none;
     background: var(--print);
-    mask: var(--god) right -2rem top -1.5rem / 736px auto no-repeat, linear-gradient(90deg, transparent, #000 8rem);
+    mask: var(--art) right -2rem top -1.5rem / 736px auto no-repeat, linear-gradient(90deg, transparent, #000 8rem);
     mask-composite: intersect;
   }
 }

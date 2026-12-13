@@ -35,6 +35,7 @@ const Layout = ({ title, children }: LayoutProps) => (
 			/>
 			<link rel='stylesheet' href='/styles/tokens.css' />
 			<link rel='stylesheet' href='/styles/site.css' />
+			<link rel='stylesheet' href='/styles/woodcuts.css' />
 		</head>
 		<body>
 			<nav className='wrap topbar' aria-label='Site'>

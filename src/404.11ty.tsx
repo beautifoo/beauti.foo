@@ -1,5 +1,6 @@
 import { page } from './_components/Layout'
 import { Wordmark } from './_components/Wordmark'
+import { woodcuts } from './lib/woodcut'
 
 // Cloudflare serves this file for any path with no file, at any depth
 export const data = { permalink: '/404.html' }
@@ -11,9 +12,8 @@ export const render = () =>
 			<main>
 				<section className='hero rise' aria-labelledby='lost'>
 					<div
-						className='god'
+						className={`god ${woodcuts.iris.className}`}
 						aria-hidden='true'
-						style={{ '--god': 'url(/art/iris.png)' }}
 					/>
 					<div className='wrap hero-text'>
 						<h1 className='lost' id='lost'>
