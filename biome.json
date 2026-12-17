@@ -22,7 +22,10 @@
 								"deniedGlobals": {
 									"Bun": "The Worker runs in Cloudflare's runtime, not Bun.",
 									"process": "The Worker runs in Cloudflare's runtime, not Node.",
-									"Buffer": "The Worker runs in Cloudflare's runtime, not Node."
+									"Buffer": "The Worker runs in Cloudflare's runtime, not Node.",
+									"__dirname": "The Worker runs in Cloudflare's runtime, not Node.",
+									"__filename": "The Worker runs in Cloudflare's runtime, not Node.",
+									"setImmediate": "The Worker runs in Cloudflare's runtime, not Node."
 								}
 							}
 						}
