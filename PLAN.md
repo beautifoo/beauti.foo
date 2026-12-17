@@ -319,8 +319,8 @@ src/styles/*.css                # light-dark() tokens, color-scheme: light dark
       - A Hero component, from the architecture review of 2026-12-13. It holds the section, the woodcut box, the wordmark, "See the projects" and the rise. A page gives only its woodcut, its heading and its second link. The box and mask offsets (2rem, 15rem) are set once each. The 404 page moves to it in the same step.
       - On the landing page the wordmark is the heading, with no link (see Wordmark).
       - Check the temple as Saturn was checked: even dots at 14 widths from 360 to 1920 px, at 2x and 3x, and the contrast of the text over its print in both schemes.
-4. **Outside this repo,** each with my go first: the `beautifoo/.github` repo with SECURITY.md, and private vulnerability reporting on for every public repo.
-5. **Publish,** with my go: create the public `beautifoo/beauti.foo` repo and push. Then turn on private vulnerability reporting for it.
+4. **Outside this repo,** each with my go first: the `beautifoo/.github` repo with SECURITY.md, and private vulnerability reporting on for every public repo. Done 2026-12-18.
+5. **Publish,** with my go: create the public `beautifoo/beauti.foo` repo and push. Then turn on private vulnerability reporting for it. Done 2026-12-18.
 6. **My steps in Cloudflare and elsewhere,** in this order:
    - Turn off the Cloudflare features listed under Privacy, and set the crawler settings listed under Fixed files. The zone already exists, so this comes before the first deploy.
    - Set up `privacy@beauti.foo` in iCloud+ Custom Email Domain, as under Hosting. It needs only DNS records, so it also comes before the first deploy. The privacy page then never names an address that bounces.
