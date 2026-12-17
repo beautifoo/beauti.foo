@@ -1,3 +1,4 @@
+import { readdir } from 'node:fs/promises'
 import { basename, join, relative } from 'node:path'
 import angerona from '../../public/art/angerona.png' with { type: 'file' }
 import auroraBand from '../../public/art/aurora-band.png' with { type: 'file' }
@@ -60,6 +61,27 @@ export const woodcuts = {
 	skills: await load(skills),
 	'temple-of-letters': await load(templeOfLetters),
 	vulcan: await load(vulcan),
+}
+
+// a key that loads another woodcut's file would show the wrong picture
+const misnamed = Object.entries(woodcuts).filter(
+	([name, { url }]) => url !== `/art/${name}.png`,
+)
+if (misnamed.length > 0) {
+	throw new Error(
+		`Each woodcut's name must match its file: ${misnamed.map(([name, { url }]) => `${name} loads ${url}`).join(', ')}`,
+	)
+}
+
+// public/ is copied as it is, so a PNG with no import would ship unused
+const unused = (await readdir(join(publicDir, 'art'))).filter(
+	(file) =>
+		file.endsWith('.png') && !Object.hasOwn(woodcuts, basename(file, '.png')),
+)
+if (unused.length > 0) {
+	throw new Error(
+		`Every PNG in public/art/ needs an import in src/lib/woodcut.ts: ${unused.join(', ')}`,
+	)
 }
 
 export type WoodcutName = keyof typeof woodcuts

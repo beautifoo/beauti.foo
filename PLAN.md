@@ -158,7 +158,8 @@ public/favicon.svg public/favicon.png  # the bf tile; the SVG with outlined glyp
 public/share.png                # the 1200x630 share image, with Felicity
 public/art/<name>.png           # every woodcut, dithered: one plate per project (named by its id), the two hero
                                 # woodcuts, the band's Aurora, the three pair pictures and the seal's medallion
-src/lib/woodcut.ts              # imports every woodcut PNG and reads its size at build
+src/lib/woodcut.ts              # imports every woodcut PNG and reads its size at build; a key that names another
+                                # file, or a PNG in public/art/ with no import, stops the build
 src/woodcuts.11ty.tsx           # writes /styles/woodcuts.css: one class per woodcut
 src/lib/project.ts              # Valibot schema and its InferOutput type
 src/_data/projects.ts           # the seven projects, parsed with the schema
