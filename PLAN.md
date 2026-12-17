@@ -24,6 +24,7 @@ The site has a real dependency: angerona's `Cargo.toml` sets `homepage = "https:
 - **Privacy page (`/privacy/`):** plain text in the projects page's layout, with a short summary at the top. Its contents are under Privacy below. No mockup yet.
   - The text column is at most 34em wide, like a project entry: about 57 characters of Courier Prime. At the full page width, one line would hold about 108.
 - **Footer on every page:** Profiles and Support columns, then the mark, the copyright line ("Copyright (c) 2026 Lorenzo Pieri."), the Legal notice (my name and the GitHub org), a "Privacy" link and the Colophon (the woodcut credit and the woodcut note). It makes no licence claim, because camena has no licence yet. Each link in the columns shows once its account exists. The Support column shows once Liberapay exists.
+  - The mark links to `/` on every page, the landing page too, as in the mockups. Only the wordmark skips the self-link. So the page shell doesn't need the current page (architecture review idea C, dropped 2026-12-17).
 - **Page titles:** each page has its own `<title>`: `beautifoo` on the landing page, `Projects – beautifoo`, `Privacy – beautifoo` and `Page not found – beautifoo`.
 
 **Look**
@@ -115,7 +116,7 @@ The site has a real dependency: angerona's `Cargo.toml` sets `homepage = "https:
 - **Project ids** are the repo names: `angerona`, `camena`, `jsonresume-theme-quill`, `marp-theme-aurora`, `pomodoro`, `quell`, `skills`. One value gives the anchor, the redirect and the woodcut.
 - **Entries don't over-claim.** No versions, no badges. A project with no install line shows "Not released yet" (angerona, camena, quell). camena's repo is private, so its name has no link. homebrew-tap gets no entry.
 - **Gods in reserve** for new projects, from my favourites in the book: Aesculapius (p. 74), Salus (p. 81), Serapis (p. 70), Diana Cinthia (p. 100), Jupiter (p. 137), Juno Lucina (p. 161), the three Fates (p. 270), Peace (p. 286), Mars (p. 351), Discord (p. 357), Victory (p. 360), Typhon (p. 387), Fortune (p. 405), happy and sad Fortune (p. 407), Scythian Fortune (p. 425), two Victories (p. XX), Victory crowning (p. XXII), a haloed monk (p. XL) and a bodhisattva (p. LXII). Also the plates on pp. 55, 170, 203, 212, 264, 278, 369 and 481, and Iris (p. 165), who left the 404 page on 2026-12-13. Janus is kept for LRNZ09/janus.
-- **No analytics, no tests.** The data and every woodcut file are checked at build, and tsc checks the code.
+- **No analytics, no tests.** The data and every woodcut file are checked at build, and tsc checks the code. There is no after-build check over `_site` either (architecture review idea D, dropped 2026-12-17). The Woodcut module covers the art paths, and the greps under Verification cover the rest. Run them again after step 3.7.
 - **I delete privacy mail after 90 days at the latest,** by hand in iCloud Mail, and then empty the Trash, because iCloud keeps deleted mail there for 30 days. That leaves time to answer a request (one month under the GDPR, 30 days under the FADP) and to keep a record of it.
 
 ## Cost
@@ -162,7 +163,7 @@ src/woodcuts.11ty.tsx           # writes /styles/woodcuts.css: one class per woo
 src/lib/project.ts              # Valibot schema and its InferOutput type
 src/_data/projects.ts           # the seven projects, parsed with the schema
 src/_data/links.ts              # profile and Support URLs; a link renders only when its URL is set
-src/_components/*.tsx           # Layout, Wordmark, Plate, Footer
+src/_components/*.tsx           # Layout, Wordmark, Plate, Footer, Hero
 src/index.11ty.tsx              # landing page
 src/projects.11ty.tsx           # projects page, /projects/
 src/404.11ty.tsx                # /404.html
@@ -314,6 +315,9 @@ src/styles/*.css                # light-dark() tokens, color-scheme: light dark
       - `feat:` Saturn on the 404 page, at 640 px. Iris leaves `public/art/` for the reserve.
       - `feat:` the landing page's woodcuts: the temple, the band's Aurora, the three pair pictures and the medallion, unused until step 3.7.
    7. `feat:` the landing page, after angerona's release. It maps the landing page's sizes (pair headings, band line, coin) onto the type scale, and drops the temporary `/` line from `_redirects`.
+      - A Hero component, from the architecture review of 2026-12-13. It holds the section, the woodcut box, the wordmark, "See the projects" and the rise. A page gives only its woodcut, its heading and its second link. The box and mask offsets (2rem, 15rem) are set once each. The 404 page moves to it in the same step.
+      - On the landing page the wordmark is the heading, with no link (see Wordmark).
+      - Check the temple as Saturn was checked: even dots at 14 widths from 360 to 1920 px, at 2x and 3x, and the contrast of the text over its print in both schemes.
 4. **Outside this repo,** each with my go first: the `beautifoo/.github` repo with SECURITY.md, and private vulnerability reporting on for every public repo.
 5. **Publish,** with my go: create the public `beautifoo/beauti.foo` repo and push. Then turn on private vulnerability reporting for it.
 6. **My steps in Cloudflare and elsewhere,** in this order:
