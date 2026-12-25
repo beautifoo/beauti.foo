@@ -7,7 +7,13 @@ export default parseProjects([
 		repo: 'public',
 		description:
 			"A pre-push hook for git. Before a push, it checks that nothing in it names you: your emails (when the repo is public), your home path, your login name or your machine's name.",
-		install: [],
+		install: [
+			{
+				label: 'With Homebrew, on an Apple silicon Mac or Linux:',
+				kind: 'command',
+				lines: ['brew install beautifoo/tap/angerona'],
+			},
+		],
 		god: {
 			name: 'Angerona',
 			caption: 'Imagine della Dea Angerona',
