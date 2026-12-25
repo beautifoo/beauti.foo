@@ -168,10 +168,11 @@ pre code span { white-space: nowrap; }
 .band { position: relative; overflow: clip; margin-top: var(--space-section); background: var(--wash); container-type: inline-size; }
 .band .wrap { position: relative; z-index: 1; display: grid; align-items: center; min-height: 26rem; }
 .band p { max-width: 11em; margin: 0; font: 400 var(--text-banner)/1 var(--sc); }
-/* the line ends where Aurora's box starts, so no dot sits under it: the band's width (cqw), less her box, the wrap's side margin and the gutter.
+/* the line ends at most 0.5rem into Aurora's fade, where her dots are at most 1/8 strength, so its contrast holds:
+   the band's width (cqw), less her box, the wrap's side margin and the gutter.
    A value with var() is no fallback for the line above, so it needs its own @supports */
 @supports (width: 1cqw) {
-  .band p { max-width: min(11em, (100cqw + min(100cqw, 75rem)) / 2 - min(var(--w), 34cqw) - var(--pad)); }
+  .band p { max-width: min(11em, (100cqw + min(100cqw, 75rem)) / 2 - min(var(--w), 34cqw) - var(--pad) + 0.5rem); }
 }
 .band-art { display: none; }
 @supports (mask-image: none) {
