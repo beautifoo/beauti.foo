@@ -14,6 +14,7 @@ The site has a real dependency: angerona's `Cargo.toml` sets `homepage = "https:
 - **Landing page (`/`):** a hero, a band, three picture-and-text pairs, then the seal. It doesn't list the projects, because the projects page does.
   - Hero: the wordmark, the one line, "See the projects" and a GitHub link. The dithered Temple of the god of letters (second part, p. XXXVI) fills the right side. Picked on 2026-12-13 from a rendered comparison of woodcuts with a full background. Saturn was there before, but he is nude in front.
   - Band: "Made for my own work, shared for yours." on a pastel wash, with the dithered Aurora.
+    - The line ends at most 0.5rem into Aurora's fade, where her dots are at most 1/8 strength. Laid out as in the mockup, it ran onto her raised arm, down to 1.3:1 at 1440 px in dark. The build caps its width with container units. From about 1290 to 1950 px it wraps to three lines, where the mockup has two. Its contrast is 10.9:1 or more from 1080 to 2100 px (measured 2026-12-25).
   - Pairs: "Open source" with Concord, "Made with care" with Vulcan, and "Ideas welcome" with Minerva. The pictures alternate sides, starting on the left.
   - Seal: a ring that reads "READ IT * FORK IT * CHANGE IT *", inside an orbit of thin rules, around a coin with the "bf" mark. The back of the coin is the Aurora medallion.
     - The stars are IM Fell DW Pica's italic asterisk, a six-arm star, at 1.5x and lowered to the middle of the letters with `dy="0.45em"`. Every engine supports `dy`; Firefox 162 ignores `baseline-shift` on these stars. The site's own font draws them, so every system shows the same star. ✦ is in none of the fonts. Picked on 2026-12-10 from a rendered comparison.
@@ -114,9 +115,9 @@ The site has a real dependency: angerona's `Cargo.toml` sets `homepage = "https:
 ## Defaults (open to change)
 
 - **Project ids** are the repo names: `angerona`, `camena`, `jsonresume-theme-quill`, `marp-theme-aurora`, `pomodoro`, `quell`, `skills`. One value gives the anchor, the redirect and the woodcut.
-- **Entries don't over-claim.** No versions, no badges. A project with no install line shows "Not released yet" (angerona, camena, quell). camena's repo is private, so its name has no link. homebrew-tap gets no entry.
+- **Entries don't over-claim.** No versions, no badges. A project with no install line shows "Not released yet" (camena, quell). camena's repo is private, so its name has no link. homebrew-tap gets no entry.
 - **Gods in reserve** for new projects, from my favourites in the book: Aesculapius (p. 74), Salus (p. 81), Serapis (p. 70), Diana Cinthia (p. 100), Jupiter (p. 137), Juno Lucina (p. 161), the three Fates (p. 270), Peace (p. 286), Mars (p. 351), Discord (p. 357), Victory (p. 360), Typhon (p. 387), Fortune (p. 405), happy and sad Fortune (p. 407), Scythian Fortune (p. 425), two Victories (p. XX), Victory crowning (p. XXII), a haloed monk (p. XL) and a bodhisattva (p. LXII). Also the plates on pp. 55, 170, 203, 212, 264, 278, 369 and 481, and Iris (p. 165), who left the 404 page on 2026-12-13. Janus is kept for LRNZ09/janus.
-- **No analytics, no tests.** The data and every woodcut file are checked at build, and tsc checks the code. There is no after-build check over `_site` either (architecture review idea D, dropped 2026-12-17). The Woodcut module covers the art paths, and the greps under Verification cover the rest. Run them again after step 3.7.
+- **No analytics, no tests.** The data and every woodcut file are checked at build, and tsc checks the code. There is no after-build check over `_site` either (architecture review idea D, dropped 2026-12-17). The Woodcut module covers the art paths, and the greps under Verification cover the rest. They passed again after step 3.7, on 2026-12-25.
 - **I delete privacy mail after 90 days at the latest,** by hand in iCloud Mail, and then empty the Trash, because iCloud keeps deleted mail there for 30 days. That leaves time to answer a request (one month under the GDPR, 30 days under the FADP) and to keep a record of it.
 
 ## Cost
@@ -185,7 +186,7 @@ src/styles/*.css                # light-dark() tokens, color-scheme: light dark
 
 | id | install |
 |---|---|
-| angerona | none: "Not released yet" |
+| angerona | `brew install beautifoo/tap/angerona`, labelled "With Homebrew, on an Apple silicon Mac or Linux:", as in its README. Not its cargo line: that names a version. |
 | camena | none: "Not released yet". No repo link: the repo is private. |
 | jsonresume-theme-quill | `npm install jsonresume-theme-quill` |
 | marp-theme-aurora | a line saying where it goes, then the raw `main` theme URL |
@@ -250,11 +251,12 @@ src/styles/*.css                # light-dark() tokens, color-scheme: light dark
   - The upright Aurora at 1134x800, for the band. The pair pictures at 480 px. The seal's medallion at 145 px. Felicity at 550 px, for the share image.
 - Every dithered mask gets `image-rendering: pixelated`. Without it, a 2x or 3x screen blends neighbouring dots when it scales the mask up. Picked on 2026-12-10 from a rendered comparison in Chromium.
   - With `pixelated`, a woodcut edge inside the box, or a box on fractional pixels, makes the dots uneven. So the hero's box keeps every edge of its woodcut outside it, and sits on whole pixels: `width: round(min(var(--w) - 2rem, 56%), 1px)` and `height: round(100%, 1px)`. The rounded widths sit in an `@supports (width: round(1%, 1px))` block: a width with `var()` always wins the cascade, so a plain line before it is no fallback, and a browser without `round()` would draw the god 0 px wide. On phones the box, not the mask, moves down 5rem, so the top edge stays outside too. The caps come from `--w`, in px: with rem, a larger default font puts the edge back inside. A Chromium render on 2026-12-13 gave even dots at 14 widths from 360 to 1920 px, at 2x and 3x, with Saturn at 640.
+  - The band and the pairs need whole pixels too. The page gutter (`--pad`) and the band's Aurora box are rounded to whole px, each in the same kind of `@supports` block. Without that, the pairs came out 97.3 to 99.4% even at 412, 430 and 1086 px, and the band at 1086, 1366, 1440 and 1920 px. A Chromium render on 2026-12-25 gave even dots for the temple, the band, the three pairs and Saturn, at 15 widths from 360 to 1920 px, at 2x and 3x.
   - Where the width cap applies (windows of about 1086 px and wider, at 640), the box starts at the woodcut's left edge, so the fade covers its first 128 px and hides the hard crop line. In narrower windows the box crops the woodcut's left side, and the fade softens that cut. Picked on 2026-12-11 for Saturn at 736; the geometry is the same at 640.
   - With motion on, the plates' drift is rounded to whole px, like the hero's lag. A plate that stopped mid-drift sat between pixels, and its dots blurred.
 - Chosen by measuring each variant, lightly blurred, against the smooth woodcut: four tones and no extra softening came closest.
 
-**Tokens** (from `docs/mockups/plate.css`). Checked on 2026-12-10 with the WCAG 2 formula: every text pair passes 4.5:1 in both schemes. The lowest token pair is soft on mist, 6.7:1 in light. Text on the wash, on the woodcut behind the hero and on the install box passes too. Text over the hero's print goes lowest: 4.95:1 for "Go home" on the 404 page, in dark at 390 px, with Saturn at 640 (measured 2026-12-13). The print's dark tints could go up to 43% before a pair dropped under 4.5:1, measured with Saturn at 736 on 2026-12-10. The APCA audit from the Manual round is not redone yet.
+**Tokens** (from `docs/mockups/plate.css`). Checked on 2026-12-10 with the WCAG 2 formula: every text pair passes 4.5:1 in both schemes. The lowest token pair is soft on mist, 6.7:1 in light. Text on the wash, on the woodcut behind the hero and on the install box passes too. Text over the hero's print goes lowest: 4.92:1 for "GitHub" on the landing page, in dark at 360 px, with the temple at 640, and 4.94:1 for "Go home" on the 404 page, with Saturn (measured 2026-12-25 at 14 widths from 360 to 1920 px; 4.95:1 on 2026-12-13). The print's dark tints could go up to 43% before a pair dropped under 4.5:1, measured with Saturn at 736 on 2026-12-10. The APCA audit from the Manual round is not redone yet.
 
 | Token | Light | Dark |
 |---|---|---|
@@ -272,7 +274,9 @@ src/styles/*.css                # light-dark() tokens, color-scheme: light dark
 | print (the hero woodcut on the landing and 404 pages, in place of the accent) | `#f4b6d8` → `#c9b8f2` → `#a6e1e8` at 85% | `#ff71ce` → `#c8b6ff` → `#01cdfe` at 40% |
 | tile (favicon, fixed file) | `#6f2563` | `#6f2563` |
 
-**Type and spacing scales.** The tokens above cover colour only, and the mockup uses 19 font sizes and several near-equal gaps. The build adds two scales as tokens: type (caption, body, lead, section, display, hero) and spacing (tight, block, section, page). The fluid steps keep `clamp()`. Every size in plate.css maps onto a step, and near-equal values merge. A render against the mockup checks the result.
+**Type and spacing scales.** The tokens above cover colour only, and the mockup uses 19 font sizes and several near-equal gaps. The build adds two scales as tokens: type (caption, body, lead, section, title, banner, emblem, display, hero) and spacing (tight, block, section, page). The fluid steps keep `clamp()`. Every size in plate.css maps onto a step, and near-equal values merge. A render against the mockup checks the result.
+- The landing page added title (the pair headings), banner (the band line) and emblem (the coin's mark) on 2026-12-25. None merged. banner and emblem come within 7% of each other at 1280 px, but they are 33% apart at 768 px. The other new steps are 17% or more from their neighbours at every width from 390 to 1920 px. The pair text uses lead.
+- The seal's ring text stays off the scale: it is 18.4 px in the ring's own units, so it scales with the seal and keeps to its measured offsets.
 
 **Do not copy** from the reference sites: their wing mark, artwork or brand names, their `#0000f2` on `#f2f2f2`, their `#1 Verb` numbering or `// comment` captions, or the "Aeonik Fono" font. nousresearch.com gave the idea for the seal in an orbit, the band and the pairs. Copy none of its marks, art or words.
 
@@ -283,7 +287,7 @@ src/styles/*.css                # light-dark() tokens, color-scheme: light dark
   - Without `run_worker_first`, a browser gets the 404 page at security.txt. From the 2025-04-01 compatibility date on, a browser page load (`Sec-Fetch-Mode: navigate`) for a path with no file skips the Worker. curl sends no `Sec-Fetch-Mode` header, so a plain curl check still passes. The array form needs Wrangler 4.20 or later.
 - `wrangler.jsonc`: `name: beauti-foo`, `main: src/worker.ts`, `compatibility_date`, `assets.directory: ./_site`, `assets.binding: "ASSETS"`, `assets.not_found_handling: "404-page"`, `assets.run_worker_first: ["/.well-known/security.txt"]`, `routes: [{ pattern: "beauti.foo", custom_domain: true }]`, `workers_dev: false`, `preview_urls: false`, `observability: { enabled: true }` (Worker logs, kept 7 days). Committing it means Workers Builds never runs its automatic configuration. `compatibility_date` is the day of the commit that adds the file. Wrangler refuses to deploy without it.
 - Build command: `bun run check && bun run build`. Deploy command: `bunx wrangler deploy`.
-- `public/_redirects`: `/projects/:name /projects/#:name 302`. Until the landing page ships, also `/ /projects/ 302` (step 3.4).
+- `public/_redirects`: `/projects/:name /projects/#:name 302`.
 - `www` gets a proxied AAAA `100::` record and a Redirect Rule `http*://www.*` to `https://${2}` (301).
 - No rate-limiting rule. Requests to static assets are free and unlimited, and DDoS protection is always on. On Free, a rate-limiting rule also counts each check a browser makes for a changed file. So it can block a visitor who clicks quickly.
 - Bluesky: a TXT record `_atproto` with the org account's `did=…` value.
@@ -319,6 +323,7 @@ src/styles/*.css                # light-dark() tokens, color-scheme: light dark
       - A Hero component, from the architecture review of 2026-12-13. It holds the section, the woodcut box, the wordmark, "See the projects" and the rise. A page gives only its woodcut, its heading and its second link. The box and mask offsets (2rem, 15rem) are set once each. The 404 page moves to it in the same step.
       - On the landing page the wordmark is the heading, with no link (see Wordmark).
       - Check the temple as Saturn was checked: even dots at 14 widths from 360 to 1920 px, at 2x and 3x, and the contrast of the text over its print in both schemes.
+      - Done 2026-12-25, with angerona's `brew install` line. angerona v0.1.0 shipped on 2026-12-14 (UTC), before the site was live.
 4. **Outside this repo,** each with my go first: the `beautifoo/.github` repo with SECURITY.md, and private vulnerability reporting on for every public repo. Done 2026-12-18.
 5. **Publish,** with my go: create the public `beautifoo/beauti.foo` repo and push. Then turn on private vulnerability reporting for it. Done 2026-12-18.
 6. **My steps in Cloudflare and elsewhere,** in this order:
@@ -329,14 +334,14 @@ src/styles/*.css                # light-dark() tokens, color-scheme: light dark
    - If the deploy can't create the Custom Domain from `routes`, add it in the dashboard.
    - Add the `www` record and Redirect Rule.
    - Wait until the edge certificate shows Active.
-   - Run the live checks under Verification, then release angerona. Its entry then gets its `brew install` line, and the landing page (step 3.7) follows.
+   - Run the live checks under Verification. angerona's formula already links its homepage to `https://beauti.foo/projects/angerona`, so `brew home angerona` opens a page that doesn't load until this step.
    - Create the Liberapay account and the Bluesky org account, add the `_atproto` record, and send the X, Mastodon and GitHub handles.
 
 ## Verification
 
 - **Build:** `bun run check && bun run build` passes. One broken entry in `projects.ts` stops the build with an error that names it.
 - **Locally,** after a build, run `bunx wrangler dev` (the Eleventy dev server ignores `_redirects`):
-  - `/projects/` returns 200. `/` returns 302 to `/projects/` until the landing page exists, then 200.
+  - `/projects/` and `/` return 200.
   - `/projects/angerona` returns 302 to `/projects/#angerona`.
   - `/nope` returns 404 with the 404 page, and `/a/b/c` does too, with its styles.
   - `/.well-known/security.txt` returns 200 as `text/plain`, with an `Expires` about 11 months ahead. It does so also with `-H 'Sec-Fetch-Mode: navigate'`, the header a browser sends.
@@ -345,7 +350,7 @@ src/styles/*.css                # light-dark() tokens, color-scheme: light dark
   - Every `og:image` in `_site` starts with `https://`.
   - `grep -rn 'href="#"' _site` finds nothing.
 - **Live:**
-  - `curl -sI https://beauti.foo/` returns 302 to `/projects/` until the landing page ships, then 200.
+  - `curl -sI https://beauti.foo/` returns 200.
   - `curl -sI https://beauti.foo/projects/angerona` returns 302.
   - `curl -sI -H 'Sec-Fetch-Mode: navigate' https://beauti.foo/.well-known/security.txt` returns 200.
   - `curl -sI https://www.beauti.foo/` returns 301 to the apex.
@@ -376,7 +381,6 @@ src/styles/*.css                # light-dark() tokens, color-scheme: light dark
 - **Fractional pixel ratios.** On a screen with a ratio such as 2.625, crisp dots come out 2 or 3 device px wide, not all the same. A Chromium render on 2026-12-10 still found them closer to the 1x look than `auto`, which blurs about 17% of the pixels into in-between tones. Pixelated only at whole ratios gained nothing either. So there are no extra copies for those ratios.
 - **The scan is a Google Books scan.** Google's own PDFs ask readers to use the files for "personal, non-commercial purposes" and not to remove the "Digitized by Google" watermark. These are requests, not licence terms, and this Internet Archive copy doesn't carry them. Its only rights field is Public Domain Mark 1.0, which allows even commercial use. The crops leave out the watermark, so the credit names Google. The Liberapay link takes donations for the code, with no rewards. It's my own site and no woodcut is sold, so I read the use as personal and non-commercial. That's my reading, not Google's.
 - **Italian heritage law has its own test.** The woodcuts come from the Biblioteca Nazionale Centrale di Roma's copy. Italy's Cultural Heritage Code (art. 108, c. 3-bis) frees the sharing of images of cultural goods from permission and fees when it's not for profit, serves aims such as creative expression, and leaves the images unfit for reuse for profit. I haven't checked whether it applies here, or how it treats the donation link and the Public Domain Mark.
-- **angerona's entry needs a `brew install` line** once its formula ships.
 - **Cloudflare turns new features on by default** (Speed Brain and Web Analytics both are). Rerun the live privacy check after Cloudflare announces a speed or security feature, and at least once a year.
 - **Some Cloudflare defaults are unclear in its docs:** Network Error Logging on a new zone, and whether Web Analytics injects into Worker responses. The live check decides.
 - **The privacy contact hangs on one consumer Apple account.** If I drop to the free plan, Apple says iCloud+ features, Custom Email Domain among them, end with the billing period. It doesn't say whether mail to `privacy@` then bounces while the MX still points at Apple. Mail also stops arriving when iCloud storage is full. Keep iCloud+ paid with storage to spare, and update the privacy page if the mail host changes.
