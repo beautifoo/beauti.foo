@@ -186,9 +186,10 @@ pre code span { white-space: nowrap; }
 @supports (width: round(1%, 1px)) {
   .band-art { width: round(min(var(--w), 34%), 1px); }
 }
+/* phones: Aurora takes the band's lower 13rem, and the line keeps 2rem clear of her, so a larger font pushes her down */
 @media (max-width: 42rem) {
-  .band .wrap { align-items: start; padding-block: 2rem; }
-  .band-art { inset: 50% 0 0; width: 100%; }
+  .band .wrap { align-items: start; padding-block: 2rem 15rem; }
+  .band-art { inset: auto 0 0; width: 100%; height: 13rem; }
   .band p { max-width: 11em; }
 }
 
