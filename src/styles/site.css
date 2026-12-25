@@ -73,7 +73,7 @@ a:hover { text-decoration-thickness: 2px; }
   /* pixelated: a 2x or 3x screen keeps each dot square instead of blending it */
   .art { position: relative; display: block; width: 100%; aspect-ratio: var(--ratio); background: var(--accent); mask: var(--art) center / contain no-repeat; image-rendering: pixelated; }
   /* two marble layers inside the mask: ::before for scrolling, ::after for hover and focus, so the two never fight */
-  .art::before, .art::after { content: ""; position: absolute; inset: 0; background: var(--marble); opacity: 0; }
+  .art::before, .art::after, .pic-art::before { content: ""; position: absolute; inset: 0; background: var(--marble); opacity: 0; }
 }
 :is(.project:hover, .project:focus-within, .project:target) .art::after { opacity: 1; }
 
@@ -163,6 +163,65 @@ pre code span { white-space: nowrap; }
   .god { width: round(min(var(--w) - var(--crop-x), var(--share)), 1px); }
 }
 
+/* ---------- landing page: the band, three picture-and-text pairs, the seal ---------- */
+/* the band: one line on a pastel wash, with Aurora cropped, never scaled, so each dot stays one pixel. She doesn't move */
+.band { position: relative; overflow: clip; margin-top: var(--space-section); background: var(--wash); container-type: inline-size; }
+.band .wrap { position: relative; z-index: 1; display: grid; align-items: center; min-height: 26rem; }
+.band p { max-width: 11em; margin: 0; font: 400 var(--text-banner)/1 var(--sc); }
+/* the line ends where Aurora's box starts, so no dot sits under it: the band's width (cqw), less her box, the wrap's side margin and the gutter.
+   A value with var() is no fallback for the line above, so it needs its own @supports */
+@supports (width: 1cqw) {
+  .band p { max-width: min(11em, (100cqw + min(100cqw, 75rem)) / 2 - min(var(--w), 34cqw) - var(--pad)); }
+}
+.band-art { display: none; }
+@supports (mask-image: none) {
+  /* her left crop edge fades into the wash */
+  .band-art { position: absolute; inset: 0 0 0 auto; display: block; width: min(var(--w), 34%); background: var(--accent); mask: var(--art) right -20px top -30px / var(--w) auto no-repeat, linear-gradient(90deg, transparent, #000 4rem); mask-composite: intersect; image-rendering: pixelated; }
+}
+/* whole pixels, as for the hero's box, or her dots come out uneven; only where round() takes mixed units */
+@supports (width: round(1%, 1px)) {
+  .band-art { width: round(min(var(--w), 34%), 1px); }
+}
+@media (max-width: 42rem) {
+  .band .wrap { align-items: start; padding-block: 2rem; }
+  .band-art { inset: 50% 0 0; width: 100%; }
+  .band p { max-width: 11em; }
+}
+
+/* the pairs: the pictures alternate sides, starting on the left */
+.mission { display: grid; gap: var(--space-section); margin-top: var(--space-section); }
+.pair { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-block); align-items: center; }
+.pair h2 { margin: 0 0 var(--space-tight); font: 400 var(--text-title)/1.2 var(--sc); color: var(--accent); }
+.pair p { max-width: 30ch; margin: 0; font-size: var(--text-lead); line-height: 1.5; }
+@media (min-width: 52rem) {
+  .pair { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 3rem; }
+  .pair:nth-child(even) .pic { order: 2; }
+}
+.pic { display: none; }
+@supports (mask-image: none) {
+  .pic { display: block; justify-self: center; max-width: 100%; overflow: clip; padding: 1.25rem; background: var(--wash); }
+  /* cropped, never scaled: a narrow screen cuts the picture's right side. The parentheses keep "w / h" in one piece */
+  .pic-art { position: relative; width: var(--w); max-width: 100%; height: calc(var(--w) / (var(--ratio))); background: var(--accent); mask: var(--art) left top / var(--w) auto no-repeat; image-rendering: pixelated; }
+}
+
+/* the seal in its orbit. clip: the orbit turns with the scroll, and its square's corners would widen the page on phones */
+.orbit-wrap { position: relative; display: grid; place-items: center; width: min(100% - 2 * var(--pad), 40rem); aspect-ratio: 1; margin: var(--space-page) auto 0; overflow: clip; }
+.orbit-wrap > *, .seal > * { grid-area: 1 / 1; }
+.orbit { width: 100%; height: 100%; fill: none; stroke: var(--lilac); }
+.seal { position: relative; display: grid; place-items: center; width: min(60%, 17rem); aspect-ratio: 1; border-radius: 50%; background: var(--paper); transform: perspective(700px) rotateY(18deg) rotateX(8deg); }
+.ring { width: 100%; height: 100%; fill: none; stroke: var(--accent); }
+/* px here are the ring's own units: the letters scale with the seal and keep to their measured offsets */
+.ring text { fill: var(--accent); stroke: none; font: 400 18.4px var(--sc); letter-spacing: 0.12em; white-space: pre; }
+.ring .star { font: italic 400 1.5em var(--fell); }
+/* the coin: the bf mark on the front, Aurora's medallion on the back */
+.coin { width: 58%; aspect-ratio: 1; perspective: 600px; }
+.coin-turn, .coin-flip { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; }
+.seal:hover .coin-flip { transform: rotateY(180deg); }
+.face { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; border-radius: 50%; backface-visibility: hidden; color: var(--accent); }
+.front { font-size: var(--text-emblem); line-height: 1; }
+/* the medallion scales below its file width with the seal, and never above it */
+.back { transform: rotateY(180deg); background: var(--accent); mask: var(--art) center / min(92%, var(--w)) no-repeat; image-rendering: pixelated; }
+
 /* ---------- footer ---------- */
 footer { margin-top: var(--space-page); padding-block: 2.5rem 3rem; border-top: 1px solid var(--rule); font-size: var(--text-caption); }
 .columns { display: flex; flex-wrap: wrap; gap: 2rem 4rem; }
@@ -170,10 +229,10 @@ footer { margin-top: var(--space-page); padding-block: 2.5rem 3rem; border-top: 
 .columns ul { display: grid; gap: 0.3rem; margin: 0; padding: 0; list-style: none; }
 .credits { display: flex; gap: 1.25rem; align-items: start; margin-top: 2.5rem; color: var(--soft); }
 .credits p { max-width: 46em; margin: 0 0 var(--space-tight); }
-/* the bf mark, as on the favicon: "b" in IM Fell italic, "f" in Courier Prime bold */
+/* the bf mark, as on the favicon and the seal's coin: "b" in IM Fell italic, "f" in Courier Prime bold */
 .mark { display: inline-flex; flex: none; align-items: baseline; color: var(--accent); text-decoration: none; font-size: var(--text-section); line-height: 1; }
-.mark span:first-child { font-family: var(--fell); font-style: italic; }
-.mark span:last-child { font-family: var(--mono); font-weight: 700; font-size: 0.86em; }
+:is(.mark, .front) span:first-child { font-family: var(--fell); font-style: italic; }
+:is(.mark, .front) span:last-child { font-family: var(--mono); font-weight: 700; font-size: 0.86em; }
 
 /* ---------- motion ---------- */
 @media (prefers-reduced-motion: no-preference) {
@@ -184,6 +243,7 @@ footer { margin-top: var(--space-page); padding-block: 2.5rem 3rem; border-top: 
   .frame { transition: translate 0.25s ease, box-shadow 0.25s ease; }
   .frame::after { transition: opacity 0.25s ease, scale 0.35s ease; }
   .art::after { transition: opacity 0.35s ease; }
+  .coin-flip { transition: transform 0.6s ease; }
 
   /* one load moment, under a second */
   .rise { animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) 0.1s backwards; }
@@ -192,11 +252,15 @@ footer { margin-top: var(--space-page); padding-block: 2.5rem 3rem; border-top: 
     /* the hero's god sinks behind the text over the first 700 px of scroll, at 70% of its speed;
        the lag is a registered length rounded to whole px, so a dithered god keeps crisp dots */
     .god { animation: lag linear both; animation-timeline: scroll(root); animation-range: 0px 700px; translate: 0 round(var(--lag), 1px); }
-    /* plates drift up as they come into view; text never fades. Like the lag, the drift is rounded to whole px,
+    /* plates and pictures drift up as they come into view; text never fades. Like the lag, the drift is rounded to whole px,
        or a plate that stops mid-drift sits between pixels and its dots blur */
     .drift { animation: drift linear both; animation-timeline: view(); animation-range: entry 0% cover 35%; transform: translateY(round(var(--drift), 1px)); }
-    /* gods shimmer into marble as they come into view, then settle */
-    .art::before { animation: shimmer linear both; animation-timeline: view(); animation-range: entry 0% cover 45%; }
+    /* gods and pictures shimmer into marble as they come into view, then settle */
+    :is(.art, .pic-art)::before { animation: shimmer linear both; animation-timeline: view(); animation-range: entry 0% cover 45%; }
+    /* the seal's ring turns, its orbit turns the other way, and the coin turns over halfway to show Aurora */
+    .orbit { animation: orbit-turn linear both; animation-timeline: view(); animation-range: cover 0% cover 100%; }
+    .ring { animation: ring-turn linear both; animation-timeline: view(); animation-range: cover 0% cover 100%; }
+    .coin-turn { animation: coin-turn linear both; animation-timeline: view(); animation-range: entry 50% exit 50%; }
   }
 }
 @property --drift { syntax: "<length>"; inherits: false; initial-value: 0px; }
@@ -205,3 +269,6 @@ footer { margin-top: var(--space-page); padding-block: 2.5rem 3rem; border-top: 
 @keyframes rise { from { opacity: 0; translate: 0 1.25rem; } }
 @property --lag { syntax: "<length>"; inherits: false; initial-value: 0px; }
 @keyframes lag { to { --lag: 210px; } }
+@keyframes orbit-turn { to { rotate: -40deg; } }
+@keyframes ring-turn { to { rotate: 60deg; } }
+@keyframes coin-turn { to { transform: rotateY(360deg); } }

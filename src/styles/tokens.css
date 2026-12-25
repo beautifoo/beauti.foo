@@ -34,6 +34,9 @@
   --text-body: 1.0625rem;
   --text-lead: clamp(1.25rem, 2.2vw, 1.5rem);
   --text-section: clamp(1.375rem, 2.6vw, 1.75rem);
+  --text-title: clamp(2rem, 4vw, 3rem); /* the landing page's pair headings */
+  --text-banner: clamp(2.5rem, 6vw, 5.5rem); /* the band line */
+  --text-emblem: clamp(3rem, 8vw, 4.5rem); /* the mark on the seal's coin */
   --text-display: clamp(3.5rem, 12vw, 6rem);
   --text-hero: clamp(4rem, 13vw, 9.5rem);
 
@@ -43,4 +46,9 @@
   --space-section: clamp(3rem, 7vw, 5rem);
   --space-page: clamp(4rem, 9vw, 6rem);
   --pad: clamp(16px, 4vw, 48px); /* the page's side gutter */
+}
+/* a gutter on whole pixels puts the woodcuts that start at it on whole pixels too, or their dots come out uneven.
+   Only where round() takes mixed units: anywhere else, the value would be invalid and the gutter 0 */
+@supports (width: round(1%, 1px)) {
+  :root { --pad: round(clamp(16px, 4vw, 48px), 1px); }
 }
