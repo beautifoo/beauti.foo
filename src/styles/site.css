@@ -204,6 +204,11 @@ pre code span { white-space: nowrap; }
   /* cropped, never scaled: a narrow screen cuts the picture's right side. The parentheses keep "w / h" in one piece */
   .pic-art { position: relative; width: var(--w); max-width: 100%; height: calc(var(--w) / (var(--ratio))); background: var(--accent); mask: var(--art) left top / var(--w) auto no-repeat; image-rendering: pixelated; }
 }
+/* whole pixels, or the dots come out uneven: two equal columns split an odd width into halves.
+   Only where round() takes mixed units; other browsers keep max-width: 100% */
+@supports (width: round(1%, 1px)) {
+  .pic { max-width: round(down, 100%, 1px); }
+}
 
 /* the seal in its orbit. clip: the orbit turns with the scroll, and its square's corners would widen the page on phones */
 .orbit-wrap { position: relative; display: grid; place-items: center; width: min(100% - 2 * var(--pad), 40rem); aspect-ratio: 1; margin: var(--space-page) auto 0; overflow: clip; }
