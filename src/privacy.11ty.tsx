@@ -2,15 +2,7 @@ import { page } from './_components/Layout'
 import { Wordmark } from './_components/Wordmark'
 
 const mail = 'privacy@beauti.foo'
-/** The email_off comments are Cloudflare's way to keep Email Address Obfuscation off an address. Visitors without JavaScript must still see the privacy contact. */
-const Mail = () => (
-	<span
-		// biome-ignore lint/security/noDangerouslySetInnerHtml: React cannot render HTML comments, and the string is a constant
-		dangerouslySetInnerHTML={{
-			__html: `<!--email_off--><a href="mailto:${mail}">${mail}</a><!--/email_off-->`,
-		}}
-	/>
-)
+const Mail = () => <a href={`mailto:${mail}`}>{mail}</a>
 
 export const render = () =>
 	page({
@@ -29,8 +21,10 @@ export const render = () =>
 						page. If you visit from outside the EEA, the United Kingdom and
 						Switzerland, a Cloudflare script can count page views and measure
 						how fast the pages load, without cookies. A few other Cloudflare
-						scripts can also run. There are no ads. You can refuse the cookies
-						and scripts (see <a href='#cookies'>Cookies and scripts</a>).
+						scripts can also run. Chrome and other Chromium browsers can send
+						Cloudflare reports about failed requests. There are no ads. You can
+						refuse the cookies, scripts and reports (see{' '}
+						<a href='#cookies'>Cookies and scripts</a>).
 					</p>
 
 					<h2>Who runs this site</h2>
@@ -61,6 +55,16 @@ export const render = () =>
 						system. Cloudflare drops your IP address at its nearest data center.
 					</p>
 					<p>
+						In Chrome and other Chromium browsers, Network Error Logging can
+						send Cloudflare a report when a request to the site fails. It can
+						also report a small sample of requests that work. A report holds the
+						address of the request, the referrer, the method and the status of
+						the answer. It also holds the protocol, the type of error, how long
+						the request took and the IP address of Cloudflare&apos;s server.
+						Cloudflare finds your network, country and city area from your IP
+						address, and then drops the address.
+					</p>
+					<p>
 						If you write to <Mail />, I get your email address, your message and
 						its headers.
 					</p>
@@ -86,7 +90,14 @@ export const render = () =>
 							Web Analytics, to see how many people visit each page and how fast
 							the pages load.
 						</li>
+						<li>
+							Network Error Logging, to find network problems on the way to the
+							site.
+						</li>
 						<li>Speed Brain and Rocket Loader, to load the pages faster.</li>
+						<li>
+							Email Address Obfuscation, to hide email addresses from spam bots.
+						</li>
 						<li>
 							Always Online, to show an archived copy of a page when Cloudflare
 							cannot reach the site.
@@ -193,7 +204,8 @@ export const render = () =>
 							days.
 						</li>
 						<li>
-							Cookies: see <a href='#cookies'>Cookies and scripts</a>.
+							Cookies and the setting for error reports: see{' '}
+							<a href='#cookies'>Cookies and scripts</a>.
 						</li>
 						<li>
 							Cloudflare&apos;s and Apple&apos;s own data: as their privacy
@@ -208,7 +220,7 @@ export const render = () =>
 					</p>
 					<p>You can also object to the processing of your data.</p>
 					<p>
-						You can refuse Cloudflare&apos;s cookies and scripts. See{' '}
+						You can refuse Cloudflare&apos;s cookies, scripts and reports. See{' '}
 						<a href='#cookies'>Cookies and scripts</a>.
 					</p>
 
@@ -248,6 +260,12 @@ export const render = () =>
 							the page (Always Online). They last 30 seconds.
 						</li>
 					</ul>
+					<p>
+						Chrome and other Chromium browsers can also store a setting from
+						Cloudflare. It tells them to send error reports to
+						a.nel.cloudflare.com (Network Error Logging). It is not a cookie,
+						and the pages cannot read it. It lasts 7 days after your last visit.
+					</p>
 					<p>Cloudflare&apos;s features can run these scripts:</p>
 					<ul>
 						<li>
@@ -260,6 +278,12 @@ export const render = () =>
 							the other scripts wait until the page shows.
 						</li>
 						<li>
+							Email Address Obfuscation, from beauti.foo, on pages that show an
+							email address, such as this page. Cloudflare hides the address,
+							and the script shows it again. Without JavaScript, you see
+							&quot;[email&#160;protected]&quot; instead of the address.
+						</li>
+						<li>
 							During a security check, the check page runs scripts from
 							beauti.foo and challenges.cloudflare.com. They read signals from
 							your browser to tell people from bots.
@@ -270,10 +294,15 @@ export const render = () =>
 						browser with a missing or unusual user agent.
 					</p>
 					<p>
-						You can refuse these cookies and scripts. Block cookies and
+						You can refuse these cookies, scripts and reports. Block cookies and
 						JavaScript for beauti.foo in your browser, or block the Cloudflare
 						domains above with a content blocker. But a browser that blocks the
 						cookies and scripts of a check cannot pass the check.
+					</p>
+					<p>
+						Chrome and other Chromium browsers send no error reports for a site
+						whose cookies you block. Firefox and Safari send no error reports at
+						all.
 					</p>
 
 					<h2>Fonts and files</h2>
