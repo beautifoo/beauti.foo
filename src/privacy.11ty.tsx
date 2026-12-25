@@ -41,7 +41,8 @@ export const render = () =>
 						<li>the status of the answer</li>
 					</ul>
 					<p>
-						The site has no forms, no accounts, no analytics and no tracking.
+						The site has no forms, no accounts, no analytics tool and no
+						tracking.
 					</p>
 					<p>
 						If you write to <Mail />, I get your email address, your message and
@@ -68,6 +69,21 @@ export const render = () =>
 						and network data, Cloudflare is a controller itself. See{' '}
 						<a href='https://www.cloudflare.com/privacypolicy/'>
 							Cloudflare&apos;s privacy policy
+						</a>
+						.
+					</p>
+					<p>
+						Cloudflare also shares insights about this site with search and AI
+						services. The insights help those services find the pages and see
+						when the pages change. The insights are metadata, such as page
+						addresses without the query string, request counts, counts by
+						country and by type of device, and a short hash of page content.
+						Cloudflare shares no page content, and its list of what it shares
+						has no IP addresses. For each page, it leaves out the counts by
+						country and device when the requests came from fewer than 50 IP
+						addresses. See{' '}
+						<a href='https://developers.cloudflare.com/agent-readiness/features/page-insights/'>
+							Cloudflare&apos;s page about these insights
 						</a>
 						.
 					</p>
@@ -198,7 +214,7 @@ export const render = () =>
 						about it for a while.
 					</p>
 					<p>
-						Last updated: <time dateTime='2026-12-12'>12 December 2026</time>.
+						Last updated: <time dateTime='2026-12-25'>25 December 2026</time>.
 					</p>
 				</article>
 			</main>
