@@ -90,7 +90,7 @@ The site has a real dependency: angerona's `Cargo.toml` sets `homepage = "https:
   - AI Labyrinth: hidden links that only bots see lead crawlers that ignore the rules into generated pages. Cloudflare uses data about those crawlers for all its customers. Security > Settings.
   - Training crawlers are refused: see Fixed files.
   - Keep off, for EU visitors (picked 2026-12-25): each adds something to every visit that EU law may want consent for, and none can be limited by country.
-    - Network Error Logging: a `NEL` and a `Report-To` header make Chromium browsers keep a policy for 7 days and send failure reports to `a.nel.cloudflare.com`. Its default on a new zone is unclear, so check the headers. The toggle is on the account's Network page.
+    - Network Error Logging: a `NEL` and a `Report-To` header make Chromium browsers keep a policy for 7 days and send failure reports to `a.nel.cloudflare.com`. Its default on a new zone is unclear, so check the headers. The toggle is on the zone's Network page.
     - Continuous script monitoring: a report-only CSP header, on a sample of responses, makes the browser report the page's scripts and connections to `csp-reporting.cloudflare.com`. Security > Settings.
     - Bot Fight Mode: a detection script from `/cdn-cgi/challenge-platform/` on every page, and the `__cf_bm` and `cf_clearance` cookies. No rule can exempt a path. Security > Settings.
     - Precursor: a script that reads pointer, key timing, focus and visibility signals during the whole visit. Security > Settings, Status Off.
