@@ -56,13 +56,12 @@ export const render = () =>
 					</p>
 					<p>
 						In Chrome and other Chromium browsers, Network Error Logging can
-						send Cloudflare a report when a request to the site fails. It can
-						also report a small sample of requests that work. A report holds the
-						address of the request, the referrer, the method and the status of
-						the answer. It also holds the protocol, the type of error, how long
-						the request took and the IP address of Cloudflare&apos;s server.
-						Cloudflare finds your network, country and city area from your IP
-						address, and then drops the address.
+						send Cloudflare a report when a request to the site fails. A report
+						holds the address of the request, the referrer, the method and the
+						status of the answer. It also holds the protocol, the type of error,
+						how long the request took and the IP address of Cloudflare&apos;s
+						server. Cloudflare finds your network, country and city area from
+						your IP address, and then drops the address.
 					</p>
 					<p>
 						If you write to <Mail />, I get your email address, your message and
