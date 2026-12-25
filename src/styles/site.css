@@ -119,9 +119,12 @@ pre code span { white-space: nowrap; }
 .prose ul { padding-left: 2ch; }
 
 /* ---------- hero: a woodcut printed in pastel on the right, behind the text ---------- */
-.hero { position: relative; display: grid; align-items: center; min-height: min(44rem, 86svh); overflow: clip; background: linear-gradient(var(--paper), var(--mist)); }
+/* one column that never grows past the hero, or a long word would widen the text and the clip would cut it */
+.hero { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; min-height: min(44rem, 86svh); overflow: clip; background: linear-gradient(var(--paper), var(--mist)); }
 .hero-text { position: relative; width: 100%; padding-block: 3rem 4rem; }
-.hero .wordmark { font-size: var(--text-hero); }
+/* "beautifoo" can't wrap, so with a large default font on a narrow screen it shrinks to the text column:
+   it is about 3.85em wide, and its italic and print offset reach a little further */
+.hero .wordmark { font-size: min(var(--text-hero), (100vw - 2 * var(--pad)) / 4.2); }
 .hero-heading { margin: 0 0 1rem; font: 400 var(--text-lead)/1.2 var(--sc); color: var(--accent); }
 .hero .lead { max-width: 17em; margin: 1.5rem 0 0; font-size: var(--text-lead); line-height: 1.45; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin: 2rem 0 0; }
