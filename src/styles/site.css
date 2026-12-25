@@ -118,11 +118,11 @@ pre code span { white-space: nowrap; }
 .prose p, .prose ul { margin: 0 0 0.75rem; }
 .prose ul { padding-left: 2ch; }
 
-/* ---------- hero (404 page): a god printed in pastel on the right, behind the text ---------- */
+/* ---------- hero: a woodcut printed in pastel on the right, behind the text ---------- */
 .hero { position: relative; display: grid; align-items: center; min-height: min(44rem, 86svh); overflow: clip; background: linear-gradient(var(--paper), var(--mist)); }
 .hero-text { position: relative; width: 100%; padding-block: 3rem 4rem; }
 .hero .wordmark { font-size: var(--text-hero); }
-.hero .lost { margin: 0 0 1rem; font: 400 var(--text-lead)/1.2 var(--sc); color: var(--accent); }
+.hero-heading { margin: 0 0 1rem; font: 400 var(--text-lead)/1.2 var(--sc); color: var(--accent); }
 .hero .lead { max-width: 17em; margin: 1.5rem 0 0; font-size: var(--text-lead); line-height: 1.45; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin: 2rem 0 0; }
 .cta { padding: 0.55em 1.1em 0.6em; background: var(--accent); color: var(--on-accent); font: italic 400 var(--text-lead)/1.1 var(--fell); text-decoration: none; box-shadow: 4px 4px 0 var(--pink); }
@@ -130,32 +130,37 @@ pre code span { white-space: nowrap; }
 /* forced colours remove the background, so a border shows the button */
 @media (forced-colors: active) { .cta { border: 1px solid; } }
 /* the woodcut class sets --art and --w; the woodcut's left edge fades into the paper */
-.god { display: none; }
+.god {
+  display: none;
+  /* how far the woodcut's right and top edges sit outside the box, and how much of the hero the box may take */
+  --crop-x: 2rem;
+  --crop-y: 1.5rem;
+  --share: 56%;
+}
 @supports (mask-image: none) {
   .god {
     display: block;
     position: absolute;
     inset: 0 0 0 auto;
     /* every woodcut edge stays outside the box, and the box sits on whole pixels, or the pixelated dots come out uneven.
-       The widths are rounded in the @supports block below: a width with var() always wins the cascade, so a plain line before it is no fallback */
-    width: min(var(--w) - 2rem, 56%);
+       The width is rounded in the @supports block below: a width with var() always wins the cascade, so a plain line before it is no fallback */
+    width: min(var(--w) - var(--crop-x), var(--share));
     height: 100%;
     height: round(100%, 1px);
     pointer-events: none;
     background: var(--print);
-    mask: var(--art) right -2rem top -1.5rem / var(--w) auto no-repeat, linear-gradient(90deg, transparent, #000 8rem);
+    mask: var(--art) right calc(-1 * var(--crop-x)) top calc(-1 * var(--crop-y)) / var(--w) auto no-repeat, linear-gradient(90deg, transparent, #000 8rem);
     mask-composite: intersect;
     image-rendering: pixelated; /* a 2x or 3x screen keeps each dot square */
   }
 }
-/* phones crop the god and keep its size. The box moves down, not the mask, so the top edge stays outside the box too */
+/* phones crop more of the god and keep its size. The box moves down, not the mask, so the top edge stays outside the box too */
 @media (max-width: 42rem) {
-  .god { top: 5rem; width: min(100%, var(--w) - 15rem); mask-position: right -15rem top 0, 0 0; }
+  .god { top: 5rem; --crop-x: 15rem; --crop-y: 0px; --share: 100%; }
 }
-/* only where round() takes mixed units; other browsers keep the unrounded widths above */
+/* only where round() takes mixed units; other browsers keep the unrounded width above */
 @supports (width: round(1%, 1px)) {
-  .god { width: round(min(var(--w) - 2rem, 56%), 1px); }
-  @media (max-width: 42rem) { .god { width: round(min(100%, var(--w) - 15rem), 1px); } }
+  .god { width: round(min(var(--w) - var(--crop-x), var(--share)), 1px); }
 }
 
 /* ---------- footer ---------- */
