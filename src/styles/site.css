@@ -121,8 +121,9 @@ pre code span { white-space: nowrap; }
 .prose ul { padding-left: 2ch; }
 
 /* ---------- hero: a woodcut printed in pastel on the right, behind the text ---------- */
-/* one column that never grows past the hero, or a long word would widen the text and the clip would cut it */
-.hero { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; min-height: min(44rem, 86svh); overflow: clip; background: linear-gradient(var(--paper), var(--mist)); }
+/* one column that never grows past the hero, or a long word would widen the text and the clip would cut it.
+   With a large default font, the height stops at 860px: Saturn, the shorter woodcut, is 884px tall, less the 24px --crop-y */
+.hero { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; min-height: min(44rem, 860px, 86svh); overflow: clip; background: linear-gradient(var(--paper), var(--mist)); }
 .hero-text { position: relative; width: 100%; padding-block: 3rem 4rem; }
 /* "beautifoo" can't wrap, so with a large default font on a narrow screen it shrinks to the text column:
    it is about 3.85em wide, and its italic and print offset reach a little further */
@@ -139,7 +140,7 @@ pre code span { white-space: nowrap; }
   display: none;
   /* how far the woodcut's right and top edges sit outside the box, and how much of the hero the box may take */
   --crop-x: 2rem;
-  --crop-y: 1.5rem;
+  --crop-y: 24px; /* not rem: the hero's 860px limit counts on it */
   --share: 56%;
 }
 @supports (mask-image: none) {
@@ -207,7 +208,7 @@ pre code span { white-space: nowrap; }
 }
 .pic { display: none; }
 @supports (mask-image: none) {
-  .pic { display: block; justify-self: center; max-width: 100%; overflow: clip; padding: 1.25rem; background: var(--wash); }
+  .pic { display: block; justify-self: center; max-width: 100%; overflow: clip; padding: 20px; background: var(--wash); }
   /* cropped, never scaled: a narrow screen cuts the picture's right side. The parentheses keep "w / h" in one piece */
   .pic-art { position: relative; width: var(--w); max-width: 100%; height: calc(var(--w) / (var(--ratio))); background: var(--accent); mask: var(--art) left top / var(--w) auto no-repeat; image-rendering: pixelated; }
 }
