@@ -2,7 +2,8 @@
    Motion runs only when the system allows it, and nothing loops. */
 
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
+/* the focus ring sits 5 px outside its box: without the padding, Tab scrolls the box to the screen edge and the ring's bottom is cut */
+html { -webkit-text-size-adjust: 100%; scroll-padding-block: 5px; }
 /* anywhere: a word wider than its column breaks, or it widens the page on a narrow screen */
 body { margin: 0; color: var(--ink); background: var(--paper); font: 400 var(--text-body)/1.6 var(--mono); overflow-wrap: anywhere; }
 a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
