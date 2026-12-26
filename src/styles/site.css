@@ -38,18 +38,21 @@ a:hover { text-decoration-thickness: 2px; }
   box-shadow: inset 0 0 0 3px var(--paper), inset 0 0 0 4px var(--lilac);
   background: linear-gradient(var(--paper), var(--mist));
 }
-/* the god's name on the top rule */
+/* the god's name on the top rule. A name that doesn't fit takes two lines, and leaves 12px of the rule on each side */
 .edge {
   position: absolute;
   top: 0;
   left: 50%;
   translate: -50% -52%;
+  width: max-content;
+  max-width: calc(100% - 24px);
   padding-inline: 0.55em;
   background: var(--paper);
   color: var(--accent);
   font: 400 var(--text-lead)/1 var(--sc);
   letter-spacing: 0.03em;
-  white-space: nowrap;
+  text-align: center;
+  text-wrap: balance;
 }
 /* a sparkle on the frame's corner. In px: with rem, a large default font pushes it past the 16px gutter, and the page scrolls sideways */
 .frame::after {
