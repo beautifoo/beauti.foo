@@ -10,9 +10,20 @@
 		// the Worker runs for this path only; the assets answer every other request
 		"run_worker_first": ["/.well-known/security.txt"]
 	},
-	"routes": [{ "pattern": "beauti.foo", "custom_domain": true }],
+	"routes": [
+		{ "pattern": "beauti.foo", "custom_domain": true },
+		// Preview URLs only: <branch>.preview.beauti.foo; a deploy removes custom domains this file doesn't list
+		{
+			"pattern": "preview.beauti.foo",
+			"custom_domain": true,
+			"previews_enabled": true,
+			"enabled": false
+		}
+	],
 	"workers_dev": false,
 	"preview_urls": false,
+	// wrangler preview stops without this block; Previews reuse the top-level settings
+	"previews": {},
 	// Worker logs, kept 7 days
 	"observability": { "enabled": true }
 }
