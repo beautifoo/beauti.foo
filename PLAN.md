@@ -370,7 +370,7 @@ src/styles/*.css                # light-dark() tokens, color-scheme: light dark
   - `curl -sI https://beauti.foo/` returns 200.
   - `curl -sI https://beauti.foo/projects/angerona` returns 302.
   - `curl -sI -H 'Sec-Fetch-Mode: navigate' https://beauti.foo/.well-known/security.txt` returns 200.
-  - `curl -sI https://www.beauti.foo/` returns 301 to the apex, and so does `curl -sI http://www.beauti.foo/`.
+  - `curl -sI https://www.beauti.foo/` returns 301 to the apex. `curl -sI http://www.beauti.foo/` returns 301 to `https://www.beauti.foo/` first, and that address then redirects to the apex: two hops, seen on 2026-12-26. Browsers skip the first hop, because .foo is on the HSTS preload list.
   - `curl -sI 'https://beauti.foo/?u=://www.example.org/'` returns 200, not a redirect to example.org.
   - `curl -s https://beauti.foo/robots.txt` prints Cloudflare's managed block (from its Content Signals Policy to `# END Cloudflare Managed Content`), then the repo's file.
   - `curl -sI https://beauti.foo/styles/site.css` shows `Cache-Control: public, max-age=0, must-revalidate`. If the zone's Browser Cache TTL overrides it, set that to "Respect Existing Headers" (Caching > Configuration). Otherwise a deploy can leave old styles in browsers for hours.
