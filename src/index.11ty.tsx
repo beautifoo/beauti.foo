@@ -1,7 +1,7 @@
 import { Hero } from './_components/Hero'
 import { page } from './_components/Layout'
 import links from './_data/links'
-import { type WoodcutName, woodcuts } from './lib/woodcut'
+import { type WoodcutName, woodcutClass } from './lib/woodcut'
 
 interface Pair {
 	readonly id: string
@@ -116,9 +116,7 @@ const Seal = () => (
 							<span>b</span>
 							<span>f</span>
 						</div>
-						<div
-							className={`face back ${woodcuts['medallion-aurora'].className}`}
-						/>
+						<div className={`face back ${woodcutClass('medallion-aurora')}`} />
 					</div>
 				</div>
 			</div>
@@ -137,7 +135,7 @@ export const render = () =>
 					link={{ href: links.github, label: 'GitHub' }}
 				/>
 				{/* the woodcut class is on the band, so the line can keep clear of Aurora's box */}
-				<div className={`band ${woodcuts['aurora-band'].className}`}>
+				<div className={`band ${woodcutClass('aurora-band')}`}>
 					<div className='band-art' aria-hidden='true' />
 					<div className='wrap'>
 						<p>Made for my own work, shared for yours.</p>
@@ -147,7 +145,7 @@ export const render = () =>
 					{pairs.map(({ id, woodcut, heading, text }) => (
 						<section key={id} className='pair' aria-labelledby={id}>
 							<div className='pic drift' aria-hidden='true'>
-								<div className={`pic-art ${woodcuts[woodcut].className}`} />
+								<div className={`pic-art ${woodcutClass(woodcut)}`} />
 							</div>
 							<div>
 								<h2 id={id}>{heading}</h2>

@@ -1,4 +1,4 @@
-import { type WoodcutName, woodcuts } from '../lib/woodcut'
+import { type WoodcutName, woodcutClass } from '../lib/woodcut'
 import { Wordmark } from './Wordmark'
 
 interface HeroLink {
@@ -19,7 +19,7 @@ interface HeroProps {
 /** A page's first screen: the wordmark, one line and two links, over a woodcut. It rises into place on load. */
 export const Hero = ({ woodcut, heading, lead, link }: HeroProps) => (
 	<section className='hero rise' aria-labelledby='hero-heading'>
-		<div className={`god ${woodcuts[woodcut].className}`} aria-hidden='true' />
+		<div className={`god ${woodcutClass(woodcut)}`} aria-hidden='true' />
 		<div className='wrap hero-text'>
 			{heading == null ? (
 				<Wordmark headingId='hero-heading' />

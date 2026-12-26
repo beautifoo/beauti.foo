@@ -169,8 +169,8 @@ public/favicon.svg public/favicon.png  # the bf tile; the SVG with outlined glyp
 public/share.png                # the 1200x630 share image, with Felicity
 public/art/<name>.png           # every woodcut, dithered: one plate per project (named by its id), the two hero
                                 # woodcuts, the band's Aurora, the three pair pictures and the seal's medallion
-src/lib/woodcut.ts              # imports every woodcut PNG and reads its size at build; a key that names another
-                                # file, or a PNG in public/art/ with no import, stops the build
+src/lib/woodcut.ts              # the list of woodcut names; gives each name its class and reads its PNG's size at
+                                # build; a name with no PNG, or a PNG in public/art/ with no name, stops the build
 src/woodcuts.11ty.tsx           # writes /styles/woodcuts.css: one class per woodcut
 src/lib/project.ts              # Valibot schema and its InferOutput type
 src/_data/projects.ts           # the seven projects, parsed with the schema
@@ -331,7 +331,7 @@ src/styles/*.css                # light-dark() tokens, color-scheme: light dark
    6. The woodcut rework, from the architecture review of 2026-12-13:
       - `docs:` this plan and GLOSSARY.md.
       - `build:` the Bun types, and the Biome override that keeps Bun and Node APIs out of the Worker.
-      - `refactor:` the Woodcut module. It imports every PNG, reads its size at build and writes `/styles/woodcuts.css`. `god.width`, `god.height` and every `style` attribute go.
+      - `refactor:` the Woodcut module. It imports every PNG, reads its size at build and writes `/styles/woodcuts.css`. `god.width`, `god.height` and every `style` attribute go. Since 2026-12-26 it has no imports: it lists each name once and reads the files when it writes the stylesheet, so the build no longer depends on what loads first.
       - `feat:` the dithered plates.
       - `feat:` Saturn on the 404 page, at 640 px. Iris leaves `public/art/` for the reserve.
       - `feat:` the landing page's woodcuts: the temple, the band's Aurora, the three pair pictures and the medallion, unused until step 3.7.
