@@ -2,9 +2,9 @@
 
 ## Context
 
-I own beauti.foo and want a website for the beautifoo GitHub org. Cloudflare runs the domain's DNS. The domain serves nothing yet. It sends and receives no mail: it has SPF `-all`, DMARC `p=reject`, an empty wildcard DKIM key and a null MX. The plan adds one address for the privacy contact, hosted by iCloud+ (see Contact). Research on 2026-12-08 covered the six public org repos, Cloudflare's current docs, two reference sites, five site generators and public-domain art.
+I own beauti.foo and want a website for the beautifoo GitHub org. Cloudflare runs the domain's DNS. The site went live on 2026-12-25. When the plan started, the domain served nothing and had no mail: SPF `-all`, DMARC `p=reject`, an empty wildcard DKIM key and a null MX. The plan adds one address for the privacy contact, hosted by iCloud+ (see Contact). Research on 2026-12-08 covered the six public org repos, Cloudflare's current docs, two reference sites, five site generators and public-domain art.
 
-The site has a real dependency: angerona's `Cargo.toml` sets `homepage = "https://beauti.foo/projects/angerona"`. Its Homebrew formula uses that link. angerona v0.1.0 shipped on 2026-12-14 (UTC), before the site was live, so the link loads only once the site is live.
+The site has a real dependency: angerona's `Cargo.toml` sets `homepage = "https://beauti.foo/projects/angerona"`. Its Homebrew formula uses that link. angerona v0.1.0 shipped on 2026-12-14 (UTC), before the site was live, so the link did not load until 2026-12-25.
 
 ## Decisions
 
