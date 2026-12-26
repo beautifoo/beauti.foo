@@ -15,6 +15,8 @@ a:hover { text-decoration-thickness: 2px; }
 /* ---------- the wordmark, printed slightly off register ---------- */
 .wordmark { margin: 0; font-weight: 400; line-height: 1; color: var(--accent); text-shadow: -0.02em 0.012em 0 var(--aqua), 0.02em -0.008em 0 var(--pink); }
 .wordmark a { color: inherit; text-decoration: none; }
+/* the wordmark and the footer mark link home: like the top bar, an underline on hover and focus only */
+:is(.wordmark a, .mark):is(:hover, :focus-visible) { text-decoration-line: underline; text-decoration-thickness: 2px; text-underline-offset: 0.3em; }
 .wordmark span:first-child { font-family: var(--fell); font-style: italic; }
 .wordmark span:last-child { font-family: var(--mono); font-size: 0.86em; }
 

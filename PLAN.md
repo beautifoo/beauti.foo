@@ -59,7 +59,7 @@ The site has a real dependency: angerona's `Cargo.toml` sets `homepage = "https:
 - **Favicon:** "bf" with no circle, with "b" in IM Fell DW Pica italic and "f" in Courier Prime bold, in paper on a square Tyrian tile. The footer uses the same mark. It is soft at 16 px. Reference: `docs/mockups/art/brand/favicon-512.png`.
 - **Share image:** 1200x630, the wordmark and the band line on a pastel wash, with Felicity (p. 435) in Tyrian. Saturn is nude, so he isn't on the share image. Reference: `docs/mockups/art/brand/share-felicity.png`.
 - **Each project gets a god,** shown with a woodcut from Cartari's 1615 book. The gods are decoration. No copy says or implies that a project is named after its god.
-- **Wordmark:** "beauti" in IM Fell DW Pica italic and "foo" in Courier Prime at about 0.86em, with a soft print offset in aqua and pink. The same on every page. On every page except the landing page, it links to `/`, the privacy page included. The top bar has no home link, so the wordmark is the way home. Visitors from a project link (angerona's Homebrew homepage) land on the projects page and need a way to the rest of the site.
+- **Wordmark:** "beauti" in IM Fell DW Pica italic and "foo" in Courier Prime at about 0.86em, with a soft print offset in aqua and pink. The same on every page. On every page except the landing page, it links to `/`, the privacy page included. The top bar has no home link, so the wordmark is the way home. Like the top bar links, the wordmark and the footer's "bf" mark show a 2 px underline 0.3em below the baseline on hover and focus only. Picked on 2026-12-26 from a rendered comparison with no underline. Visitors from a project link (angerona's Homebrew homepage) land on the projects page and need a way to the rest of the site.
 
 **Content**
 - **Landing copy,** in my voice:
@@ -379,7 +379,7 @@ src/styles/*.css                # light-dark() tokens, color-scheme: light dark
 - **Content:** check every install line against its repo's published README.
 - **Accessibility:**
   - Contrast is at least 4.5:1 for every text style in both schemes, including "Not released yet" and the footer.
-  - Links are underlined, with a visible focus outline.
+  - Links are underlined, with a visible focus outline. The top bar links, the wordmark and the footer mark are underlined on hover and focus only.
   - No motion, or only inside `prefers-reduced-motion: no-preference`.
   - It works at 390 px wide with no sideways page scroll, also with motion on. The seal's orbit turns with the scroll, so its box clips it; without that, its corners widened the page on a phone (2026-12-11).
   - With a default font of 16 to 32 px, at 320 to 480 px wide, the hero's text stays inside the hero, and the band line stays above Aurora (checked 2026-12-25).
