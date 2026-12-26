@@ -177,16 +177,17 @@ pre code span { white-space: nowrap; }
    the band's width (cqw), less her box, the wrap's side margin and the gutter.
    A value with var() is no fallback for the line above, so it needs its own @supports */
 @supports (width: 1cqw) {
-  .band p { max-width: min(11em, (100cqw + min(100cqw, 75rem)) / 2 - min(var(--w), 34cqw) - var(--pad) + 0.5rem); }
+  .band p { max-width: min(11em, (100cqw + min(100cqw, 75rem)) / 2 - min(var(--w) - 20px, 34cqw) - var(--pad) + 0.5rem); }
 }
 .band-art { display: none; }
 @supports (mask-image: none) {
-  /* her left crop edge fades into the wash */
-  .band-art { position: absolute; inset: 0 0 0 auto; display: block; width: min(var(--w), 34%); background: var(--accent); mask: var(--art) right -20px top -30px / var(--w) auto no-repeat, linear-gradient(90deg, transparent, #000 4rem); mask-composite: intersect; image-rendering: pixelated; }
+  /* her left crop edge fades into the wash. The box is at most her width less the 20px cut off on the right,
+     or her left edge shows inside it and her dots come out uneven */
+  .band-art { position: absolute; inset: 0 0 0 auto; display: block; width: min(var(--w) - 20px, 34%); background: var(--accent); mask: var(--art) right -20px top -30px / var(--w) auto no-repeat, linear-gradient(90deg, transparent, #000 4rem); mask-composite: intersect; image-rendering: pixelated; }
 }
 /* whole pixels, as for the hero's box, or her dots come out uneven; only where round() takes mixed units */
 @supports (width: round(1%, 1px)) {
-  .band-art { width: round(min(var(--w), 34%), 1px); }
+  .band-art { width: round(min(var(--w) - 20px, 34%), 1px); }
 }
 /* phones: Aurora takes the band's lower 13rem, and the line keeps 2rem clear of her, so a larger font pushes her down */
 @media (max-width: 42rem) {
