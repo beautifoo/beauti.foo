@@ -51,13 +51,13 @@ a:hover { text-decoration-thickness: 2px; }
   letter-spacing: 0.03em;
   white-space: nowrap;
 }
-/* a sparkle on the frame's corner */
+/* a sparkle on the frame's corner. In px: with rem, a large default font pushes it past the 16px gutter, and the page scrolls sideways */
 .frame::after {
   content: "";
   position: absolute;
-  top: -0.7rem;
-  right: -0.7rem;
-  width: 1.4rem;
+  top: -11.2px;
+  right: -11.2px;
+  width: 22.4px;
   aspect-ratio: 1;
   background: var(--accent);
   clip-path: polygon(50% 0, 58% 42%, 100% 50%, 58% 58%, 50% 100%, 42% 58%, 0 50%, 42% 42%);
