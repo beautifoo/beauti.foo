@@ -3,11 +3,8 @@ import { page } from './_components/Layout'
 import { Plate } from './_components/Plate'
 import { Wordmark } from './_components/Wordmark'
 import links from './_data/links'
+import projects from './_data/projects'
 import type { Project } from './lib/project'
-
-interface Data {
-	readonly projects: readonly Project[]
-}
 
 /** Text in backticks renders as code. */
 const withCode = (text: string) =>
@@ -71,7 +68,7 @@ const Entry = ({ id, repo, description, install }: Project) => (
 	</div>
 )
 
-export const render = ({ projects }: Data) =>
+export const render = () =>
 	page({
 		title: 'Projects – beautifoo',
 		children: (
