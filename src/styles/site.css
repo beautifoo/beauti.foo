@@ -3,7 +3,8 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
-body { margin: 0; color: var(--ink); background: var(--paper); font: 400 var(--text-body)/1.6 var(--mono); }
+/* anywhere: a word wider than its column breaks, or it widens the page on a narrow screen */
+body { margin: 0; color: var(--ink); background: var(--paper); font: 400 var(--text-body)/1.6 var(--mono); overflow-wrap: anywhere; }
 a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
 a:hover { text-decoration-thickness: 2px; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
@@ -79,7 +80,8 @@ a:hover { text-decoration-thickness: 2px; }
 
 /* ---------- projects page: one project per row, A to Z ---------- */
 .page-title { margin: clamp(1.5rem, 5vw, 3rem) 0 0; text-align: center; }
-.page-title .wordmark { margin-top: 0.75rem; font-size: var(--text-display); }
+/* the wordmark shrinks to the text column, as in the hero */
+.page-title .wordmark { margin-top: 0.75rem; font-size: min(var(--text-display), (100vw - 2 * var(--pad)) / 4.2); }
 .page-title h1 { max-width: 26em; margin: 1rem auto 0; font: 400 var(--text-body)/1.5 var(--mono); }
 .plates { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-page); margin-top: var(--space-section); }
 .project { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: var(--space-block); scroll-margin-top: 2rem; }
