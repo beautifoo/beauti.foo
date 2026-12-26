@@ -4,5 +4,5 @@ export default {
 	mastodon: null,
 	bluesky: null,
 	x: null,
-	liberapay: null,
+	liberapay: 'https://liberapay.com/beautifoo/',
 } as const satisfies Record<string, string | null>
