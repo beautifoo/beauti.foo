@@ -297,7 +297,7 @@ src/styles/*.css                # light-dark() tokens, color-scheme: light dark
   - Without `run_worker_first`, a browser gets the 404 page at security.txt. From the 2025-04-01 compatibility date on, a browser page load (`Sec-Fetch-Mode: navigate`) for a path with no file skips the Worker. curl sends no `Sec-Fetch-Mode` header, so a plain curl check still passes. The array form needs Wrangler 4.20 or later.
 - `wrangler.jsonc`: `name: beauti-foo`, `main: src/worker.ts`, `compatibility_date`, `assets.directory: ./_site`, `assets.binding: "ASSETS"`, `assets.not_found_handling: "404-page"`, `assets.run_worker_first: ["/.well-known/security.txt"]`, `routes: [{ pattern: "beauti.foo", custom_domain: true }, { pattern: "preview.beauti.foo", custom_domain: true, previews_enabled: true, enabled: false }]` (a deploy removes custom domains that the file doesn't list), `workers_dev: false`, `preview_urls: false` (workers.dev Preview and Version URLs only), `previews: {}` (`wrangler preview` stops without it), `observability: { enabled: true }` (Worker logs, kept 7 days). Committing it means Workers Builds never runs its automatic configuration. `compatibility_date` is the day of the commit that adds the file. Wrangler refuses to deploy without it.
 - Build command: `bun run check && bun run build`. Deploy command: `bunx wrangler deploy`.
-- `public/_redirects`: `/projects/:name /projects/#:name 302`.
+- `public/_redirects`: `/projects/:name /projects/#:name 302`, and the same for `/projects/:name/`. Without the second rule, an address with a slash at the end gets the 404 page (seen live on 2026-12-26).
 - `www` gets a proxied CNAME record to `beauti.foo` (picked 2026-12-25, in place of an AAAA `100::` record), added before the rule, and a Redirect Rule `http*://www.beauti.foo/*` to `https://beauti.foo/${2}` (301, keep the query string). The pattern names the host. The wildcard matches the whole URL, query string included, and the rule runs for every host in the zone. So `http*://www.*`, the pattern in Cloudflare's own www-to-root example, would also match `https://beauti.foo/?u=://www.example.org/` and send it on to example.org: an open redirect (checked against Cloudflare's docs on 2026-12-25).
 - Also on since 2026-12-25, with nothing new for the privacy page to name:
   - HTTP/3: Speed > Settings > Protocol Optimization.
@@ -360,7 +360,7 @@ src/styles/*.css                # light-dark() tokens, color-scheme: light dark
 - **Build:** `bun run check && bun run build` passes. One broken entry in `projects.ts` stops the build with an error that names it.
 - **Locally,** after a build, run `bunx wrangler dev` (the Eleventy dev server ignores `_redirects`):
   - `/projects/` and `/` return 200.
-  - `/projects/angerona` returns 302 to `/projects/#angerona`.
+  - `/projects/angerona` and `/projects/angerona/` return 302 to `/projects/#angerona`.
   - `/nope` returns 404 with the 404 page, and `/a/b/c` does too, with its styles.
   - `/.well-known/security.txt` returns 200 as `text/plain`, with an `Expires` about 11 months ahead. It does so also with `-H 'Sec-Fetch-Mode: navigate'`, the header a browser sends.
   - `/robots.txt` returns 200.
