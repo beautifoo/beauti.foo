@@ -11,5 +11,5 @@
 		"skipLibCheck": true,
 		"types": ["bun"]
 	},
-	"include": ["buildawesome.config.ts", "src", "worker-configuration.d.ts"]
+	"include": ["src", "worker-configuration.d.ts"]
 }

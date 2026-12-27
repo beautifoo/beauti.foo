@@ -9,7 +9,6 @@
 		"dev": "bun src/dev.ts"
 	},
 	"dependencies": {
-		"@awesome.me/buildawesome": "4.0.0-alpha.12",
 		"react": "19.3.1",
 		"react-dom": "19.3.1",
 		"valibot": "1.6.0"
