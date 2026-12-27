@@ -47,7 +47,11 @@ while (true) {
 	// listen before the build, so an edit during the build starts the next one
 	const edit = once(edits, 'edit')
 	// a new process each time, because Bun keeps the modules that it has loaded
-	built = Bun.spawn(['bun', 'run', 'build'], { stdout: 'inherit' }).exited
+	built = Bun.spawn(['bun', 'run', 'build'], {
+		stdout: 'inherit',
+		// a page with an endless loop must not block the next build
+		timeout: 10_000,
+	}).exited
 	await built
 	server.publish('builds', 'done')
 	await edit
