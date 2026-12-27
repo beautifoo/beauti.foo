@@ -7,9 +7,12 @@ const {
 
 let built: Promise<number>
 
-/** Only this server adds the script: the site itself has none. */
+/**
+ * Only this server adds the script: the site itself has none.
+ * It is async, because a tab that waits for its stylesheets first can miss a build.
+ */
 const withReload = async (page: Bun.BunFile, status = 200) =>
-	new Response(`${await page.text()}<script src="/reload.js"></script>`, {
+	new Response(`${await page.text()}<script async src="/reload.js"></script>`, {
 		status,
 		headers: { 'content-type': page.type },
 	})
