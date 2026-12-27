@@ -166,9 +166,10 @@ pre code span { white-space: nowrap; }
     image-rendering: pixelated; /* a 2x or 3x screen keeps each dot square */
   }
 }
-/* phones crop more of the god and keep its size. The box moves down, not the mask, so the top edge stays outside the box too */
+/* phones crop more of the god and keep its size. The crop is in px, or a larger default font would cut the god away.
+   The box moves down, not the mask, so the top edge stays outside the box too */
 @media (max-width: 42rem) {
-  .god { top: 5rem; --crop-x: 15rem; --crop-y: 0px; --share: 100%; }
+  .god { top: 5rem; --crop-x: 240px; --crop-y: 0px; --share: 100%; }
 }
 /* only where round() takes mixed units; other browsers keep the unrounded width above */
 @supports (width: round(1%, 1px)) {
