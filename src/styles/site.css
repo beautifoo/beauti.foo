@@ -242,6 +242,10 @@ pre code span { white-space: nowrap; }
 /* the medallion scales below its file width with the seal, and never above it */
 .back { transform: rotateY(180deg); background: var(--accent); mask: var(--art) center / min(92%, var(--w)) no-repeat; image-rendering: pixelated; }
 
+/* forced colours remove the accent that the woodcuts are printed in, so they take the reader's text colour.
+   The hero's god is left out: it sits behind text */
+@media (forced-colors: active) { .art, .band-art, .pic-art, .back { background: CanvasText; } }
+
 /* ---------- footer ---------- */
 footer { margin-top: var(--space-page); padding-block: 2.5rem 3rem; border-top: 1px solid var(--rule); font-size: var(--text-caption); }
 .columns { display: flex; flex-wrap: wrap; gap: 2rem 4rem; }
