@@ -6,7 +6,7 @@
 	"scripts": {
 		"check": "biome check && tsc --noEmit",
 		"build": "bun src/build.ts",
-		"dev": "bun --watch node_modules/.bin/buildawesome --input=src --serve"
+		"dev": "bun src/dev.ts"
 	},
 	"dependencies": {
 		"@awesome.me/buildawesome": "4.0.0-alpha.12",

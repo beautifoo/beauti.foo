@@ -7,6 +7,7 @@ import { render as projects } from './projects.11ty'
 
 const fontsource = 'node_modules/@fontsource'
 
+// not cp from node:fs: in Bun it clones big files on macOS, and dev.ts sees a clone as an edit of the source
 await $`mkdir -p _site/fonts`
 await $`cp -R public/. _site`
 await $`cp -R src/styles/. _site/styles`
