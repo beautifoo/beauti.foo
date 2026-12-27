@@ -32,22 +32,11 @@ const pairs = [
 	},
 ] as const satisfies readonly Pair[]
 
-interface StarProps {
-	readonly offset: number
-}
-
-/**
- * IM Fell DW Pica's italic asterisk, a six-arm star, lowered to the middle of the letters.
- * It has its own <text>: WebKit carries a dy into the textPaths after it, which moved the later phrases inward.
- */
-const Star = ({ offset }: StarProps) => (
-	<text>
-		<textPath href='#ring-path' startOffset={offset} textAnchor='middle'>
-			<tspan className='star' dy='0.45em'>
-				*
-			</tspan>
-		</textPath>
-	</text>
+/** A six-arm star: IM Fell DW Pica's italic asterisk, lowered to the middle of the letters. The space after it goes back up. */
+const star = (
+	<tspan className='star' dx='-0.13em 0.05em' dy='0.45em -0.45em'>
+		*{' '}
+	</tspan>
 )
 
 /** The ring reads "READ IT * FORK IT * CHANGE IT *" inside an orbit of thin rules, around a coin that shows Aurora on its back. */
@@ -80,39 +69,12 @@ const Seal = () => (
 				/>
 				<circle cx='88' cy='88' r='87' strokeWidth='2' />
 				<circle cx='88' cy='88' r='61.9' strokeWidth='1' />
-				{/* each phrase and each star at its own measured offset: with one stretched line, Safari drew a star on the R */}
+				{/* one line, and only letter-spacing fills the circle: Safari stretches a textLength too far */}
 				<text>
-					<textPath
-						href='#ring-path'
-						startOffset={51}
-						textAnchor='middle'
-						textLength={102.1}
-						lengthAdjust='spacing'
-					>
-						READ IT
-					</textPath>
-					<textPath
-						href='#ring-path'
-						startOffset={183.6}
-						textAnchor='middle'
-						textLength={102}
-						lengthAdjust='spacing'
-					>
-						FORK IT
-					</textPath>
-					<textPath
-						href='#ring-path'
-						startOffset={335.1}
-						textAnchor='middle'
-						textLength={139.5}
-						lengthAdjust='spacing'
-					>
-						CHANGE IT
+					<textPath href='#ring-path'>
+						READ IT {star}FORK IT {star}CHANGE IT {star}
 					</textPath>
 				</text>
-				<Star offset={117.2} />
-				<Star offset={250} />
-				<Star offset={420.1} />
 			</svg>
 			<div className='coin'>
 				<div className='coin-turn'>
