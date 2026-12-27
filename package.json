@@ -5,7 +5,7 @@
 	"packageManager": "bun@1.3.14",
 	"scripts": {
 		"check": "biome check && tsc --noEmit",
-		"build": "bun run --bun buildawesome --input=src",
+		"build": "bun src/build.ts",
 		"dev": "bun --watch node_modules/.bin/buildawesome --input=src --serve"
 	},
 	"dependencies": {
