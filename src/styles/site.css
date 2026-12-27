@@ -179,7 +179,8 @@ pre code span { white-space: nowrap; }
 /* ---------- landing page: the band, three picture-and-text pairs, the seal ---------- */
 /* the band: one line on a pastel wash, with Aurora cropped, never scaled, so each dot stays one pixel. She doesn't move */
 .band { position: relative; overflow: clip; margin-top: var(--space-section); background: var(--wash); container-type: inline-size; }
-.band .wrap { position: relative; z-index: 1; display: grid; align-items: center; min-height: 26rem; }
+/* with a large default font, the height stops at 770px: Aurora is 800px tall, less the 30px cut off at the top */
+.band .wrap { position: relative; z-index: 1; display: grid; align-items: center; min-height: min(26rem, 770px); }
 .band p { max-width: 11em; margin: 0; font: 400 var(--text-banner)/1 var(--sc); }
 /* the line ends at most 0.5rem into Aurora's fade, where her dots are at most 1/8 strength, so its contrast holds:
    the band's width (cqw), less her box, the wrap's side margin and the gutter.
@@ -197,10 +198,11 @@ pre code span { white-space: nowrap; }
 @supports (width: round(1%, 1px)) {
   .band-art { width: round(min(var(--w) - 20px, 34%), 1px); }
 }
-/* phones: Aurora takes the band's lower 13rem, and the line keeps 2rem clear of her, so a larger font pushes her down */
+/* phones: Aurora takes the band's lower 13rem, and the line keeps 2rem clear of her, so a larger font pushes her down.
+   With a large default font, this layout reaches windows wider than Aurora, so her box keeps its width limit */
 @media (max-width: 42rem) {
   .band .wrap { align-items: start; padding-block: 2rem 15rem; }
-  .band-art { inset: auto 0 0; width: 100%; height: 13rem; }
+  .band-art { inset: auto 0 0 auto; width: min(var(--w) - 20px, 100%); height: 13rem; }
   .band p { max-width: 11em; }
 }
 
