@@ -144,10 +144,12 @@ $0 on Cloudflare's Free plan. The yearly domain renewal is the only bill.
 - There is no site generator. Until 2026-12-27 Eleventy 4 built the site, but the site used it only to call five render functions and to copy files. Eleventy doesn't officially support Bun, and its dev server missed most edits there. Picked on 2026-12-27 over Hono, Astro, `wrangler dev` and pages that React draws in the browser.
 - A new page needs its own `Bun.write` line in the script.
 - An error in a page stops the build.
-- Workers Builds installs the Bun that `packageManager` names, so it builds with the same 1.3.14.
+- Workers Builds installs the Bun that `packageManager` names, so it builds with 1.3.14 too.
+- The script overwrites `_site` but deletes nothing in it. A file that I delete or rename stays in my local `_site`, and the dev server still answers with it. Workers Builds starts from a fresh clone.
 
 **Dev server:** `src/dev.ts`. It serves `_site` at `http://127.0.0.1:3000`, or at the port in `PORT`. After each edit in `src/` or `public/` it runs `bun run build`, and then the open tabs reload.
-- Only this server adds `<script src="/reload.js">` to a page. The script is `src/reload.ts`. It waits on a WebSocket for the next build.
+- Only this server adds the script `/reload.js` to a page. Its source is `src/reload.ts`. It waits on a WebSocket for the next build. After a restart of the server, reload each open tab once.
+- A build that takes more than 10 seconds is stopped, so an endless loop in a page does not block the next build.
 - It ignores `_redirects`, and it has no security.txt. `bunx wrangler dev` has both (see Verification).
 - The build copies with the system's `cp`, not with `cp` from `node:fs`. In Bun, that one clones big files on macOS, and the dev server took each clone for an edit: 60 builds in 6 idle seconds (Bun 1.3.14, tested 2026-12-27).
 
