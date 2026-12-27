@@ -36,13 +36,18 @@ interface StarProps {
 	readonly offset: number
 }
 
-/** IM Fell DW Pica's italic asterisk, a six-arm star, lowered to the middle of the letters. */
+/**
+ * IM Fell DW Pica's italic asterisk, a six-arm star, lowered to the middle of the letters.
+ * It has its own <text>: WebKit carries a dy into the textPaths after it, which moved the later phrases inward.
+ */
 const Star = ({ offset }: StarProps) => (
-	<textPath href='#ring-path' startOffset={offset} textAnchor='middle'>
-		<tspan className='star' dy='0.45em'>
-			*
-		</tspan>
-	</textPath>
+	<text>
+		<textPath href='#ring-path' startOffset={offset} textAnchor='middle'>
+			<tspan className='star' dy='0.45em'>
+				*
+			</tspan>
+		</textPath>
+	</text>
 )
 
 /** The ring reads "READ IT * FORK IT * CHANGE IT *" inside an orbit of thin rules, around a coin that shows Aurora on its back. */
@@ -86,7 +91,6 @@ const Seal = () => (
 					>
 						READ IT
 					</textPath>
-					<Star offset={117.2} />
 					<textPath
 						href='#ring-path'
 						startOffset={183.6}
@@ -96,7 +100,6 @@ const Seal = () => (
 					>
 						FORK IT
 					</textPath>
-					<Star offset={250} />
 					<textPath
 						href='#ring-path'
 						startOffset={335.1}
@@ -106,8 +109,10 @@ const Seal = () => (
 					>
 						CHANGE IT
 					</textPath>
-					<Star offset={420.1} />
 				</text>
+				<Star offset={117.2} />
+				<Star offset={250} />
+				<Star offset={420.1} />
 			</svg>
 			<div className='coin'>
 				<div className='coin-turn'>
