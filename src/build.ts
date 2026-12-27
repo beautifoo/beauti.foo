@@ -1,9 +1,9 @@
 import { $ } from 'bun'
-import { render as notFound } from './404.11ty'
-import { render as home } from './index.11ty'
+import { render as notFound } from './404'
+import { render as home } from './index'
 import { woodcutRules } from './lib/woodcut'
-import { render as privacy } from './privacy.11ty'
-import { render as projects } from './projects.11ty'
+import { render as privacy } from './privacy'
+import { render as projects } from './projects'
 
 const fontsource = 'node_modules/@fontsource'
 
