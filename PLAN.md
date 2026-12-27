@@ -380,6 +380,7 @@ src/styles/*.css                # light-dark() tokens, color-scheme: light dark
 - **Accessibility:**
   - Contrast is at least 4.5:1 for every text style in both schemes, including "Not released yet" and the footer.
   - Links are underlined, with a visible focus outline. The top bar links, the wordmark and the footer mark are underlined on hover and focus only.
+  - In Chromium, Tab keeps the whole focus ring on screen. `html` has `scroll-padding-block: 5px`: the ring's 3 px offset plus its 2 px width. Firefox 146 scrolls only to an element that is fully out of view, and then centres it. A partly visible element keeps its lower edge and its ring under the screen edge, up to 57 px at a 32 px font. CSS cannot change this, and the site has no JavaScript. Part of the outline always shows, and no page content covers it, so it is not a WCAG failure (checked 2026-12-27).
   - No motion, or only inside `prefers-reduced-motion: no-preference`.
   - It works at 390 px wide with no sideways page scroll, also with motion on. The seal's orbit turns with the scroll, so its box clips it; without that, its corners widened the page on a phone (2026-12-11).
   - With a default font of 16 to 32 px, at 320 to 480 px wide, the hero's text stays inside the hero, and the band line stays above Aurora (checked 2026-12-25).
