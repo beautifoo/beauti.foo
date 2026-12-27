@@ -138,10 +138,11 @@ export const render = () =>
 					<p>
 						Crawler Hints can send the addresses of pages that likely changed,
 						without the query string, to IndexNow. IndexNow passes them to the
-						search engines that take part in it. Always Online sends the name of
-						the site and the addresses of its most visited pages to the Internet
-						Archive. The Internet Archive&apos;s crawler then copies these
-						pages, and the copies are public. None of them gets data about you.
+						search engines that take part in it. Always Online can send the name
+						of the site and the addresses of its most visited pages to the
+						Internet Archive. The Internet Archive&apos;s crawler can then copy
+						these pages, and the copies are public. None of them gets data about
+						you.
 					</p>
 					<p>
 						iCloud Mail hosts the mail to <Mail />. Apple Distribution
@@ -334,7 +335,7 @@ export const render = () =>
 						about it for a while.
 					</p>
 					<p>
-						Last updated: <time dateTime='2026-12-25'>25 December 2026</time>.
+						Last updated: <time dateTime='2026-12-27'>27 December 2026</time>.
 					</p>
 				</article>
 			</main>
