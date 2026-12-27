@@ -156,7 +156,7 @@ $0 on Cloudflare's Free plan. The yearly domain renewal is the only bill.
 - Every CSS, font, art and icon URL starts with `/`, also inside `--art` values. The 404 page shows at any missing path. At `/a/b`, a relative `plate.css` loads `/a/plate.css`, and the page shows without styles. `og:image` is a full URL: `https://beauti.foo/…`.
 
 **Project data:** `src/_data/projects.ts`, checked with Valibot at build. A bad entry stops the build. The schema's `InferOutput` type is the type the templates use. The schema also checks that each project id names a woodcut.
-- v4 reads `.ts` data files by itself under Bun, with no `addDataExtension`. With Eleventy 3, the dev server kept showing old data after an edit when it ran on Bun. Checked on v4 alpha.12 on 2026-12-12: under Bun, `bun run dev` does not rebuild after any edit, to data or to a template, and logs nothing. Restart it after each edit. Its `--port` flag also crashes the server under Bun, so keep the default port 8080.
+- v4 reads `.ts` data files by itself under Bun, with no `addDataExtension`. With Eleventy 3, the dev server kept showing old data after an edit when it ran on Bun. v4's server alone misses most edits there too (alpha.12, checked 2026-12-27): it never shows a changed component or data file, and it shows a page file or the stylesheet only if the editor saves in place. So `dev` runs it under `bun --watch`, which restarts it after each edit, and an open tab reloads by itself. Its `--port` flag crashes the server under Bun, so keep the default port 8080.
 
 **Repo layout**
 ```
@@ -189,7 +189,7 @@ src/styles/*.css                # light-dark() tokens, color-scheme: light dark
 - Fonts from Fontsource: `@fontsource/im-fell-dw-pica`, `@fontsource/im-fell-english-sc`, `@fontsource/courier-prime`. None of them is variable. The IM Fell faces ship Latin 400 only. The site needs DW Pica italic only. Courier Prime needs 400, 700 and 400 italic. Copy the woff2 files and each package's licence to `/fonts/` with `addPassthroughCopy`. Write our own `@font-face` rules with `font-display: swap`. Preload Courier Prime 400 and IM Fell DW Pica italic, which the first screen needs.
 - Dev: `typescript`, `@types/react`, `@types/react-dom`, `@types/bun`, `@biomejs/biome`, `@lrnz09/biome-config` (as in pomodoro), `wrangler`. The Worker's types come from `wrangler types`.
 - One tsconfig, with `"types": ["bun"]`, because the build reads each woodcut's size with `Bun.Image`. The Worker runs in Cloudflare's runtime, not in Bun, so a Biome override on `src/worker.ts` bans the `Bun`, `process`, `Buffer`, `__dirname`, `__filename` and `setImmediate` globals and `node:*` imports. It can't catch `globalThis.Bun` or `import.meta.dir`.
-- Scripts: `check` runs `biome check` and `tsc --noEmit`. `build` runs `bun run --bun buildawesome --input=src`, and `dev` adds `--serve`.
+- Scripts: `check` runs `biome check` and `tsc --noEmit`. `build` runs `bun run --bun buildawesome --input=src`. `dev` runs the same program with `--serve`, under `bun --watch`.
 - Biome covers all TS, TSX and JSON files. Set `files.includes` in biome.json to them, unless the shared config already does. By default Biome also checks CSS and Markdown. Without `files.includes`, PLAN.md and the mockups fail `check`.
 
 **Project data** (the seven projects)
@@ -402,7 +402,7 @@ src/styles/*.css                # light-dark() tokens, color-scheme: light dark
 
 - **Alpha generator.** v4 may still break before it's stable. Pin the exact version and read the release notes before each bump. Its riskiest change so far (an async Nunjucks engine) doesn't touch TSX templates.
 - **Eleventy doesn't officially support Bun.** Workers Builds runs the pinned 1.3.14, the version the test builds used. Bump `packageManager` only after a local build on the new version.
-- **The dev server does not rebuild under Bun** (v4 alpha.12, checked 2026-12-12). Restart `bun run dev` after each edit, or run `bun run build` and `bunx wrangler dev`. Check again before each generator bump.
+- **The dev server misses most edits under Bun** (v4 alpha.12), so `dev` runs it under `bun --watch` (see Build). Check it again before each generator bump.
 - **`.foo` is HTTPS-only** for every domain. Don't turn on Cloudflare's HSTS setting, which isn't needed. Deploy only once the Universal certificate is Active, and run the live checks only once both edge certificates are Active (step 6).
 - **Unknown `/projects/<name>` values** land at the top of the projects page.
 - **Fractional pixel ratios.** On a screen with a ratio such as 2.625, crisp dots come out 2 or 3 device px wide, not all the same. A Chromium render on 2026-12-10 still found them closer to the 1x look than `auto`, which blurs about 17% of the pixels into in-between tones. Pixelated only at whole ratios gained nothing either. So there are no extra copies for those ratios.
