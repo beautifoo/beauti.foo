@@ -1,7 +1,7 @@
 /** Profile and Support URLs. A link renders only when its URL is set. */
 export default {
 	github: 'https://github.com/beautifoo',
-	mastodon: null,
+	mastodon: 'https://mastodon.social/@beautifoo',
 	bluesky: null,
 	x: null,
 	liberapay: 'https://liberapay.com/beautifoo/',
