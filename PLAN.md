@@ -140,27 +140,27 @@ $0 on Cloudflare's Free plan. The yearly domain renewal is the only bill.
 
 ## Build
 
-**Generator:** Eleventy 4, published as `@awesome.me/buildawesome`, pinned to `4.0.0-alpha.12`. It runs on Bun (`--bun`), and Bun is also the package manager.
-- Install it by its exact version. The package's `latest` tag is 0.0.3, a placeholder that throws an error.
-- Eleventy doesn't officially support Bun. Test builds with Bun 1.3.14 worked, the last one on 2026-12-10 with React 19.3.1. Workers Builds installs the Bun that `packageManager` names, so it builds with the same 1.3.14.
-- There is no fallback to Node: Node can't load `.tsx` files.
-- The `buildawesome` command starts Node unless it gets `--bun`, so the `build` and `dev` scripts pass `--bun`.
-- v4 finds `buildawesome.config.ts` and ships its own types.
+**Build script:** `src/build.ts`. Bun runs it, and Bun is also the package manager. The script writes each page into `_site` and copies the rest: `public/` to the root, `src/styles/`, the font files and their licences.
+- There is no site generator. Until 2026-12-27 Eleventy 4 built the site, but the site used it only to call five render functions and to copy files. Eleventy doesn't officially support Bun, and its dev server missed most edits there. Picked on 2026-12-27 over Hono, Astro, `wrangler dev` and pages that React draws in the browser.
+- A new page needs its own `Bun.write` line in the script.
+- An error in a page stops the build.
+- Workers Builds installs the Bun that `packageManager` names, so it builds with the same 1.3.14.
 
-**Templates:** `.11ty.tsx`, rendered to static HTML with React's `renderToStaticMarkup`. No JavaScript reaches the browser.
-- For TSX, the config only maps the extension: `addExtension("11ty.tsx", { key: "11ty.js" })` and `addTemplateFormats("11ty.tsx")`. There is no compile hook, no transform and no `tsx` loader. The 2026-12-10 test build passed this way.
-- `addPassthroughCopy` copies the rest into `_site`: `public/` to the root, `src/styles/` and the fonts. v4 copies nothing by default.
+**Dev server:** `src/dev.ts`. It serves `_site` at `http://127.0.0.1:3000`, or at the port in `PORT`. After each edit in `src/` or `public/` it runs `bun run build`, and then the open tabs reload.
+- Only this server adds `<script src="/reload.js">` to a page. The script is `src/reload.ts`. It waits on a WebSocket for the next build.
+- It ignores `_redirects`, and it has no security.txt. `bunx wrangler dev` has both (see Verification).
+- The build copies with the system's `cp`, not with `cp` from `node:fs`. In Bun, that one clones big files on macOS, and the dev server took each clone for an edit: 60 builds in 6 idle seconds (Bun 1.3.14, tested 2026-12-27).
+
+**Pages:** `src/*.tsx`, rendered to static HTML with React's `renderToStaticMarkup`. No JavaScript reaches the browser.
 - Each page returns one string: `<!doctype html>` and then `renderToStaticMarkup(...)`. React's renderer emits no doctype.
-- The input folder is `src`, so PLAN.md and the mockups stay out of `_site`.
 - Every CSS, font, art and icon URL starts with `/`, also inside `--art` values. The 404 page shows at any missing path. At `/a/b`, a relative `plate.css` loads `/a/plate.css`, and the page shows without styles. `og:image` is a full URL: `https://beauti.foo/…`.
 
-**Project data:** `src/_data/projects.ts`, checked with Valibot at build. A bad entry stops the build. The schema's `InferOutput` type is the type the templates use. The schema also checks that each project id names a woodcut.
-- v4 reads `.ts` data files by itself under Bun, with no `addDataExtension`. With Eleventy 3, the dev server kept showing old data after an edit when it ran on Bun. v4's server alone misses most edits there too (alpha.12, checked 2026-12-27): it never shows a changed component or data file, and it shows a page file or the stylesheet only if the editor saves in place. So `dev` runs it under `bun --watch`, which restarts it after each edit, and an open tab reloads by itself. Its `--port` flag crashes the server under Bun, so keep the default port 8080.
+**Project data:** `src/_data/projects.ts`, checked with Valibot at build. A bad entry stops the build. The schema's `InferOutput` type is the type the pages use. The schema also checks that each project id names a woodcut.
 
 **Repo layout**
 ```
 .gitignore LICENSE README.md PLAN.md GLOSSARY.md
-biome.json bun.lock package.json tsconfig.json wrangler.jsonc buildawesome.config.ts
+biome.json bun.lock package.json tsconfig.json wrangler.jsonc
 worker-configuration.d.ts       # from `wrangler types`; committed, because `check` runs tsc in Workers Builds
 docs/mockups/                   # the picked look and the fallback: the reference for the build
 public/_redirects public/robots.txt
@@ -168,27 +168,28 @@ public/favicon.svg public/favicon.png  # the bf tile; the SVG with outlined glyp
 public/share.png                # the 1200x630 share image, with Felicity
 public/art/<name>.png           # every woodcut, dithered: one plate per project (named by its id), the two hero
                                 # woodcuts, the band's Aurora, the three pair pictures and the seal's medallion
+src/build.ts                    # writes the pages and /styles/woodcuts.css into _site, and copies the rest
+src/dev.ts src/reload.ts        # the dev server, and the script that reloads its open tabs
 src/lib/woodcut.ts              # the list of woodcut names; gives each name its class and reads its PNG's size at
                                 # build; a name with no PNG, or a PNG in public/art/ with no name, stops the build
-src/woodcuts.11ty.tsx           # writes /styles/woodcuts.css: one class per woodcut
 src/lib/project.ts              # Valibot schema and its InferOutput type
 src/_data/projects.ts           # the seven projects, parsed with the schema
 src/_data/links.ts              # profile and Support URLs; a link renders only when its URL is set
 src/_components/*.tsx           # Layout, Wordmark, Plate, Footer, Hero
-src/index.11ty.tsx              # landing page
-src/projects.11ty.tsx           # projects page, /projects/
-src/404.11ty.tsx                # /404.html
-src/privacy.11ty.tsx            # privacy page, /privacy/
+src/index.tsx                   # landing page
+src/projects.tsx                # projects page, /projects/
+src/404.tsx                     # /404.html
+src/privacy.tsx                 # privacy page, /privacy/
 src/worker.ts                   # writes /.well-known/security.txt, hands everything else to the assets
 src/styles/*.css                # light-dark() tokens, color-scheme: light dark
 ```
 
-**Packages:** pin exact versions, and set `packageManager: bun@1.3.14` and `"type": "module"`. The generator needed `"type": "module"` while it read the data files. Since 2026-12-26 the pages import the data themselves, and `check`, `build` and `dev` also work without it (checked 2026-12-27).
-- `@awesome.me/buildawesome`, `react`, `react-dom`, `valibot`. Give `bun add --exact` full versions, such as `react@19.3.1`: a bare `react@19` writes the range `"19"`.
-- Fonts from Fontsource: `@fontsource/im-fell-dw-pica`, `@fontsource/im-fell-english-sc`, `@fontsource/courier-prime`. None of them is variable. The IM Fell faces ship Latin 400 only. The site needs DW Pica italic only. Courier Prime needs 400, 700 and 400 italic. Copy the woff2 files and each package's licence to `/fonts/` with `addPassthroughCopy`. Write our own `@font-face` rules with `font-display: swap`. Preload Courier Prime 400 and IM Fell DW Pica italic, which the first screen needs.
+**Packages:** pin exact versions, and set `packageManager: bun@1.3.14` and `"type": "module"`.
+- `react`, `react-dom`, `valibot`. Give `bun add --exact` full versions, such as `react@19.3.1`: a bare `react@19` writes the range `"19"`.
+- Fonts from Fontsource: `@fontsource/im-fell-dw-pica`, `@fontsource/im-fell-english-sc`, `@fontsource/courier-prime`. None of them is variable. The IM Fell faces ship Latin 400 only. The site needs DW Pica italic only. Courier Prime needs 400, 700 and 400 italic. The build copies the woff2 files and each package's licence to `/fonts/`. Write our own `@font-face` rules with `font-display: swap`. Preload Courier Prime 400 and IM Fell DW Pica italic, which the first screen needs.
 - Dev: `typescript`, `@types/react`, `@types/react-dom`, `@types/bun`, `@biomejs/biome`, `@lrnz09/biome-config` (as in pomodoro), `wrangler`. The Worker's types come from `wrangler types`.
 - One tsconfig, with `"types": ["bun"]`, because the build reads each woodcut's size with `Bun.Image`. The Worker runs in Cloudflare's runtime, not in Bun, so a Biome override on `src/worker.ts` bans the `Bun`, `process`, `Buffer`, `__dirname`, `__filename` and `setImmediate` globals and `node:*` imports. It can't catch `globalThis.Bun` or `import.meta.dir`.
-- Scripts: `check` runs `biome check` and `tsc --noEmit`. `build` runs `bun run --bun buildawesome --input=src`. `dev` runs the same program with `--serve`, under `bun --watch`.
+- Scripts: `check` runs `biome check` and `tsc --noEmit`. `build` runs `bun src/build.ts`. `dev` runs `bun src/dev.ts`.
 - Biome covers all TS, TSX and JSON files. Set `files.includes` in biome.json to them, unless the shared config already does. By default Biome also checks CSS and Markdown. Without `files.includes`, PLAN.md and the mockups fail `check`.
 
 **Project data** (the seven projects)
@@ -357,7 +358,7 @@ src/styles/*.css                # light-dark() tokens, color-scheme: light dark
 ## Verification
 
 - **Build:** `bun run check && bun run build` passes. One broken entry in `projects.ts` stops the build with an error that names it.
-- **Locally,** after a build, run `bunx wrangler dev` (the Eleventy dev server ignores `_redirects`):
+- **Locally,** after a build, run `bunx wrangler dev` (`bun run dev` ignores `_redirects`):
   - `/projects/` and `/` return 200.
   - `/projects/angerona` and `/projects/angerona/` return 302 to `/projects/#angerona`.
   - `/nope` returns 404 with the 404 page, and `/a/b/c` does too, with its styles.
@@ -399,9 +400,7 @@ src/styles/*.css                # light-dark() tokens, color-scheme: light dark
 
 ## Risks
 
-- **Alpha generator.** v4 may still break before it's stable. Pin the exact version and read the release notes before each bump. Its riskiest change so far (an async Nunjucks engine) doesn't touch TSX templates.
-- **Eleventy doesn't officially support Bun.** Workers Builds runs the pinned 1.3.14, the version the test builds used. Bump `packageManager` only after a local build on the new version.
-- **The dev server misses most edits under Bun** (v4 alpha.12), so `dev` runs it under `bun --watch` (see Build). Check it again before each generator bump.
+- **The build and the dev server use Bun's own APIs.** Bump `packageManager` only after a local build and an edit in the dev server on the new version. Bun 1.5.0 passed both on 2026-12-27.
 - **`.foo` is HTTPS-only** for every domain. Don't turn on Cloudflare's HSTS setting, which isn't needed. Deploy only once the Universal certificate is Active, and run the live checks only once both edge certificates are Active (step 6).
 - **Unknown `/projects/<name>` values** land at the top of the projects page.
 - **Fractional pixel ratios.** On a screen with a ratio such as 2.625, crisp dots come out 2 or 3 device px wide, not all the same. A Chromium render on 2026-12-10 still found them closer to the 1x look than `auto`, which blurs about 17% of the pixels into in-between tones. Pixelated only at whole ratios gained nothing either. So there are no extra copies for those ratios.
