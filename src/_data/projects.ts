@@ -68,6 +68,18 @@ export default parseProjects([
 		},
 	},
 	{
+		id: 'momus',
+		repo: 'public',
+		description:
+			"A Chrome and Firefox extension that flags text that's likely AI-written on X, Reddit and YouTube.",
+		install: [],
+		god: {
+			name: 'Momus',
+			caption: 'Imagine di Momo',
+			page: 418,
+		},
+	},
+	{
 		id: 'pomodoro',
 		repo: 'public',
 		description:
@@ -90,18 +102,6 @@ export default parseProjects([
 			name: 'The Hours',
 			caption: 'Imagini delle Hore dette anco da alcuni Gratie',
 			page: 493,
-		},
-	},
-	{
-		id: 'quell',
-		repo: 'public',
-		description:
-			"A Chrome extension that flags text that's likely AI-written on X, Reddit and YouTube.",
-		install: [],
-		god: {
-			name: 'Nemesis',
-			caption: 'Imagine della dea Nemesi',
-			page: 409,
 		},
 	},
 	{
