@@ -1,2 +1,4 @@
+/projects/quell /projects/#momus 302
+/projects/quell/ /projects/#momus 302
 /projects/:name /projects/#:name 302
 /projects/:name/ /projects/#:name 302

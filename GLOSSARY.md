@@ -32,7 +32,7 @@ _Avoid_: what's new, blog, changelog
 ### Decoration
 
 **God**:
-A figure from Cartari's book that decorates a project, a page or the share image. It is decoration only: a project is not named after its god.
+A figure from Cartari's book that decorates a project, a page or the share image. It is decoration only: the site never says that a project is named after its god.
 _Avoid_: mascot, patron, codename
 
 **Woodcut**:

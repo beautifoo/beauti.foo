@@ -125,8 +125,8 @@ The site has a real dependency: angerona's `Cargo.toml` sets `homepage = "https:
 
 ## Defaults (open to change)
 
-- **Project ids** are the repo names: `angerona`, `camena`, `jsonresume-theme-quill`, `marp-theme-aurora`, `pomodoro`, `quell`, `skills`. One value gives the anchor, the redirect and the woodcut.
-- **Entries don't over-claim.** No versions, no badges. A project with no install line shows "Not released yet" (camena, quell). camena's repo is private, so its name has no link. homebrew-tap gets no entry.
+- **Project ids** are the repo names: `angerona`, `camena`, `jsonresume-theme-quill`, `marp-theme-aurora`, `momus`, `pomodoro`, `skills`. One value gives the anchor, the redirect and the woodcut.
+- **Entries don't over-claim.** No versions, no badges. A project with no install line shows "Not released yet" (camena, momus). camena's repo is private, so its name has no link. homebrew-tap gets no entry.
 - **Gods in reserve** for new projects, from my favourites in the book: Aesculapius (p. 74), Salus (p. 81), Serapis (p. 70), Diana Cinthia (p. 100), Jupiter (p. 137), Juno Lucina (p. 161), the three Fates (p. 270), Peace (p. 286), Mars (p. 351), Discord (p. 357), Victory (p. 360), Typhon (p. 387), Fortune (p. 405), happy and sad Fortune (p. 407), Scythian Fortune (p. 425), two Victories (p. XX), Victory crowning (p. XXII), a haloed monk (p. XL) and a bodhisattva (p. LXII). Also the plates on pp. 55, 170, 203, 212, 264, 278, 369 and 481, and Iris (p. 165), who left the 404 page on 2026-12-13. Janus is kept for LRNZ09/janus.
 - **No analytics code, no tests.** The data and every woodcut file are checked at build, and tsc checks the code. There is no after-build check over `_site` either (architecture review idea D, dropped 2026-12-17). The Woodcut module covers the art paths, and the greps under Verification cover the rest. They passed again after step 3.7, on 2026-12-25.
 - **I delete privacy mail after 90 days at the latest,** by hand in iCloud Mail, and then empty the Trash, because iCloud keeps deleted mail there for 30 days. That leaves time to answer a request (one month under the GDPR, 30 days under the FADP) and to keep a record of it.
@@ -204,8 +204,8 @@ src/styles/*.css                # light-dark() tokens, color-scheme: light dark
 | camena | none: "Not released yet". No repo link: the repo is private. |
 | jsonresume-theme-quill | `npm install jsonresume-theme-quill` |
 | marp-theme-aurora | a line saying where it goes, then the raw `main` theme URL |
+| momus | none: "Not released yet" |
 | pomodoro | Claude Code: `claude plugin install pomodoro --marketplace beautifoo/pomodoro`. Pi: `pi install npm:@beautifoo/pi-pomodoro` |
-| quell | none: "Not released yet" |
 | skills | `claude plugin marketplace add beautifoo/skills` then `claude plugin install genius-skills@genius-skills` |
 
 - Write the entry copy from the published READMEs, not from local checkouts that are ahead of them.
@@ -231,8 +231,9 @@ src/styles/*.css                # light-dark() tokens, color-scheme: light dark
   | the nine Muses | camena | 48 | 0089 | 90 | 1316x930+760+470 | same |
   | Mercury & Minerva | jsonresume-theme-quill | 318 | 0367 | 0 | 900x1260+450+440 | same |
   | Aurora | marp-theme-aurora, the band, the seal | 89 | 0132 | 0, then 90 at the end | 956x1355+392+396 | same |
+  | Momus | momus | 418 | 0469 | 0 | 900x1290+474+474 | none |
   | the Hours | pomodoro | 493 | 0544 | 0 | 930x1282+401+425 | same |
-  | Nemesis | quell | 409 | 0460 | 0 | 944x1376+392+412 | same |
+  | Nemesis | in reserve | 409 | 0460 | 0 | 944x1376+392+412 | same |
   | Genius | skills | 398 | 0449 | 90 | 1325x964+736+431 | 1300x940+748+440 |
   | Saturn | the 404 hero | 28 | 0067 | 0 | none | 980x1353+412+372 |
   | the Temple of the god of letters | the landing hero | second part, XXXVI | 0662 | 0 | none | 933x1310+460+553 |
@@ -261,7 +262,7 @@ src/styles/*.css                # light-dark() tokens, color-scheme: light dark
 - `magick <leaf> [-rotate <r>] -crop <crop> +repage -channel R -separate +channel -resize <display width>x -level 35%,82% -ordered-dither o8x8,4 -negate -alpha copy -fill black -colorize 100`. Aurora and her medallion are resized and dithered first, then turned 90°: turning first changes 4.5% of the pixels. For a woodcut turned at the end, resize by height (`-resize x<display width>`), because its height becomes its width.
 - Widths:
   - The two hero woodcuts (the temple, Saturn) at 640 px. Picked on 2026-12-13 from 640, 736 and 832 px: 736 was left over from an earlier layout, a 46rem mask on a band (2026-12-09).
-  - The plates: the four wide ones at 564 px, their box width in a 1280 px window (angerona, camena, marp-theme-aurora, skills). The three upright ones at their old 1-bit display width, half their crop: 450, 465 and 472 px.
+  - The plates: the four wide ones at 564 px, their box width in a 1280 px window (angerona, camena, marp-theme-aurora, skills). The three upright ones at half their crop: 450 px (jsonresume-theme-quill, momus) and 465 px (pomodoro).
   - The upright Aurora at 1134x800, for the band. The pair pictures at 480 px. The seal's medallion at 145 px. Felicity at 550 px, for the share image.
 - Every dithered mask gets `image-rendering: pixelated`. Without it, a 2x or 3x screen blends neighbouring dots when it scales the mask up. Picked on 2026-12-10 from a rendered comparison in Chromium.
   - With `pixelated`, a woodcut edge inside the box, or a box on fractional pixels, makes the dots uneven. So the hero's box keeps every edge of its woodcut outside it, and sits on whole pixels: `width: round(min(var(--w) - 2rem, 56%), 1px)` and `height: round(100%, 1px)`. The rounded widths sit in an `@supports (width: round(1%, 1px))` block: a width with `var()` always wins the cascade, so a plain line before it is no fallback, and a browser without `round()` would draw the god 0 px wide. On phones the box, not the mask, moves down 5rem, so the top edge stays outside too. The caps come from `--w`, in px: with rem, a larger default font puts the edge back inside. For the same reason, the hero's height stops at 860 px, and its 24 px top crop and the pair pictures' 20 px padding are in px. Picked on 2026-12-26 from a rendered comparison with no limit and with a fixed 704 px; nothing changes at a 16 px font. The band has the same limits since 2026-12-27: its height stops at 770 px, and Aurora's box stops at her width in the phone layout too. The hero's crop on phones, 240 px, is in px for another reason: in rem, it left 280 px of the god at a 24 px font and 160 px at 32 px (picked 2026-12-27). A Chromium render on 2026-12-13 gave even dots at 14 widths from 360 to 1920 px, at 2x and 3x, with Saturn at 640.
@@ -301,7 +302,7 @@ src/styles/*.css                # light-dark() tokens, color-scheme: light dark
   - Without `run_worker_first`, a browser gets the 404 page at security.txt. From the 2025-04-01 compatibility date on, a browser page load (`Sec-Fetch-Mode: navigate`) for a path with no file skips the Worker. curl sends no `Sec-Fetch-Mode` header, so a plain curl check still passes. The array form needs Wrangler 4.20 or later.
 - `wrangler.jsonc`: `name: beauti-foo`, `main: src/worker.ts`, `compatibility_date`, `assets.directory: ./_site`, `assets.binding: "ASSETS"`, `assets.not_found_handling: "404-page"`, `assets.run_worker_first: ["/.well-known/security.txt"]`, `routes: [{ pattern: "beauti.foo", custom_domain: true }, { pattern: "preview.beauti.foo", custom_domain: true, previews_enabled: true, enabled: false }]` (a deploy removes custom domains that the file doesn't list), `workers_dev: false`, `preview_urls: false` (workers.dev Preview and Version URLs only), `previews: {}` (`wrangler preview` stops without it), `observability: { enabled: true }` (Worker logs, kept 7 days). Committing it means Workers Builds never runs its automatic configuration. `compatibility_date` is the day of the commit that adds the file. Wrangler refuses to deploy without it.
 - Build command: `bun run check && bun run build`. Deploy command: `bunx wrangler deploy`.
-- `public/_redirects`: `/projects/:name /projects/#:name 302`, and the same for `/projects/:name/`. Without the second rule, an address with a slash at the end gets the 404 page (seen live on 2026-12-26).
+- `public/_redirects`: `/projects/:name /projects/#:name 302`, and the same for `/projects/:name/`. Without the second rule, an address with a slash at the end gets the 404 page (seen live on 2026-12-26). Two lines above them send `/projects/quell` to `#momus`: momus was named quell until 2026-12-30.
 - `www` gets a proxied CNAME record to `beauti.foo` (picked 2026-12-25, in place of an AAAA `100::` record), added before the rule, and a Redirect Rule `http*://www.beauti.foo/*` to `https://beauti.foo/${2}` (301, keep the query string). The pattern names the host. The wildcard matches the whole URL, query string included, and the rule runs for every host in the zone. So `http*://www.*`, the pattern in Cloudflare's own www-to-root example, would also match `https://beauti.foo/?u=://www.example.org/` and send it on to example.org: an open redirect (checked against Cloudflare's docs on 2026-12-25).
 - Also on since 2026-12-25, with nothing new for the privacy page to name:
   - HTTP/3: Speed > Settings > Protocol Optimization.
